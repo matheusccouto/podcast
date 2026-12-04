@@ -1,0 +1,53 @@
+name: Evals
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Evaluation suite to run
+        type: choice
+        default: all
+        options:
+          - all
+          - writer
+          - curator
+          - cover
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Sync environment
+        run: uv sync --frozen
+
+      - name: Run DeepEval suite
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          CURATOR_MODEL: ${{ vars.CURATOR_MODEL || 'jev-1.14' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'deepseek/deepseek-v4.1-flash' }}
+          COVER_MODEL: ${{ vars.COVER_MODEL || 'google/gemini-nano-banana-2.1' }}
+          JEV_MODEL: ${{ vars.JEV_MODEL || 'jev-1.14' }}
+          COVER_JUDGE_MODEL: ${{ vars.COVER_JUDGE_MODEL || 'google/gemini-3.8-flash' }}
+          SUITE: ${{ inputs.suite }}
+        run: |
+          if [ "$SUITE" = "all" ]; then
+            TARGET="evals/"
+          else
+            TARGET="evals/test_${SUITE}.py"
+          fi
+          uv run deepeval test run "$TARGET"
