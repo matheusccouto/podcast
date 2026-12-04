@@ -471,60 +471,57 @@ def cover_judge(eval_settings: Settings) -> OpenRouterModel:
 
 
 def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
-    """Build multimodal GEval metrics for Episode cover art quality."""
-    orthography = GEval(
-        name="pt-BR Orthography",
+    """Build multimodal GEval metrics for textless Episode cover art quality."""
+    textless_focus = GEval(
+        name="Textless Single-Subject Focus",
         evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
         evaluation_steps=[
             (
-                "Transcribe every visible text element on the generated cover in "
-                "actual_output: the masthead lines and the Episode headline."
+                "Inspect the entire generated cover in actual_output and verify it "
+                "is purely visual, containing zero embedded words, letters, "
+                "numbers, watermarks, mastheads, or typography anywhere in the "
+                "frame so it works unchanged in any language."
             ),
             (
-                "Verify the masthead renders '+ DAILY', '- DIFF', and 'EM PORTUGUÊS' "
-                "with exact spelling, crisp letterforms, and the circumflex accent "
-                "on 'Ê'."
+                "Confirm the composition centers on one single, bold conceptual "
+                "visual subject rather than a multi-panel collage or competing "
+                "secondary scenes."
             ),
             (
-                "Verify the Episode headline is written in natural Brazilian "
-                "Portuguese (pt-BR) grounded in the Episode context from input, "
-                "with exact spelling, complete diacritics (such as ç, ã, õ, á, é, "
-                "ó, â, ê), and clean word spacing."
-            ),
-            (
-                "Confirm every rendered glyph across the cover is sharp, legible, "
-                "and properly formed."
+                "Verify that the single conceptual subject clearly represents the "
+                "lead Story or unifying Episode theme described in input."
             ),
         ],
         rubric=[
             Rubric(
                 score_range=(0, 3),
                 expected_outcome=(
-                    "Spelling errors, missing required diacritics, distorted glyphs, "
-                    "or wrong language in the masthead or Episode headline."
+                    "Contains visible text, letters, numbers, or a masthead, or "
+                    "depicts an unrelated or cluttered multi-story collage."
                 ),
             ),
             Rubric(
                 score_range=(4, 6),
                 expected_outcome=(
-                    "Mostly readable Portuguese text with a noticeable accent, "
-                    "spacing, or glyph formation defect."
+                    "Mostly visual with minor stray glyphs or pseudo-text artifacts, "
+                    "or a loosely connected composition with competing visual "
+                    "elements."
                 ),
             ),
             Rubric(
                 score_range=(7, 8),
                 expected_outcome=(
-                    "Accurate pt-BR spelling and diacritics in both the masthead and "
-                    "headline, with crisp letterforms and only subtle kerning "
-                    "imperfections."
+                    "Completely textless artwork centered on a single conceptual "
+                    "subject clearly tied to the lead Story, with minor visual "
+                    "distractions."
                 ),
             ),
             Rubric(
                 score_range=(9, 10),
                 expected_outcome=(
-                    "Publication-grade typography: '+ DAILY', '- DIFF', "
-                    "'EM PORTUGUÊS', and the pt-BR Episode headline display exact "
-                    "orthography, complete diacritics, and razor-sharp letterforms."
+                    "Purely visual, 100% textless editorial cover with one iconic, "
+                    "unmistakable conceptual subject directly representing the "
+                    "lead Story or unifying Episode theme."
                 ),
             ),
         ],
@@ -537,57 +534,58 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
         evaluation_steps=[
             (
                 "Inspect the generated cover in actual_output and evaluate how "
-                "clearly its hierarchy reads when scaled down to a 50x50px mobile "
-                "podcast thumbnail."
+                "clearly its silhouette and focal concept read when scaled down "
+                "to a 50x50px mobile podcast thumbnail."
             ),
             (
                 "Confirm the composition centers on one bold, high-contrast "
-                "conceptual illustration paired with a concise 2-4 word uppercase "
-                "headline in thick, readable letterforms."
+                "minimalist geometric illustration with clean shapes and "
+                "uncluttered negative space."
             ),
             (
-                "Confirm high figure-ground contrast between the off-white, bright "
-                "green, and coral-red foreground elements and the dark charcoal "
-                "background."
+                "Confirm strong figure-ground contrast between the emerald green, "
+                "coral-red, and off-white foreground elements and the dark "
+                "#0D1117 charcoal background."
             ),
             (
-                "Verify the masthead, focal illustration, and headline sit "
-                "completely inside the central 80% safe zone with generous dark "
-                "margins on all four sides, keeping every critical element clear "
-                "of circular or rounded-corner app masks."
+                "Verify the focal subject sits completely inside the central 80% "
+                "safe zone with generous dark margins on all four sides, keeping "
+                "every critical detail clear of circular or rounded-corner app "
+                "masks."
             ),
         ],
         rubric=[
             Rubric(
                 score_range=(0, 3),
                 expected_outcome=(
-                    "Crowded composition, thin or tiny typography, weak contrast, or "
-                    "critical elements extending into the outer edges where a "
-                    "50x50px app mask clips them."
+                    "Crowded composition, fine or muddy detail, weak contrast, or "
+                    "key artwork extending into the outer edges where a 50x50px "
+                    "app mask clips it."
                 ),
             ),
             Rubric(
                 score_range=(4, 6),
                 expected_outcome=(
-                    "Recognizable focal artwork at full size, while small text "
-                    "weight, tight margins, or visual busyness weakens readability "
+                    "Recognizable focal artwork at full size, while intricate "
+                    "details, tight margins, or visual busyness weaken clarity "
                     "at 50x50px."
                 ),
             ),
             Rubric(
                 score_range=(7, 8),
                 expected_outcome=(
-                    "Clear single focal illustration, bold high-contrast headline, "
-                    "and solid margins inside the central 80% safe zone that remain "
-                    "legible at 50x50px."
+                    "Clear single focal illustration with strong contrast and "
+                    "solid margins inside the central 80% safe zone that remain "
+                    "readable at 50x50px."
                 ),
             ),
             Rubric(
                 score_range=(9, 10),
                 expected_outcome=(
-                    "Instantly recognizable at 50x50px: bold geometric focal art, "
-                    "crisp 2-4 word high-contrast headline, uncluttered negative "
-                    "space, and generous margins inside the central 80% safe zone."
+                    "Instantly recognizable at 50x50px: bold minimalist focal "
+                    "silhouette, vivid contrast against the dark canvas, "
+                    "uncluttered negative space, and generous margins inside the "
+                    "central 80% safe zone."
                 ),
             ),
         ],
@@ -603,21 +601,19 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 "with the master reference cover in context."
             ),
             (
-                "Verify the background matches the master cover's dark matte "
-                "charcoal tone with subtle grain texture."
+                "Verify the background matches the master cover's dark-mode "
+                "matte charcoal canvas (#0D1117) with subtle grain texture."
             ),
             (
-                "Verify the top masthead preserves the master cover's git-diff "
-                "brand identity: forest green bar with bright green left accent "
-                "and '+ DAILY', deep crimson bar with bright coral-red left accent "
-                "and '- DIFF', and 'EM PORTUGUÊS' in clean uppercase sans-serif."
+                "Verify the focal illustration inherits the master cover's "
+                "editorial color palette (emerald/forest green, coral-red/crimson, "
+                "and crisp off-white highlights) and clean minimalist geometric "
+                "editorial mood."
             ),
             (
-                "Verify the central editorial illustration and Episode headline "
-                "share the master cover's color palette (forest green, bright "
-                "green, deep crimson, coral-red, and crisp off-white) and "
-                "geometric editorial aesthetic so the Episode reads as part of one "
-                "unified publication."
+                "Confirm the Episode cover adapts the master cover's palette and "
+                "visual identity into a purely visual, textless composition that "
+                "reads as part of the same unified publication."
             ),
         ],
         rubric=[
@@ -625,14 +621,15 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 score_range=(0, 3),
                 expected_outcome=(
                     "Diverges substantially from the master cover's dark charcoal "
-                    "palette, git-diff masthead structure, or editorial typography."
+                    "ground, emerald and coral-red palette, or minimalist "
+                    "editorial style."
                 ),
             ),
             Rubric(
                 score_range=(4, 6),
                 expected_outcome=(
                     "Echoes the dark background or accent colors partially, while "
-                    "the git-diff masthead bars, color palette, or typography drift "
+                    "the palette, lighting, or illustrative style drifts "
                     "noticeably from the master cover."
                 ),
             ),
@@ -640,25 +637,25 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 score_range=(7, 8),
                 expected_outcome=(
                     "Clearly belongs to the same publication as the master cover: "
-                    "consistent charcoal ground, recognizable git-diff masthead, and "
-                    "matching green, coral-red, and off-white palette with minor "
-                    "stylistic variance."
+                    "consistent dark charcoal canvas, matching emerald green, "
+                    "coral-red, and off-white accents, and cohesive minimalist "
+                    "editorial feel with minor stylistic variance."
                 ),
             ),
             Rubric(
                 score_range=(9, 10),
                 expected_outcome=(
-                    "Seamless brand match with the master cover across dark matte "
-                    "charcoal ground, git-diff '+ DAILY' / '- DIFF' / 'EM PORTUGUÊS' "
-                    "masthead, cohesive editorial palette, and geometric sans-serif "
-                    "typography."
+                    "Seamless visual sibling to the master cover across dark "
+                    "matte charcoal ground, emerald and coral-red accent palette, "
+                    "subtle grain texture, and minimalist geometric editorial "
+                    "aesthetic without repeating the master cover's text."
                 ),
             ),
         ],
         model=cover_judge,
         threshold=0.7,
     )
-    return [orthography, thumbnail_legibility, visual_consistency]
+    return [textless_focus, thumbnail_legibility, visual_consistency]
 
 
 @pytest.fixture(scope="session")
