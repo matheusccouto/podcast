@@ -37,7 +37,7 @@ def test_cover_matches_editorial_quality_bar(
     eval_settings: Settings,
     cover_metrics: list[BaseMetric],
 ) -> None:
-    """Evaluate generated Episode cover orthography, legibility, and consistency."""
+    """Evaluate generated Episode cover textless focus, legibility, and consistency."""
     metadata = cast("dict[str, object]", golden.additional_metadata or {})
     script = Script.model_validate(metadata["script"])
 

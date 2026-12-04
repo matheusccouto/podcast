@@ -93,10 +93,12 @@ def sample_script(sample_turns: list[SpeechTurn]) -> Script:
 def test_format_cover_prompt_uses_lead_story_and_positive_framing(
     sample_script: Script,
 ) -> None:
-    """Cover prompt embeds lead Story context and avoids negation-heavy phrasing."""
+    """Cover prompt is textless, language-agnostic, and uses positive framing."""
     prompt = format_cover_prompt(sample_script)
 
-    assert "pt-BR" in prompt
+    assert "pt-BR" not in prompt
+    assert "textless" in prompt.lower()
+    assert "#0D1117" in prompt
     assert sample_script.title in prompt
     assert sample_script.segments[0].title in prompt
     assert sample_script.summary in prompt
@@ -312,7 +314,7 @@ def test_build_cover_metrics_uses_positive_framing_and_mece_rubrics() -> None:
     metrics = build_cover_metrics(judge)
 
     assert [metric.__name__ for metric in metrics] == [
-        "pt-BR Orthography [GEval]",
+        "Textless Single-Subject Focus [GEval]",
         "50x50px Thumbnail Legibility [GEval]",
         "Master Cover Visual Consistency [GEval]",
     ]
@@ -325,6 +327,10 @@ def test_build_cover_metrics_uses_positive_framing_and_mece_rubrics() -> None:
             start, end = band.score_range
             covered.extend(range(start, end + 1))
             assert _NEGATION_RE.search(band.expected_outcome) is None
+            assert "+ DAILY" not in band.expected_outcome
+            assert "EM PORTUGUÊS" not in band.expected_outcome
         assert covered == list(range(11))
         for step in metric.evaluation_steps:
             assert _NEGATION_RE.search(step) is None
+            assert "+ DAILY" not in step
+            assert "EM PORTUGUÊS" not in step

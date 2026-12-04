@@ -38,10 +38,9 @@ _PROMPT_TEMPLATE = Environment(
 
 
 def format_cover_prompt(script: Script) -> str:
-    """Render the per-Episode cover prompt from Script metadata and lead Story."""
+    """Render the language-agnostic Episode cover prompt from Script metadata."""
     lead = script.segments[0]
     return _PROMPT_TEMPLATE.render(
-        language=script.language,
         title=script.title,
         summary=script.summary,
         lead_title=lead.title,
