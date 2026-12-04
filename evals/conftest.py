@@ -390,7 +390,8 @@ def build_script_metrics(jev_judge: OpenRouterJevModel) -> list[BaseMetric]:
             ),
             Noul(
                 "actual_output opens like a produced podcast Episode—greeting "
-                "or hooking the listener, introducing the Personas by name, "
+                "or hooking the listener, introducing the Personas by first "
+                "name only (without reciting job titles or prompt role bios), "
                 "and framing what the Episode is about before diving into the "
                 "reporting—then connects stories via organic thematic bridges "
                 "(rather than mechanical signposting like 'moving on to topic "
