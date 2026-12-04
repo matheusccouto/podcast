@@ -2,7 +2,10 @@
 
 import json
 import math
+import re
+import shutil
 import struct
+import subprocess
 
 import httpx
 import pytest
@@ -13,17 +16,75 @@ from podcast.settings import Settings
 from podcast.tts import OpenRouterTTS
 
 _SAMPLE_VOICES = ("Puck", "Aoede")
+_LOUDNORM_JSON_RE = re.compile(r"\{[^{}]*\}", re.DOTALL)
+
+
+def _generate_sine_pcm(
+    *,
+    seconds: int,
+    amplitude: int,
+    sample_rate: int = 24_000,
+) -> bytes:
+    """Generate mono 440Hz s16le PCM audio at a given duration and amplitude."""
+    total_samples = seconds * sample_rate
+    samples = [
+        round(amplitude * math.sin(2 * math.pi * 440 * i / sample_rate))
+        for i in range(total_samples)
+    ]
+    return struct.pack(f"<{total_samples}h", *samples)
+
+
+def _probe_mp3(mp3_bytes: bytes) -> dict[str, object]:
+    """Inspect encoded MP3 streams and container metadata with ffprobe."""
+    ffprobe_bin = shutil.which("ffprobe")
+    assert ffprobe_bin is not None
+    result = subprocess.run(  # noqa: S603
+        [
+            ffprobe_bin,
+            "-v",
+            "error",
+            "-show_format",
+            "-show_streams",
+            "-of",
+            "json",
+            "pipe:0",
+        ],
+        input=mp3_bytes,
+        capture_output=True,
+        check=True,
+    )
+    return json.loads(result.stdout)
+
+
+def _measure_loudness(mp3_bytes: bytes) -> tuple[float, float]:
+    """Measure integrated loudness (LUFS) and true peak (dBTP) via ffmpeg."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    assert ffmpeg_bin is not None
+    result = subprocess.run(  # noqa: S603
+        [
+            ffmpeg_bin,
+            "-i",
+            "pipe:0",
+            "-af",
+            "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json",
+            "-f",
+            "null",
+            "-",
+        ],
+        input=mp3_bytes,
+        capture_output=True,
+        check=True,
+    )
+    match = _LOUDNORM_JSON_RE.search(result.stderr.decode())
+    assert match is not None
+    stats = json.loads(match.group(0))
+    return float(stats["input_i"]), float(stats["input_tp"])
 
 
 @pytest.fixture(scope="module")
 def sine_pcm_one_second() -> bytes:
     """Generate 1 second of 440Hz mono s16le PCM audio for offline ffmpeg checks."""
-    sample_rate = 24_000
-    samples = [
-        round(8000 * math.sin(2 * math.pi * 440 * i / sample_rate))
-        for i in range(sample_rate)
-    ]
-    return struct.pack(f"<{sample_rate}h", *samples)
+    return _generate_sine_pcm(seconds=1, amplitude=8_000)
 
 
 @pytest.fixture
@@ -108,6 +169,34 @@ async def test_synthesize_encodes_pcm_to_mp3_via_ffmpeg(
     ]
     assert audio.mp3_bytes[:3] == b"ID3"
     assert audio.duration_seconds == 1
+    probe = _probe_mp3(audio.mp3_bytes)
+    assert isinstance(probe["format"], dict)
+    assert probe["format"]["format_name"] == "mp3"
+    assert probe["format"]["tags"]["title"] == "Teste de Sintese"
+
+
+@pytest.mark.parametrize("amplitude", [2_000, 16_000])
+async def test_synthesize_normalizes_loudness_to_minus_16_lufs(
+    sample_turns: list[SpeechTurn],
+    amplitude: int,
+) -> None:
+    """Quiet and loud PCM inputs both normalize near -16 LUFS with safe true peak."""
+    pcm_bytes = _generate_sine_pcm(seconds=3, amplitude=amplitude)
+    transport = httpx.MockTransport(
+        lambda _req: httpx.Response(
+            200,
+            content=pcm_bytes,
+            headers={"content-type": "audio/pcm; rate=24000; channels=1"},
+        ),
+    )
+
+    async with httpx.AsyncClient(transport=transport) as client:
+        tts = OpenRouterTTS(api_key=SecretStr("unused"), client=client)
+        audio = await tts.synthesize(sample_turns, title="Loudness Check")
+
+    integrated_lufs, true_peak_dbtp = _measure_loudness(audio.mp3_bytes)
+    assert -17.5 <= integrated_lufs <= -14.5
+    assert true_peak_dbtp <= -1.5
 
 
 async def test_synthesize_splits_batches_and_forwards_instructions(
