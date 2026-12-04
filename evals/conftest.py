@@ -1,4 +1,4 @@
-"""Shared DeepEval fixtures, OpenRouter Jev adapter, and Golden dataset loader."""
+"""Shared DeepEval fixtures, OpenRouter judges, and Golden dataset loaders."""
 
 import json
 import math
@@ -10,9 +10,10 @@ from typing import Annotated, Literal
 import httpx
 import pytest
 from deepeval.dataset import EvaluationDataset, Golden
-from deepeval.metrics import BaseMetric
+from deepeval.metrics import BaseMetric, GEval
+from deepeval.metrics.g_eval.utils import Rubric
 from deepeval.metrics.jev_eval import JevEval, Noul, Score
-from deepeval.models import DeepEvalBaseSystemOneModel
+from deepeval.models import DeepEvalBaseSystemOneModel, OpenRouterModel
 from deepeval.models.system_one.schema import (
     ChoiceAnswer,
     ChoiceQuestion,
@@ -27,14 +28,16 @@ from deepeval.test_case import LLMTestCase, SingleTurnParams
 from pydantic import BaseModel, Field, SecretStr, ValidationError
 
 from evals.golden import CuratorGoldenCase, GoldenCase
-from podcast.models import MAX_CONTENT_CHARS, SpeechTurn
+from podcast.models import MAX_CONTENT_CHARS, Script, SpeechTurn
 from podcast.settings import Settings
 
 _WRITER_GOLDEN_DIR = Path(__file__).parent / "golden" / "writer"
 _CURATOR_GOLDEN_DIR = Path(__file__).parent / "golden" / "curator"
+_COVER_GOLDEN_DIR = Path(__file__).parent / "golden" / "cover"
 _LINE_COMMENT_RE = re.compile(r"//[^\n]*")
 _SYSTEM_ONE_URL = "https://openrouter.ai/api/v1/systemone"
 _DEFAULT_JEV_MODEL = "jev-1.14"
+_DEFAULT_COVER_JUDGE_MODEL = "google/gemini-3.8-flash"
 
 
 class _NoulPayload(BaseModel):
@@ -312,6 +315,21 @@ def load_curator_dataset() -> EvaluationDataset:
     return EvaluationDataset(goldens=goldens)
 
 
+def load_cover_dataset() -> EvaluationDataset:
+    """Load evals/golden/cover/*.json Script fixtures into an EvaluationDataset."""
+    goldens: list[Golden] = []
+    for path in sorted(_COVER_GOLDEN_DIR.glob("*.json")):
+        script = Script.model_validate_json(path.read_text(encoding="utf-8"))
+        goldens.append(
+            Golden(
+                name=path.stem,
+                input=script.published_at.isoformat(),
+                additional_metadata={"script": script.model_dump(mode="json")},
+            ),
+        )
+    return EvaluationDataset(goldens=goldens)
+
+
 @pytest.fixture(scope="session")
 def curator_metrics() -> list[BaseMetric]:
     """Provide deterministic NDCG@5 metric for Curator ranking evaluations."""
@@ -436,3 +454,210 @@ def build_script_metrics(jev_judge: OpenRouterJevModel) -> list[BaseMetric]:
 def script_metrics(jev_judge: OpenRouterJevModel) -> list[BaseMetric]:
     """Provide reusable DeepEval JevEval podcast-craft metrics."""
     return build_script_metrics(jev_judge)
+
+
+@pytest.fixture(scope="session")
+def cover_judge(eval_settings: Settings) -> OpenRouterModel:
+    """Provide a session-wide OpenRouter vision-capable judge for cover evals."""
+    return OpenRouterModel(
+        model=os.environ.get("COVER_JUDGE_MODEL", _DEFAULT_COVER_JUDGE_MODEL),
+        api_key=eval_settings.openrouter_api_key.get_secret_value(),
+        temperature=0.0,
+    )
+
+
+def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
+    """Build multimodal GEval metrics for Episode cover art quality."""
+    orthography = GEval(
+        name="pt-BR Orthography",
+        evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
+        evaluation_steps=[
+            (
+                "Transcribe every visible text element on the generated cover in "
+                "actual_output: the masthead lines and the Episode headline."
+            ),
+            (
+                "Verify the masthead renders '+ DAILY', '- DIFF', and 'EM PORTUGUÊS' "
+                "with exact spelling, crisp letterforms, and the circumflex accent "
+                "on 'Ê'."
+            ),
+            (
+                "Verify the Episode headline is written in natural Brazilian "
+                "Portuguese (pt-BR) grounded in the Episode context from input, "
+                "with exact spelling, complete diacritics (such as ç, ã, õ, á, é, "
+                "ó, â, ê), and clean word spacing."
+            ),
+            (
+                "Confirm every rendered glyph across the cover is sharp, legible, "
+                "and properly formed."
+            ),
+        ],
+        rubric=[
+            Rubric(
+                score_range=(0, 3),
+                expected_outcome=(
+                    "Spelling errors, missing required diacritics, distorted glyphs, "
+                    "or wrong language in the masthead or Episode headline."
+                ),
+            ),
+            Rubric(
+                score_range=(4, 6),
+                expected_outcome=(
+                    "Mostly readable Portuguese text with a noticeable accent, "
+                    "spacing, or glyph formation defect."
+                ),
+            ),
+            Rubric(
+                score_range=(7, 8),
+                expected_outcome=(
+                    "Accurate pt-BR spelling and diacritics in both the masthead and "
+                    "headline, with crisp letterforms and only subtle kerning "
+                    "imperfections."
+                ),
+            ),
+            Rubric(
+                score_range=(9, 10),
+                expected_outcome=(
+                    "Publication-grade typography: '+ DAILY', '- DIFF', "
+                    "'EM PORTUGUÊS', and the pt-BR Episode headline display exact "
+                    "orthography, complete diacritics, and razor-sharp letterforms."
+                ),
+            ),
+        ],
+        model=cover_judge,
+        threshold=0.7,
+    )
+    thumbnail_legibility = GEval(
+        name="50x50px Thumbnail Legibility",
+        evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT],
+        evaluation_steps=[
+            (
+                "Inspect the generated cover in actual_output and evaluate how "
+                "clearly its hierarchy reads when scaled down to a 50x50px mobile "
+                "podcast thumbnail."
+            ),
+            (
+                "Confirm the composition centers on one bold, high-contrast "
+                "conceptual illustration paired with a concise 2-4 word uppercase "
+                "headline in thick, readable letterforms."
+            ),
+            (
+                "Confirm high figure-ground contrast between the off-white, bright "
+                "green, and coral-red foreground elements and the dark charcoal "
+                "background."
+            ),
+            (
+                "Verify the masthead, focal illustration, and headline sit "
+                "completely inside the central 80% safe zone with generous dark "
+                "margins on all four sides, keeping every critical element clear "
+                "of circular or rounded-corner app masks."
+            ),
+        ],
+        rubric=[
+            Rubric(
+                score_range=(0, 3),
+                expected_outcome=(
+                    "Crowded composition, thin or tiny typography, weak contrast, or "
+                    "critical elements extending into the outer edges where a "
+                    "50x50px app mask clips them."
+                ),
+            ),
+            Rubric(
+                score_range=(4, 6),
+                expected_outcome=(
+                    "Recognizable focal artwork at full size, while small text "
+                    "weight, tight margins, or visual busyness weakens readability "
+                    "at 50x50px."
+                ),
+            ),
+            Rubric(
+                score_range=(7, 8),
+                expected_outcome=(
+                    "Clear single focal illustration, bold high-contrast headline, "
+                    "and solid margins inside the central 80% safe zone that remain "
+                    "legible at 50x50px."
+                ),
+            ),
+            Rubric(
+                score_range=(9, 10),
+                expected_outcome=(
+                    "Instantly recognizable at 50x50px: bold geometric focal art, "
+                    "crisp 2-4 word high-contrast headline, uncluttered negative "
+                    "space, and generous margins inside the central 80% safe zone."
+                ),
+            ),
+        ],
+        model=cover_judge,
+        threshold=0.7,
+    )
+    visual_consistency = GEval(
+        name="Master Cover Visual Consistency",
+        evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.CONTEXT],
+        evaluation_steps=[
+            (
+                "Compare the generated Episode cover in actual_output side by side "
+                "with the master reference cover in context."
+            ),
+            (
+                "Verify the background matches the master cover's dark matte "
+                "charcoal tone with subtle grain texture."
+            ),
+            (
+                "Verify the top masthead preserves the master cover's git-diff "
+                "brand identity: forest green bar with bright green left accent "
+                "and '+ DAILY', deep crimson bar with bright coral-red left accent "
+                "and '- DIFF', and 'EM PORTUGUÊS' in clean uppercase sans-serif."
+            ),
+            (
+                "Verify the central editorial illustration and Episode headline "
+                "share the master cover's color palette (forest green, bright "
+                "green, deep crimson, coral-red, and crisp off-white) and "
+                "geometric editorial aesthetic so the Episode reads as part of one "
+                "unified publication."
+            ),
+        ],
+        rubric=[
+            Rubric(
+                score_range=(0, 3),
+                expected_outcome=(
+                    "Diverges substantially from the master cover's dark charcoal "
+                    "palette, git-diff masthead structure, or editorial typography."
+                ),
+            ),
+            Rubric(
+                score_range=(4, 6),
+                expected_outcome=(
+                    "Echoes the dark background or accent colors partially, while "
+                    "the git-diff masthead bars, color palette, or typography drift "
+                    "noticeably from the master cover."
+                ),
+            ),
+            Rubric(
+                score_range=(7, 8),
+                expected_outcome=(
+                    "Clearly belongs to the same publication as the master cover: "
+                    "consistent charcoal ground, recognizable git-diff masthead, and "
+                    "matching green, coral-red, and off-white palette with minor "
+                    "stylistic variance."
+                ),
+            ),
+            Rubric(
+                score_range=(9, 10),
+                expected_outcome=(
+                    "Seamless brand match with the master cover across dark matte "
+                    "charcoal ground, git-diff '+ DAILY' / '- DIFF' / 'EM PORTUGUÊS' "
+                    "masthead, cohesive editorial palette, and geometric sans-serif "
+                    "typography."
+                ),
+            ),
+        ],
+        model=cover_judge,
+        threshold=0.7,
+    )
+    return [orthography, thumbnail_legibility, visual_consistency]
+
+
+@pytest.fixture(scope="session")
+def cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
+    """Provide multimodal DeepEval GEval metrics for Episode cover art."""
+    return build_cover_metrics(cover_judge)

@@ -1,0 +1,27 @@
+{
+  "published_at": "2026-11-21",
+  "title": "Criptografia Pós-Quântica na Web",
+  "summary": "Navegadores adotam ML-KEM no TLS 1.3 para proteger conexões contra decifração futura.",
+  "language": "pt-BR",
+  "segments": [
+    {
+      "story_id": "9015",
+      "title": "Post-Quantum Key Exchange Rolls Out Across Major Browsers",
+      "url": "https://example.com/pqc-tls",
+      "key_facts": [
+        "Troca híbrida ML-KEM protege conexões TLS contra ataques de coleta e decifração futura.",
+        "Adoção padrão chegou a mais de 35% do tráfego HTTPS global sem regressão de latência."
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "voice": "persona_a",
+      "text": "A criptografia pós-quântica deixou de ser teoria e já protege conexões reais nos navegadores."
+    },
+    {
+      "voice": "persona_b",
+      "text": "O acordo híbrido com ML-KEM entra no TLS sem penalizar o tempo de carregamento."
+    }
+  ]
+}

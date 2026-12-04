@@ -1,0 +1,27 @@
+{
+  "published_at": "2026-11-22",
+  "title": "Compilação JIT no Python",
+  "summary": "O compilador copy-and-patch acelera laços numéricos e reduz sobrecarga no interpretador.",
+  "language": "pt-BR",
+  "segments": [
+    {
+      "story_id": "9028",
+      "title": "Copy-and-Patch JIT Compiler Benchmarks in CPython",
+      "url": "https://example.com/cpython-jit",
+      "key_facts": [
+        "Compilação copy-and-patch gera código nativo diretamente a partir de micro-operações especializadas.",
+        "Laços numéricos registraram ganhos consistentes de execução com baixo custo de memória."
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "voice": "persona_a",
+      "text": "Os novos testes do compilador JIT no Python mostram avanços reais em laços numéricos."
+    },
+    {
+      "voice": "persona_b",
+      "text": "A técnica copy-and-patch mantém o compilador simples enquanto corta a sobrecarga do interpretador."
+    }
+  ]
+}
