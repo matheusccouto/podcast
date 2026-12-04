@@ -18,9 +18,16 @@ from podcast.models import Script
 
 logger = logging.getLogger(__name__)
 
+
+def _default_reference_cover() -> Path:
+    """Resolve the master cover asset independent of current working directory."""
+    repo_cover = Path(__file__).resolve().parents[3] / "static" / "cover.jpg"
+    return repo_cover if repo_cover.is_file() else Path("static/cover.jpg")
+
+
 COVER_SIZE = 1400
 DEFAULT_COVER_MODEL = "google/gemini-nano-banana-2.1"
-DEFAULT_REFERENCE_COVER = Path("static/cover.jpg")
+DEFAULT_REFERENCE_COVER = _default_reference_cover()
 _REQUEST_TIMEOUT_SECONDS = 180.0
 _PROMPT_TEMPLATE = Environment(
     autoescape=False,  # noqa: S701
@@ -161,7 +168,11 @@ class OpenRouterCoverGenerator:
 
         image_url = first.get("url")
         if isinstance(image_url, str) and image_url:
-            download = await client.get(image_url, timeout=_REQUEST_TIMEOUT_SECONDS)
+            download = await client.get(
+                image_url,
+                follow_redirects=True,
+                timeout=_REQUEST_TIMEOUT_SECONDS,
+            )
             download.raise_for_status()
             if not download.content:
                 msg = f"Empty image bytes downloaded from {image_url!r}."

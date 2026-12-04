@@ -16,6 +16,7 @@ from pydantic import SecretStr
 from podcast.cover import (
     COVER_SIZE,
     DEFAULT_COVER_MODEL,
+    DEFAULT_REFERENCE_COVER,
     OpenRouterCoverGenerator,
     format_cover_prompt,
 )
@@ -170,16 +171,19 @@ async def test_generate_downloads_signed_url_when_b64_json_is_absent(
     sample_script: Script,
     tmp_path: Path,
 ) -> None:
-    """Generator downloads signed image URL when response uses url instead of b64."""
+    """Generator downloads signed image URL (following redirects) when b64 is absent."""
     ref_cover = tmp_path / "cover.jpg"
     ref_cover.write_bytes(b"\xff\xd8\xffref")
     synthetic_png = await _generate_test_png(width=256, height=256)
     signed_url = "https://storage.example.com/generated/cover.png"
+    cdn_url = "https://cdn.example.com/assets/cover.png"
 
     def _handler(request: httpx.Request) -> httpx.Response:
         if request.method == "POST":
             return httpx.Response(200, json={"data": [{"url": signed_url}]})
-        assert str(request.url) == signed_url
+        if str(request.url) == signed_url:
+            return httpx.Response(302, headers={"Location": cdn_url})
+        assert str(request.url) == cdn_url
         return httpx.Response(200, content=synthetic_png)
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
@@ -273,3 +277,14 @@ async def test_generate_fails_loudly_when_reference_cover_is_missing(
             await generator.generate(sample_script)
 
     assert called is False
+
+
+def test_default_reference_cover_resolves_outside_repo_root(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Default master cover path resolves regardless of current working directory."""
+    monkeypatch.chdir(tmp_path)
+    assert DEFAULT_REFERENCE_COVER.is_absolute()
+    assert DEFAULT_REFERENCE_COVER.name == "cover.jpg"
+    assert DEFAULT_REFERENCE_COVER.is_file()
