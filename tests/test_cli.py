@@ -27,6 +27,8 @@ def test_cli_help_lists_options_and_hides_secrets(
     assert "--podcast-language" in output
     assert "--podcast-owner-email" in output
     assert "--podcast-dist-dir" in output
+    assert "--podcast-intro-path" in output
+    assert "--podcast-outro-path" in output
     assert "--openrouter-api-key" not in output
     assert "--exa-api-key" not in output
 

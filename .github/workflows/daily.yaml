@@ -43,6 +43,7 @@ jobs:
           mkdir -p dist
           if [ -d static ]; then
             cp -R static/. dist/
+            rm -f dist/*.mp3
           fi
 
       - name: Generate daily episode
