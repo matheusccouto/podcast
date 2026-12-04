@@ -69,6 +69,7 @@ async def run_daily(
         script,
         audio,
         cover_bytes=cover_bytes,
+        personas=resolved.personas,
     )
 
 

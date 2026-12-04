@@ -72,7 +72,7 @@ jobs:
           gh release upload episodes dist/episodes/*.mp3 --clobber
           rm -f dist/episodes/*.mp3
 
-      - name: Deploy feed.xml, artwork, and episode metadata to gh-pages
+      - name: Deploy feed.xml, artwork, transcripts, and episode metadata to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

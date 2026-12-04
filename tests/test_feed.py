@@ -9,12 +9,20 @@ import pytest
 from pydantic import ValidationError
 
 from podcast.feed import Feed
-from podcast.models import Script, Segment, SpeechTurn, SynthesizedAudio
+from podcast.models import (
+    Episode,
+    Persona,
+    Script,
+    Segment,
+    SpeechTurn,
+    SynthesizedAudio,
+)
 from podcast.settings import Settings
 
 _NS = {
     "itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",
     "atom": "http://www.w3.org/2005/Atom",
+    "podcast": "https://podcastindex.org/namespace/1.0",
 }
 _PODCAST_ENV_VARS = (
     "PODCAST_TITLE",
@@ -280,3 +288,112 @@ def test_feed_publish_writes_episode_cover_and_renders_item_itunes_image(
         == "https://example.github.io/podcast/episodes/2026-11-15.jpg"
     )
     assert items[1].find("itunes:image", namespaces=_NS) is None
+
+
+def test_feed_publish_writes_clean_transcript_and_emits_podcast_transcript(
+    feed: Feed,
+    make_script: Callable[[date, str], Script],
+    tmp_path: Path,
+) -> None:
+    """Feed.publish writes UTF-8 speaker-mapped transcripts and <podcast:transcript>."""
+    dist_dir = tmp_path / "dist"
+    personas = (
+        Persona(name="Carlos", role="Lead", tone="Warm", voice_id="voice-a"),
+        Persona(name="Alice", role="Co-host", tone="Curious", voice_id="voice-b"),
+    )
+
+    episode = feed.publish(
+        make_script(date(2026, 11, 15), "Transcript Episode"),
+        SynthesizedAudio(mp3_bytes=b"ID3audio", duration_seconds=300),
+        personas=personas,
+    )
+
+    transcript_path = dist_dir / "episodes" / "2026-11-15.txt"
+    expected_text = (
+        "Carlos: Hoje vamos analisar uma novidade importante de sistemas.\n\n"
+        "Alice: Essa mudanca traz ganhos reais de desempenho em producao.\n"
+    )
+    transcript = transcript_path.read_text(encoding="utf-8")
+    assert transcript == expected_text
+    assert "Warm, curious" not in transcript
+    assert "Excited, upbeat" not in transcript
+    assert (
+        episode.transcript_url
+        == "https://example.github.io/podcast/episodes/2026-11-15.txt"
+    )
+
+    rss_xml = (dist_dir / "feed.xml").read_text(encoding="utf-8")
+    assert 'xmlns:podcast="https://podcastindex.org/namespace/1.0"' in rss_xml
+    root = ET.fromstring(rss_xml)  # noqa: S314
+    transcript_el = root.find("channel/item/podcast:transcript", namespaces=_NS)
+    assert transcript_el is not None
+    assert transcript_el.attrib == {
+        "url": "https://example.github.io/podcast/episodes/2026-11-15.txt",
+        "type": "text/plain",
+        "language": "pt-BR",
+    }
+
+
+def test_feed_publish_falls_back_to_voice_id_when_personas_omitted(
+    feed: Feed,
+    make_script: Callable[[date, str], Script],
+    tmp_path: Path,
+) -> None:
+    """Feed.publish falls back to turn.voice when personas are not supplied."""
+    dist_dir = tmp_path / "dist"
+    feed.publish(
+        make_script(date(2026, 11, 15), "Fallback Speakers"),
+        SynthesizedAudio(mp3_bytes=b"ID3audio", duration_seconds=180),
+    )
+
+    transcript = (dist_dir / "episodes" / "2026-11-15.txt").read_text(encoding="utf-8")
+    assert transcript == (
+        "voice-a: Hoje vamos analisar uma novidade importante de sistemas.\n\n"
+        "voice-b: Essa mudanca traz ganhos reais de desempenho em producao.\n"
+    )
+
+
+def test_feed_transcript_backwards_compatible_and_escapes_url(
+    feed: Feed,
+    make_script: Callable[[date, str], Script],
+    tmp_path: Path,
+) -> None:
+    """Legacy Episodes without transcript_url load cleanly and omit the tag."""
+    dist_dir = tmp_path / "dist"
+    episodes_dir = dist_dir / "episodes"
+    episodes_dir.mkdir(parents=True, exist_ok=True)
+
+    legacy_json = (
+        '{"published_at":"2026-11-10","title":"Legacy Episode",'
+        '"summary":"Old summary.","audio_url":"https://example.com/2026-11-10.mp3",'
+        '"byte_length":100,"duration_seconds":120,"cover_url":null}'
+    )
+    (episodes_dir / "2026-11-10.json").write_text(legacy_json, encoding="utf-8")
+    assert Episode.model_validate_json(legacy_json).transcript_url is None
+
+    custom = feed.model_copy(
+        update={"base_url": "https://example.github.io/pod&cast/"},
+    )
+    ep = custom.publish(
+        make_script(date(2026, 11, 15), "New Episode"),
+        SynthesizedAudio(mp3_bytes=b"ID3audio", duration_seconds=240),
+    )
+    assert ep.transcript_url == (
+        "https://example.github.io/pod&cast/episodes/2026-11-15.txt"
+    )
+
+    rss_xml = (dist_dir / "feed.xml").read_text(encoding="utf-8")
+    assert "pod&amp;cast/episodes/2026-11-15.txt" in rss_xml
+    root = ET.fromstring(rss_xml)  # noqa: S314
+    items = root.findall("channel/item")
+    assert [item.findtext("title") for item in items] == [
+        "New Episode",
+        "Legacy Episode",
+    ]
+    newest_transcript = items[0].find("podcast:transcript", namespaces=_NS)
+    assert newest_transcript is not None
+    assert (
+        newest_transcript.attrib["url"]
+        == "https://example.github.io/pod&cast/episodes/2026-11-15.txt"
+    )
+    assert items[1].find("podcast:transcript", namespaces=_NS) is None
