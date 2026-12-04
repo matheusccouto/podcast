@@ -10,6 +10,7 @@ from pydantic import Field
 from pydantic_settings import CliApp
 
 from podcast.agents import PodcastContext, PodcastState, llm_config, podcast_graph
+from podcast.cover import OpenRouterCoverGenerator
 from podcast.feed import Feed
 from podcast.fetcher import ExaFetcher
 from podcast.models import Episode, Script, validate_persona_voices
@@ -23,7 +24,7 @@ async def run_daily(
     *,
     today: date | None = None,
 ) -> Episode:
-    """Execute the daily curation, scriptwriting, TTS, and publishing flow."""
+    """Execute daily curation, scriptwriting, TTS, cover art, and publishing."""
     resolved = settings or Settings()
     validate_persona_voices(resolved.personas)
     target_date = today or datetime.now(UTC).date()
@@ -52,9 +53,21 @@ async def run_daily(
             model=resolved.tts_model,
             client=client,
         )
-        audio = await tts.synthesize(script.turns, title=script.title)
+        cover_generator = OpenRouterCoverGenerator(
+            api_key=resolved.openrouter_api_key,
+            model=resolved.cover_model,
+            client=client,
+        )
+        audio, cover_bytes = await asyncio.gather(
+            tts.synthesize(script.turns, title=script.title),
+            cover_generator.generate(script),
+        )
 
-    return Feed.from_settings(resolved).publish(script, audio)
+    return Feed.from_settings(resolved).publish(
+        script,
+        audio,
+        cover_bytes=cover_bytes,
+    )
 
 
 class PodcastCLI(Settings):

@@ -23,6 +23,7 @@ def test_cli_help_lists_options_and_hides_secrets(
     assert "--episode-date" in output
     assert "--llm-model" in output
     assert "--tts-model" in output
+    assert "--cover-model" in output
     assert "--podcast-language" in output
     assert "--podcast-owner-email" in output
     assert "--podcast-dist-dir" in output
@@ -72,6 +73,8 @@ def test_cli_applies_option_overrides(
             "custom/llm:free",
             "--tts-model",
             "custom/tts:free",
+            "--cover-model",
+            "custom/cover:free",
             "--podcast-language",
             "en-US",
             "--podcast-dist-dir",
@@ -85,5 +88,6 @@ def test_cli_applies_option_overrides(
     assert captured["today"] == date(2026, 11, 15)
     assert getattr(invoked_settings, "llm_model", None) == "custom/llm:free"
     assert getattr(invoked_settings, "tts_model", None) == "custom/tts:free"
+    assert getattr(invoked_settings, "cover_model", None) == "custom/cover:free"
     assert getattr(invoked_settings, "podcast_language", None) == "en-US"
     assert getattr(invoked_settings, "podcast_dist_dir", None) == dist_dir

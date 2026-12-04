@@ -239,3 +239,44 @@ def test_feed_renders_single_category_when_subcategory_is_none(
     assert category is not None
     assert category.attrib["text"] == "Science & Medicine"
     assert category.find("itunes:category", namespaces=_NS) is None
+
+
+def test_feed_publish_writes_episode_cover_and_renders_item_itunes_image(
+    feed: Feed,
+    make_script: Callable[[date, str], Script],
+    tmp_path: Path,
+) -> None:
+    """Feed.publish saves Episode JPEGs and emits <item><itunes:image> when set."""
+    dist_dir = tmp_path / "dist"
+    cover_bytes = b"\xff\xd8\xffepisode-cover-jpeg"
+
+    ep_without_cover = feed.publish(
+        make_script(date(2026, 11, 14), "Sem Capa"),
+        SynthesizedAudio(mp3_bytes=b"ID3day1", duration_seconds=200),
+    )
+    ep_with_cover = feed.publish(
+        make_script(date(2026, 11, 15), "Com Capa"),
+        SynthesizedAudio(mp3_bytes=b"ID3day2", duration_seconds=240),
+        cover_bytes=cover_bytes,
+    )
+
+    assert ep_without_cover.cover_url is None
+    assert not (dist_dir / "episodes" / "2026-11-14.jpg").exists()
+    assert (dist_dir / "episodes" / "2026-11-15.jpg").read_bytes() == cover_bytes
+    assert (
+        ep_with_cover.cover_url
+        == "https://example.github.io/podcast/episodes/2026-11-15.jpg"
+    )
+
+    rss_xml = (dist_dir / "feed.xml").read_text(encoding="utf-8")
+    root = ET.fromstring(rss_xml)  # noqa: S314
+    items = root.findall("channel/item")
+    assert len(items) == 2
+
+    newest_image = items[0].find("itunes:image", namespaces=_NS)
+    assert newest_image is not None
+    assert (
+        newest_image.attrib["href"]
+        == "https://example.github.io/podcast/episodes/2026-11-15.jpg"
+    )
+    assert items[1].find("itunes:image", namespaces=_NS) is None
