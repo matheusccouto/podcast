@@ -397,3 +397,53 @@ def test_feed_transcript_backwards_compatible_and_escapes_url(
         == "https://example.github.io/pod&cast/episodes/2026-11-15.txt"
     )
     assert items[1].find("podcast:transcript", namespaces=_NS) is None
+
+
+def test_feed_recent_episodes_returns_empty_when_missing_or_empty(
+    feed: Feed,
+) -> None:
+    """Feed.recent_episodes returns [] before any Episode is published."""
+    as_of = date(2026, 11, 15)
+    assert feed.recent_episodes(as_of) == []
+
+    (feed.dist_dir / "episodes").mkdir(parents=True)
+    assert feed.recent_episodes(as_of) == []
+
+
+def test_feed_recent_episodes_filters_window_and_sorts_newest_first(
+    feed: Feed,
+    make_script: Callable[[date, str], Script],
+) -> None:
+    """Feed.recent_episodes keeps [as_of - 7d, as_of) and sorts newest-first."""
+    audio = SynthesizedAudio(mp3_bytes=b"ID3audio", duration_seconds=120)
+    for published_at in (
+        date(2026, 11, 7),
+        date(2026, 11, 8),
+        date(2026, 11, 12),
+        date(2026, 11, 14),
+        date(2026, 11, 15),
+        date(2026, 11, 16),
+    ):
+        feed.publish(
+            make_script(published_at, f"Episode {published_at.isoformat()}"),
+            audio,
+        )
+
+    recent = feed.recent_episodes(date(2026, 11, 15))
+    assert [ep.published_at for ep in recent] == [
+        date(2026, 11, 14),
+        date(2026, 11, 12),
+        date(2026, 11, 8),
+    ]
+
+
+def test_feed_recent_episodes_fails_loudly_on_malformed_json(
+    feed: Feed,
+) -> None:
+    """Feed.recent_episodes raises ValidationError on corrupted Episode JSON."""
+    episodes_dir = feed.dist_dir / "episodes"
+    episodes_dir.mkdir(parents=True)
+    (episodes_dir / "2026-11-14.json").write_text("{not valid json", encoding="utf-8")
+
+    with pytest.raises(ValidationError):
+        feed.recent_episodes(date(2026, 11, 15))

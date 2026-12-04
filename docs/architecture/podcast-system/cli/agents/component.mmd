@@ -3,7 +3,7 @@ C4Component
 
     Container_Boundary(workflow, "src/podcast/agents/") {
         Component(graph, "Editorial Graph", "workflow.py", "Orchestrates curation -> scriptwriting flow")
-        Component(curator, "Curator", "curator/", "Ranks Stories via OpenRouter Jev and hydrates readable picks")
+        Component(curator, "Curator", "curator/", "Ranks Stories via OpenRouter Jev with 7-day Episode memory and hydrates readable picks")
         Component(writer, "Writer Subagent", "writer/", "Writes two-Persona Dialogue with voice validation")
         Component(model, "Chat Model", "model.py", "Runtime-configurable LLM binding")
     }

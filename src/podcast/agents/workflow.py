@@ -1,6 +1,7 @@
 """Editorial workflow connecting Jev Curator and Writer subagent."""
 
 import logging
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 
@@ -12,7 +13,7 @@ from pydantic import BaseModel, Field, SecretStr
 from podcast.agents.curator import Curator
 from podcast.agents.writer import WriterContext, format_writer_prompt, writer
 from podcast.fetcher import ContentFetcher
-from podcast.models import CuratedStory, Dialogue, Persona, Script, Segment
+from podcast.models import CuratedStory, Dialogue, Episode, Persona, Script, Segment
 from podcast.sources import Source
 
 logger = logging.getLogger(__name__)
@@ -28,6 +29,7 @@ class PodcastContext:
     fetcher: ContentFetcher
     curator_model: str = "jev-1.14"
     language: str = "pt-BR"
+    recent_episodes: Sequence[Episode] = ()
     client: httpx.AsyncClient | None = None
 
 
@@ -52,6 +54,7 @@ async def _curate_node(
         model=ctx.curator_model,
         source=ctx.source,
         fetcher=ctx.fetcher,
+        recent_episodes=ctx.recent_episodes,
         client=ctx.client,
     )
     segments, curated_stories = await curator.curate(news_day)

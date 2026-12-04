@@ -2,7 +2,7 @@
 
 import logging
 from dataclasses import dataclass
-from datetime import UTC, datetime, time
+from datetime import UTC, date, datetime, time, timedelta
 from email.utils import format_datetime
 from importlib import resources
 from pathlib import Path
@@ -89,6 +89,28 @@ class Feed(BaseModel):
             releases_base_url=settings.podcast_releases_base_url,
             dist_dir=settings.podcast_dist_dir,
         )
+
+    def recent_episodes(
+        self,
+        as_of: date,
+        *,
+        days: int = 7,
+    ) -> list[Episode]:
+        """Load Episodes published in `[as_of - days, as_of)`, ordered newest-first."""
+        episodes_dir = self.dist_dir / "episodes"
+        if not episodes_dir.is_dir():
+            return []
+
+        cutoff = as_of - timedelta(days=days)
+        loaded = [
+            Episode.model_validate_json(path.read_text(encoding="utf-8"))
+            for path in episodes_dir.glob("*.json")
+        ]
+        recent = [
+            episode for episode in loaded if cutoff <= episode.published_at < as_of
+        ]
+        recent.sort(key=lambda entry: entry.published_at, reverse=True)
+        return recent
 
     def publish(
         self,
