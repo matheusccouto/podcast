@@ -8,3 +8,4 @@
   4. **Security & privacy:** encryption/policy battles, major telemetry or vulnerability news.
   5. **Hardware & systems:** broad market or architectural shifts only.
 - **Skip unless major mainstream news:** Show HN, hobby/retro projects, niche kernel/compiler internals, and crypto/Web3.
+- **Freshness (when `recent_episodes` is present):** Prioritize new Stories; downrank re-posts, alternate URLs, or minor follow-ups to launches already covered in `recent_episodes`, reserving high scores for genuinely new developments.

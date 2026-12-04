@@ -28,6 +28,8 @@ async def run_daily(
     resolved = settings or Settings()
     validate_persona_voices(resolved.personas)
     target_date = today or datetime.now(UTC).date()
+    feed = Feed.from_settings(resolved)
+    recent_episodes = feed.recent_episodes(target_date)
 
     async with httpx.AsyncClient() as client:
         result = await podcast_graph.ainvoke(
@@ -39,6 +41,7 @@ async def run_daily(
                 language=resolved.podcast_language,
                 source=HackerNewsSource(client=client),
                 fetcher=ExaFetcher(api_key=resolved.exa_api_key, client=client),
+                recent_episodes=recent_episodes,
                 client=client,
             ),
             config=llm_config(
@@ -65,7 +68,7 @@ async def run_daily(
             cover_generator.generate(script),
         )
 
-    return Feed.from_settings(resolved).publish(
+    return feed.publish(
         script,
         audio,
         cover_bytes=cover_bytes,

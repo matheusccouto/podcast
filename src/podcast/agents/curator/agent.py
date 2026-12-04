@@ -1,7 +1,9 @@
 """Jev System One Curator ranking and hydrating daily candidate Stories."""
 
 import logging
+from collections.abc import Sequence
 from contextlib import nullcontext
+from dataclasses import dataclass
 from datetime import date
 from importlib import resources
 from typing import Any
@@ -10,7 +12,7 @@ import httpx
 from pydantic import SecretStr
 
 from podcast.fetcher import ContentFetcher
-from podcast.models import MAX_CONTENT_CHARS, CuratedStory, Segment, Story
+from podcast.models import MAX_CONTENT_CHARS, CuratedStory, Episode, Segment, Story
 from podcast.sources import HackerNewsSource, Source
 
 logger = logging.getLogger(__name__)
@@ -32,24 +34,16 @@ _SCORE_LEVELS = [
 ]
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Curator:
     """Ranks daily candidate Stories via OpenRouter Jev and hydrates readable picks."""
 
-    def __init__(
-        self,
-        *,
-        api_key: SecretStr,
-        fetcher: ContentFetcher,
-        model: str = "jev-1.14",
-        source: Source | None = None,
-        client: httpx.AsyncClient | None = None,
-    ) -> None:
-        """Configure Jev credentials, model, fetcher, and optional source/client."""
-        self.api_key = api_key
-        self.fetcher = fetcher
-        self.model = model
-        self.source = source
-        self.client = client
+    api_key: SecretStr
+    fetcher: ContentFetcher
+    model: str = "jev-1.14"
+    source: Source | None = None
+    recent_episodes: Sequence[Episode] = ()
+    client: httpx.AsyncClient | None = None
 
     async def _rank_stories(
         self,
@@ -59,7 +53,7 @@ class Curator:
         client: httpx.AsyncClient,
     ) -> list[Story]:
         """Rank candidate Stories in a single OpenRouter System One Jev call."""
-        state = {
+        state: dict[str, Any] = {
             "news_date": day.isoformat(),
             "taste_profile": _TASTE_PROFILE,
             "candidates": [
@@ -73,6 +67,15 @@ class Curator:
                 for story in stories
             ],
         }
+        if self.recent_episodes:
+            state["recent_episodes"] = [
+                {
+                    "date": episode.published_at.isoformat(),
+                    "title": episode.title,
+                    "summary": episode.summary,
+                }
+                for episode in self.recent_episodes
+            ]
         questions = {
             story.id: {
                 "type": "score",

@@ -3,15 +3,24 @@
 import json
 from datetime import date
 from pathlib import Path
+from typing import Any
 
+import httpx
 import pytest
 from deepeval.test_case import LLMTestCase
+from pydantic import SecretStr
 
 from evals.conftest import NDCGAtKMetric
-from podcast.agents import PodcastContext, PodcastState, llm_config, podcast_graph
+from podcast.agents import (
+    Curator,
+    PodcastContext,
+    PodcastState,
+    llm_config,
+    podcast_graph,
+)
 from podcast.feed import Feed
 from podcast.fetcher import ContentFetcher
-from podcast.models import Script, Story, SynthesizedAudio
+from podcast.models import Episode, Script, Story, SynthesizedAudio
 from podcast.settings import Settings
 from podcast.sources import Source
 
@@ -152,6 +161,97 @@ def test_ndcg_at_k_scores_exponential_ranking(
     )
     score = metric.measure(case)
     assert score == pytest.approx(expected_score, abs=1e-3)
+
+
+async def test_curator_includes_recent_episodes_in_jev_payload(
+    sample_source: Source,
+    sample_fetcher: ContentFetcher,
+) -> None:
+    """Curator includes recent_episodes metadata in Jev state when provided."""
+    captured: dict[str, Any] = {}
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        captured["body"] = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(
+            200,
+            json={
+                "answers": {
+                    "9002": {"score": 4.0},
+                    "9004": {"score": 3.0},
+                },
+            },
+        )
+
+    recent = [
+        Episode(
+            published_at=date(2026, 11, 14),
+            title="Gemini 3 Launch",
+            summary="Google released Gemini 3 with native tool use.",
+            audio_url="https://example.com/episodes/2026-11-14.mp3",
+            duration_seconds=300,
+            byte_length=4096,
+        ),
+        Episode(
+            published_at=date(2026, 11, 12),
+            title="Rust Async Kernels",
+            summary="Overview of io_uring adoption in production proxies.",
+            audio_url="https://example.com/episodes/2026-11-12.mp3",
+            duration_seconds=280,
+            byte_length=3500,
+        ),
+    ]
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        curator = Curator(
+            api_key=SecretStr("test-openrouter-key"),
+            source=sample_source,
+            fetcher=sample_fetcher,
+            recent_episodes=recent,
+            client=client,
+        )
+        segments, _ = await curator.curate(date(2026, 11, 14))
+
+    assert [seg.story_id for seg in segments] == ["9002", "9004"]
+    state = captured["body"]["state"]
+    assert "recent_episodes" in state["taste_profile"]
+    assert state["recent_episodes"] == [
+        {
+            "date": "2026-11-14",
+            "title": "Gemini 3 Launch",
+            "summary": "Google released Gemini 3 with native tool use.",
+        },
+        {
+            "date": "2026-11-12",
+            "title": "Rust Async Kernels",
+            "summary": "Overview of io_uring adoption in production proxies.",
+        },
+    ]
+
+
+async def test_curator_omits_recent_episodes_when_empty(
+    sample_source: Source,
+    sample_fetcher: ContentFetcher,
+) -> None:
+    """Curator omits recent_episodes from Jev state when none are provided."""
+    captured: dict[str, Any] = {}
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        captured["body"] = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(
+            200,
+            json={"answers": {"9002": {"score": 4.0}}},
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        curator = Curator(
+            api_key=SecretStr("test-openrouter-key"),
+            source=sample_source,
+            fetcher=sample_fetcher,
+            client=client,
+        )
+        await curator.curate(date(2026, 11, 14))
+
+    assert "recent_episodes" not in captured["body"]["state"]
 
 
 @pytest.mark.live
