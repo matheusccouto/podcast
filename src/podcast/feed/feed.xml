@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
   <channel>
     <title>{{ feed.title }}</title>
     <link>{{ feed.base_url }}</link>
@@ -31,6 +31,9 @@
       <itunes:duration>{{ item.episode.duration_seconds }}</itunes:duration>
 {% if item.episode.cover_url %}
       <itunes:image href="{{ item.episode.cover_url }}" />
+{% endif %}
+{% if item.episode.transcript_url %}
+      <podcast:transcript url="{{ item.episode.transcript_url }}" type="text/plain" language="{{ feed.language }}" />
 {% endif %}
     </item>
 {% endfor %}

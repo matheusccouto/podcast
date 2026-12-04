@@ -13,11 +13,11 @@ C4Component
         Component(agents, "Editorial Workflow", "agents/", "Workflow orchestrating nested Curator & Writer subagents")
         Component(tts, "Audio Synthesizer", "tts.py", "Multi-speaker TTS synthesis, intro/outro stinger crossfading, and -16 LUFS MP3 encoding")
         Component(cover, "Cover Generator", "cover/", "Single-shot 1400x1400 JPEG Episode cover generation via OpenRouter")
-        Component(publishing, "Feed Publisher", "feed/", "Renders RSS 2.0 template and writes Episode JSON/MP3/JPEG")
+        Component(publishing, "Feed Publisher", "feed/", "Renders RSS 2.0 template and writes Episode JSON/MP3/JPEG/TXT")
     }
 
     Boundary(hosting, "GitHub & CI Hosting") {
-        Container(pages, "GitHub Pages", "gh-pages", "feed.xml, Feed/Episode artwork & Episode JSON")
+        Container(pages, "GitHub Pages", "gh-pages", "feed.xml, Feed/Episode artwork, transcripts & Episode JSON")
         Container(releases, "GitHub Releases", "CDN assets", "Episode MP3 files")
     }
 
@@ -31,7 +31,7 @@ C4Component
     Rel(entry, cover, "Generates Episode cover from Script")
     Rel(cover, ai, "Single-shot image generation", "HTTPS")
     Rel(entry, publishing, "Publishes Script, audio & cover JPEG")
-    Rel(publishing, pages, "Outputs feed.xml, cover JPEG & JSON for Git deploy")
+    Rel(publishing, pages, "Outputs feed.xml, cover JPEG, transcript TXT & JSON for Git deploy")
     Rel(publishing, releases, "Outputs Episode MP3 for upload")
 
     UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="3")

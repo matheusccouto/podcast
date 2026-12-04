@@ -182,3 +182,4 @@ class Episode(_DomainModel):
     byte_length: int
     duration_seconds: int
     cover_url: str | None = None
+    transcript_url: str | None = None

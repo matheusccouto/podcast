@@ -10,7 +10,7 @@ C4Dynamic
     Component(cover, "Cover Generator", "cover/ + ffmpeg")
     Component(feed, "Feed Publisher", "feed/")
     Container(releases, "GitHub Releases", "MP3 assets")
-    Container(pages, "GitHub Pages", "feed.xml, Feed/Episode artwork & Episode JSON")
+    Container(pages, "GitHub Pages", "feed.xml, Feed/Episode artwork, transcripts & Episode JSON")
     System_Ext(player, "Podcast App", "RSS subscriber")
 
     Rel(cli, graph, "1. Open shared HTTP client & run editorial workflow")
@@ -23,6 +23,6 @@ C4Dynamic
     Rel(cli, cover, "7b. Generate 1400x1400 JPEG Episode cover")
     Rel(cli, feed, "8. Write Episode artifacts & render RSS Feed")
     Rel(feed, releases, "9. Upload Episode MP3 first")
-    Rel(feed, pages, "10. Publish updated feed.xml, artwork & JSON")
+    Rel(feed, pages, "10. Publish updated feed.xml, artwork, transcript & JSON")
     Rel(player, pages, "11. Poll feed.xml")
     Rel(player, releases, "12. Stream Episode MP3")

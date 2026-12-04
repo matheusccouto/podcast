@@ -12,7 +12,7 @@ from urllib.parse import urljoin
 from jinja2 import Environment
 from pydantic import BaseModel, ConfigDict, Field
 
-from podcast.models import Episode, Script, SynthesizedAudio
+from podcast.models import Episode, Persona, Script, SynthesizedAudio
 from podcast.settings import OWNER_EMAIL_PATTERN, Settings
 
 logger = logging.getLogger(__name__)
@@ -30,6 +30,23 @@ class _FeedItem:
     episode: Episode
     guid: str
     pub_date: str
+
+
+def _format_transcript(
+    script: Script,
+    personas: tuple[Persona, Persona] | None = None,
+) -> str:
+    """Format Script turns as clean verbatim speaker-labeled text."""
+    speaker_by_voice = (
+        {persona.voice_id: persona.name for persona in personas}
+        if personas is not None
+        else {}
+    )
+    blocks = [
+        f"{speaker_by_voice.get(turn.voice, turn.voice)}: {turn.text}"
+        for turn in script.turns
+    ]
+    return "\n\n".join(blocks) + "\n"
 
 
 class Feed(BaseModel):
@@ -78,17 +95,25 @@ class Feed(BaseModel):
         script: Script,
         audio: SynthesizedAudio,
         cover_bytes: bytes | None = None,
+        personas: tuple[Persona, Persona] | None = None,
     ) -> Episode:
-        """Write Episode audio/cover/metadata and regenerate newest-first feed.xml."""
+        """Write Episode audio/transcript/cover/metadata and regenerate feed.xml."""
         slug = script.published_at.isoformat()
         episodes_dir = self.dist_dir / "episodes"
         episodes_dir.mkdir(parents=True, exist_ok=True)
+        base_prefix = f"{self.base_url.rstrip('/')}/"
 
         (episodes_dir / f"{slug}.mp3").write_bytes(audio.mp3_bytes)
+        (episodes_dir / f"{slug}.txt").write_text(
+            _format_transcript(script, personas),
+            encoding="utf-8",
+        )
+        transcript_url = urljoin(base_prefix, f"episodes/{slug}.txt")
+
         cover_url: str | None = None
         if cover_bytes is not None:
             (episodes_dir / f"{slug}.jpg").write_bytes(cover_bytes)
-            cover_url = f"{self.base_url.rstrip('/')}/episodes/{slug}.jpg"
+            cover_url = urljoin(base_prefix, f"episodes/{slug}.jpg")
 
         releases_base = self.releases_base_url.rstrip("/")
         episode = Episode(
@@ -99,6 +124,7 @@ class Feed(BaseModel):
             byte_length=len(audio.mp3_bytes),
             duration_seconds=audio.duration_seconds,
             cover_url=cover_url,
+            transcript_url=transcript_url,
         )
         (episodes_dir / f"{slug}.json").write_text(
             episode.model_dump_json(indent=2),
