@@ -3,12 +3,22 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, CliSuppress, SettingsConfigDict
 
 from podcast.models import Persona
 
 OWNER_EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+
+
+def _default_static_asset(filename: str) -> Path:
+    """Resolve a repository static asset independent of current working directory."""
+    repo_asset = Path(__file__).resolve().parents[2] / "static" / filename
+    return repo_asset if repo_asset.is_file() else Path("static") / filename
+
+
+DEFAULT_INTRO_PATH = _default_static_asset("intro.mp3")
+DEFAULT_OUTRO_PATH = _default_static_asset("outro.mp3")
 
 
 class Settings(BaseSettings):
@@ -90,8 +100,24 @@ class Settings(BaseSettings):
         default=Path("dist"),
         description="Output directory for published RSS Feed and Episode files.",
     )
+    podcast_intro_path: Path | None = Field(
+        default=DEFAULT_INTRO_PATH,
+        description="Optional path to static intro stinger audio (empty to disable).",
+    )
+    podcast_outro_path: Path | None = Field(
+        default=DEFAULT_OUTRO_PATH,
+        description="Optional path to static outro stinger audio (empty to disable).",
+    )
     persona_a_voice_id: CliSuppress[str] = "Charon"
     persona_b_voice_id: CliSuppress[str] = "Aoede"
+
+    @field_validator("podcast_intro_path", "podcast_outro_path", mode="before")
+    @classmethod
+    def _empty_stinger_path_to_none(cls, value: object) -> object:
+        """Treat empty or whitespace-only stinger path values as disabled (None)."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     @property
     def personas(self) -> tuple[Persona, Persona]:

@@ -6,6 +6,8 @@ import re
 import shutil
 import struct
 import subprocess
+import tempfile
+from pathlib import Path
 
 import httpx
 import pytest
@@ -38,22 +40,50 @@ def _probe_mp3(mp3_bytes: bytes) -> dict[str, object]:
     """Inspect encoded MP3 streams and container metadata with ffprobe."""
     ffprobe_bin = shutil.which("ffprobe")
     assert ffprobe_bin is not None
-    result = subprocess.run(  # noqa: S603
+    with tempfile.NamedTemporaryFile(suffix=".mp3") as tmp:
+        tmp.write(mp3_bytes)
+        tmp.flush()
+        result = subprocess.run(  # noqa: S603
+            [
+                ffprobe_bin,
+                "-v",
+                "error",
+                "-show_format",
+                "-show_streams",
+                "-of",
+                "json",
+                tmp.name,
+            ],
+            capture_output=True,
+            check=True,
+        )
+    return json.loads(result.stdout)
+
+
+def _create_stinger_mp3(path: Path, *, seconds: int, frequency_hz: int = 330) -> Path:
+    """Create a stereo 48kHz MP3 fixture stinger via ffmpeg."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    assert ffmpeg_bin is not None
+    subprocess.run(  # noqa: S603
         [
-            ffprobe_bin,
-            "-v",
-            "error",
-            "-show_format",
-            "-show_streams",
-            "-of",
-            "json",
-            "pipe:0",
+            ffmpeg_bin,
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"sine=frequency={frequency_hz}:sample_rate=48000:duration={seconds}",
+            "-ac",
+            "2",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "128k",
+            str(path),
         ],
-        input=mp3_bytes,
         capture_output=True,
         check=True,
     )
-    return json.loads(result.stdout)
+    return path
 
 
 def _measure_loudness(mp3_bytes: bytes) -> tuple[float, float]:
@@ -285,6 +315,149 @@ async def test_synthesize_rejects_empty_pcm_audio(
         tts = OpenRouterTTS(api_key=SecretStr("unused"), client=client)
         with pytest.raises(ValueError, match="empty PCM"):
             await tts.synthesize(sample_turns, title="Empty PCM")
+
+
+async def test_synthesize_concatenates_intro_and_outro_stingers_with_loudnorm(
+    sample_turns: list[SpeechTurn],
+    tmp_path: Path,
+) -> None:
+    """Intro and outro stingers crossfade around dialogue into a -16 LUFS MP3."""
+    intro_path = _create_stinger_mp3(
+        tmp_path / "intro.mp3",
+        seconds=2,
+        frequency_hz=330,
+    )
+    outro_path = _create_stinger_mp3(
+        tmp_path / "outro.mp3",
+        seconds=2,
+        frequency_hz=550,
+    )
+    dialogue_pcm = _generate_sine_pcm(seconds=3, amplitude=8_000)
+    transport = httpx.MockTransport(
+        lambda _req: httpx.Response(
+            200,
+            content=dialogue_pcm,
+            headers={"content-type": "audio/pcm; rate=24000; channels=1"},
+        ),
+    )
+
+    async with httpx.AsyncClient(transport=transport) as client:
+        plain_tts = OpenRouterTTS(api_key=SecretStr("unused"), client=client)
+        plain_audio = await plain_tts.synthesize(sample_turns, title="Dialogue Only")
+
+        branded_tts = OpenRouterTTS(
+            api_key=SecretStr("unused"),
+            intro_path=intro_path,
+            outro_path=outro_path,
+            client=client,
+        )
+        branded_audio = await branded_tts.synthesize(sample_turns, title="Branded Ep")
+
+    assert branded_audio.mp3_bytes[:3] == b"ID3"
+    probe = _probe_mp3(branded_audio.mp3_bytes)
+    assert isinstance(probe["format"], dict)
+    assert probe["format"]["format_name"] == "mp3"
+    assert probe["format"]["tags"]["title"] == "Branded Ep"
+    probed_duration = float(probe["format"]["duration"])
+    assert branded_audio.duration_seconds == round(probed_duration)
+    assert branded_audio.duration_seconds > plain_audio.duration_seconds
+    assert 5.5 <= probed_duration <= 6.5
+
+    integrated_lufs, true_peak_dbtp = _measure_loudness(branded_audio.mp3_bytes)
+    assert -17.5 <= integrated_lufs <= -14.5
+    assert true_peak_dbtp <= -1.5
+
+
+@pytest.mark.parametrize("which", ["intro", "outro"])
+async def test_synthesize_supports_single_stinger(
+    sample_turns: list[SpeechTurn],
+    tmp_path: Path,
+    which: str,
+) -> None:
+    """Configuring only intro or only outro produces a valid longer MP3."""
+    stinger_path = _create_stinger_mp3(tmp_path / f"{which}.mp3", seconds=2)
+    dialogue_pcm = _generate_sine_pcm(seconds=3, amplitude=8_000)
+    transport = httpx.MockTransport(
+        lambda _req: httpx.Response(
+            200,
+            content=dialogue_pcm,
+            headers={"content-type": "audio/pcm; rate=24000; channels=1"},
+        ),
+    )
+    kwargs: dict[str, Path | None] = {
+        "intro_path": stinger_path if which == "intro" else None,
+        "outro_path": stinger_path if which == "outro" else None,
+    }
+
+    async with httpx.AsyncClient(transport=transport) as client:
+        tts = OpenRouterTTS(
+            api_key=SecretStr("unused"),
+            intro_path=kwargs["intro_path"],
+            outro_path=kwargs["outro_path"],
+            client=client,
+        )
+        audio = await tts.synthesize(sample_turns, title=f"Single {which}")
+
+    probe = _probe_mp3(audio.mp3_bytes)
+    assert isinstance(probe["format"], dict)
+    probed_duration = float(probe["format"]["duration"])
+    assert audio.duration_seconds == round(probed_duration)
+    assert 4.0 <= probed_duration <= 5.0
+
+
+@pytest.mark.parametrize("which", ["intro", "outro"])
+async def test_synthesize_fails_loudly_on_missing_stinger_path(
+    sample_turns: list[SpeechTurn],
+    tmp_path: Path,
+    which: str,
+) -> None:
+    """Missing configured stinger path raises FileNotFoundError before API calls."""
+    missing_path = tmp_path / f"missing_{which}.mp3"
+    http_called = False
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        nonlocal http_called
+        http_called = True
+        return httpx.Response(500)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        tts = OpenRouterTTS(
+            api_key=SecretStr("unused"),
+            intro_path=missing_path if which == "intro" else None,
+            outro_path=missing_path if which == "outro" else None,
+            client=client,
+        )
+        with pytest.raises(FileNotFoundError, match=which):
+            await tts.synthesize(sample_turns, title="Missing Stinger")
+
+    assert not http_called
+
+
+def test_settings_default_stingers_resolve_static_assets_and_allow_disabling(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Settings resolves default static stingers from any CWD and disables on empty."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("EXA_API_KEY", "test-exa-key")
+    monkeypatch.setenv("PODCAST_OWNER_EMAIL", "owner@example.com")
+    monkeypatch.delenv("PODCAST_INTRO_PATH", raising=False)
+    monkeypatch.delenv("PODCAST_OUTRO_PATH", raising=False)
+
+    default_settings = Settings(_env_file=None)  # type: ignore[call-arg]
+    assert default_settings.podcast_intro_path is not None
+    assert default_settings.podcast_outro_path is not None
+    assert default_settings.podcast_intro_path.is_file()
+    assert default_settings.podcast_outro_path.is_file()
+    assert default_settings.podcast_intro_path.name == "intro.mp3"
+    assert default_settings.podcast_outro_path.name == "outro.mp3"
+
+    monkeypatch.setenv("PODCAST_INTRO_PATH", "")
+    monkeypatch.setenv("PODCAST_OUTRO_PATH", "   ")
+    disabled_settings = Settings(_env_file=None)  # type: ignore[call-arg]
+    assert disabled_settings.podcast_intro_path is None
+    assert disabled_settings.podcast_outro_path is None
 
 
 @pytest.mark.live

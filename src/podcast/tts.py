@@ -1,10 +1,13 @@
 """Multi-speaker TTS synthesis via OpenRouter and MP3 encoding."""
 
+import asyncio
 import logging
 import re
 import shutil
+import tempfile
 from collections.abc import Sequence
 from contextlib import nullcontext
+from pathlib import Path
 
 import httpx
 from ffmpeg.asyncio import FFmpeg
@@ -16,8 +19,10 @@ logger = logging.getLogger(__name__)
 
 _REQUEST_TIMEOUT_SECONDS = 180.0
 _BATCH_PAUSE_SECONDS = 0.15
+_CROSSFADE_SECONDS = 0.5
 _DEFAULT_MAX_BATCH_CHARS = 2_400
 _LOUDNORM_FILTER = "loudnorm=I=-16:TP=-1.5:LRA=11"
+_STINGER_FORMAT_FILTER = "aresample=48000,aformat=channel_layouts=stereo"
 _RATE_RE = re.compile(r"rate=(\d+)")
 _CHANNELS_RE = re.compile(r"channels=(\d+)")
 
@@ -25,20 +30,24 @@ _CHANNELS_RE = re.compile(r"channels=(\d+)")
 class OpenRouterTTS:
     """Synthesizes multi-speaker SpeechTurns via OpenRouter and encodes MP3."""
 
-    def __init__(
+    def __init__(  # noqa: PLR0913
         self,
         *,
         api_key: SecretStr,
         model: str = "google/gemini-3.8-flash-tts",
         base_url: str = "https://openrouter.ai/api/v1",
         max_batch_chars: int = _DEFAULT_MAX_BATCH_CHARS,
+        intro_path: Path | None = None,
+        outro_path: Path | None = None,
         client: httpx.AsyncClient | None = None,
     ) -> None:
-        """Store OpenRouter credentials, TTS model identifier, and optional client."""
+        """Store OpenRouter credentials, TTS model, optional stingers, and client."""
         self.api_key = api_key
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.max_batch_chars = max_batch_chars
+        self.intro_path = intro_path
+        self.outro_path = outro_path
         self.client = client
 
     def _batch_turns(self, turns: Sequence[SpeechTurn]) -> list[list[SpeechTurn]]:
@@ -75,6 +84,14 @@ class OpenRouterTTS:
         if ffmpeg_bin is None:
             msg = "ffmpeg binary not found in PATH"
             raise FileNotFoundError(msg)
+        ffprobe_bin = shutil.which("ffprobe")
+        if ffprobe_bin is None:
+            msg = "ffprobe binary not found in PATH"
+            raise FileNotFoundError(msg)
+        for label, path in (("intro", self.intro_path), ("outro", self.outro_path)):
+            if path is not None and not path.is_file():
+                msg = f"Configured {label} stinger file not found: {path}"
+                raise FileNotFoundError(msg)
 
         batches = self._batch_turns(turns)
         pcm_chunks: list[bytes] = []
@@ -102,12 +119,10 @@ class OpenRouterTTS:
         sample_rate, channels = audio_format
         pause = b"\x00" * (int(sample_rate * _BATCH_PAUSE_SECONDS) * channels * 2)
         pcm_bytes = pause.join(pcm_chunks)
-        duration_seconds = round(len(pcm_bytes) / (sample_rate * channels * 2))
-        mp3_bytes = await self._encode_mp3(
-            ffmpeg_bin=ffmpeg_bin,
+        mp3_bytes, duration_seconds = await self._encode_mp3(
+            media_bins=(ffmpeg_bin, ffprobe_bin),
             pcm_bytes=pcm_bytes,
-            sample_rate=sample_rate,
-            channels=channels,
+            audio_format=audio_format,
             title=title,
         )
         logger.info(
@@ -164,28 +179,89 @@ class OpenRouterTTS:
             raise ValueError(msg)
         return pcm_bytes, sample_rate, channels
 
-    @staticmethod
     async def _encode_mp3(
+        self,
         *,
-        ffmpeg_bin: str,
+        media_bins: tuple[str, str],
         pcm_bytes: bytes,
-        sample_rate: int,
-        channels: int,
+        audio_format: tuple[int, int],
         title: str,
-    ) -> bytes:
-        """Encode s16le PCM bytes into -16 LUFS loudnorm ID3v2.3 MP3 via ffmpeg."""
-        ffmpeg = (
-            FFmpeg(executable=ffmpeg_bin)
-            .option("y")
-            .input("pipe:0", f="s16le", ar=sample_rate, ac=channels)
-            .output(
-                "pipe:1",
+    ) -> tuple[bytes, int]:
+        """Encode PCM (with optional stingers) into -16 LUFS ID3v2.3 MP3 via ffmpeg."""
+        ffmpeg_bin, ffprobe_bin = media_bins
+        sample_rate, channels = audio_format
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            output_path = Path(tmp_dir) / "episode.mp3"
+            ffmpeg = (
+                FFmpeg(executable=ffmpeg_bin)
+                .option("y")
+                .input("pipe:0", f="s16le", ar=sample_rate, ac=channels)
+            )
+            if self.intro_path is None and self.outro_path is None:
+                stream_option: dict[str, str] = {"af": _LOUDNORM_FILTER}
+            else:
+                filter_parts = [
+                    f"[0:a]{_LOUDNORM_FILTER},{_STINGER_FORMAT_FILTER}[dlg]",
+                ]
+                current_label = "dlg"
+                next_input = 1
+                if self.intro_path is not None:
+                    ffmpeg = ffmpeg.input(str(self.intro_path))
+                    filter_parts.append(
+                        f"[{next_input}:a]{_STINGER_FORMAT_FILTER}[intro]",
+                    )
+                    filter_parts.append(
+                        f"[intro][{current_label}]acrossfade="
+                        f"d={_CROSSFADE_SECONDS}:c1=tri:c2=tri[with_intro]",
+                    )
+                    current_label = "with_intro"
+                    next_input += 1
+                if self.outro_path is not None:
+                    ffmpeg = ffmpeg.input(str(self.outro_path))
+                    filter_parts.append(
+                        f"[{next_input}:a]{_STINGER_FORMAT_FILTER}[outro]",
+                    )
+                    filter_parts.append(
+                        f"[{current_label}][outro]acrossfade="
+                        f"d={_CROSSFADE_SECONDS}:c1=tri:c2=tri[with_outro]",
+                    )
+                    current_label = "with_outro"
+                filter_parts.append(f"[{current_label}]{_LOUDNORM_FILTER}[out]")
+                ffmpeg = ffmpeg.option("filter_complex", ";".join(filter_parts))
+                stream_option = {"map": "[out]"}
+
+            await ffmpeg.output(
+                str(output_path),
                 {"codec:a": "libmp3lame", "b:a": "128k"},
-                af=_LOUDNORM_FILTER,
                 write_id3v2=1,
                 id3v2_version=3,
                 metadata=f"title={title}",
                 f="mp3",
+                **stream_option,
+            ).execute(pcm_bytes)
+            duration_seconds = await self._probe_duration_seconds(
+                ffprobe_bin=ffprobe_bin,
+                mp3_path=output_path,
             )
+            return output_path.read_bytes(), duration_seconds
+
+    @staticmethod
+    async def _probe_duration_seconds(*, ffprobe_bin: str, mp3_path: Path) -> int:
+        """Probe exact encoded MP3 duration in rounded seconds via ffprobe."""
+        proc = await asyncio.create_subprocess_exec(
+            ffprobe_bin,
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(mp3_path),
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
         )
-        return await ffmpeg.execute(pcm_bytes)
+        stdout, stderr = await proc.communicate()
+        if proc.returncode != 0:
+            msg = f"ffprobe failed ({proc.returncode}): {stderr.decode().strip()}"
+            raise RuntimeError(msg)
+        return round(float(stdout.decode().strip()))
