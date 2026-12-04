@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Daily Diff em Português</title>
+    <link>https://matheusccouto.github.io/podcast</link>
+    <description>Resumo diário de tecnologia, engenharia e inteligência artificial em português.</description>
+    <language>pt-BR</language>
+    <itunes:author>Matheus Couto</itunes:author>
+    <itunes:owner>
+      <itunes:name>Matheus Couto</itunes:name>
+      <itunes:email>dailydiff@agentmail.to</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://matheusccouto.github.io/podcast/cover.jpg" />
+    <itunes:type>episodic</itunes:type>
+
+    <itunes:category text="Technology">
+      <itunes:category text="Tech News" />
+    </itunes:category>
+
+    <itunes:explicit>false</itunes:explicit>
+    <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Soberania em pilha: do 9B europeu ao data center em órbita</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-04</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Carlos e Alice percorrem cinco notícias que, juntas, formam um mapa de quem controla a computação: o Prelude 9B do consórcio OpenEuroLLM e o dinheiro público europeu por trás dele; os data centers em órbita da Nvidia com a SpaceX e a física implacável do resfriamento radiativo; o Rex, terminal multiplexador que agora é aberto a todos mas segue com cliente fechado; o MiniMax-M4, que bate o GB300 da Nvidia rodando em chip chinês; e a declaração conjunta das big techs sobre criptografia pós-quântica. O fio condutor: soberania tecnológica não é um produto, é uma pilha — e você só manda até a camada que realmente controla.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-04.mp3" length="7565359" type="audio/mpeg" />
+      <itunes:duration>473</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-04.jpg" />
+
+    </item>
+
+  </channel>
+</rss>
