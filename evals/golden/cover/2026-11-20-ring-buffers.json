@@ -1,0 +1,27 @@
+{
+  "published_at": "2026-11-20",
+  "title": "Ring Buffers no Kernel",
+  "summary": "Como io_uring e ring buffers sem cópia reduzem latência de cauda em proxies de alta carga.",
+  "language": "pt-BR",
+  "segments": [
+    {
+      "story_id": "9002",
+      "title": "Zero-Copy Ring Buffers in Rust Async Kernels",
+      "url": "https://example.com/rust-ringbuf",
+      "key_facts": [
+        "Latência de cauda caiu 42% em proxies de alta carga.",
+        "Elimina alocações por pacote no caminho crítico do kernel."
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "voice": "persona_a",
+      "text": "Hoje abrimos o episódio falando sobre ring buffers sem cópia no kernel Linux."
+    },
+    {
+      "voice": "persona_b",
+      "text": "A combinação com io_uring cortou quarenta e dois por cento da latência de cauda."
+    }
+  ]
+}

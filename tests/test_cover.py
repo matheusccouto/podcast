@@ -10,9 +10,12 @@ from pathlib import Path
 
 import httpx
 import pytest
+from deepeval.metrics import GEval
+from deepeval.models import OpenRouterModel
 from ffmpeg.asyncio import FFmpeg
 from pydantic import SecretStr
 
+from evals.conftest import build_cover_metrics, load_cover_dataset
 from podcast.cover import (
     COVER_SIZE,
     DEFAULT_COVER_MODEL,
@@ -288,3 +291,40 @@ def test_default_reference_cover_resolves_outside_repo_root(
     assert DEFAULT_REFERENCE_COVER.is_absolute()
     assert DEFAULT_REFERENCE_COVER.name == "cover.jpg"
     assert DEFAULT_REFERENCE_COVER.is_file()
+
+
+def test_load_cover_dataset_validates_golden_scripts() -> None:
+    """Cover golden dataset loads valid pt-BR Script fixtures."""
+    dataset = load_cover_dataset()
+
+    assert len(dataset.goldens) >= 3
+    for golden in dataset.goldens:
+        assert golden.name
+        assert golden.additional_metadata is not None
+        script = Script.model_validate(golden.additional_metadata["script"])
+        assert script.language == "pt-BR"
+        assert script.segments
+
+
+def test_build_cover_metrics_uses_positive_framing_and_mece_rubrics() -> None:
+    """Cover GEval metrics define positive-framed steps and MECE 0-10 rubrics."""
+    judge = OpenRouterModel(model="google/gemini-3.8-flash", api_key="test-key")
+    metrics = build_cover_metrics(judge)
+
+    assert [metric.__name__ for metric in metrics] == [
+        "pt-BR Orthography [GEval]",
+        "50x50px Thumbnail Legibility [GEval]",
+        "Master Cover Visual Consistency [GEval]",
+    ]
+    for metric in metrics:
+        assert isinstance(metric, GEval)
+        assert metric.evaluation_steps
+        assert metric.rubric
+        covered: list[int] = []
+        for band in metric.rubric:
+            start, end = band.score_range
+            covered.extend(range(start, end + 1))
+            assert _NEGATION_RE.search(band.expected_outcome) is None
+        assert covered == list(range(11))
+        for step in metric.evaluation_steps:
+            assert _NEGATION_RE.search(step) is None
