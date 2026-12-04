@@ -49,8 +49,8 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
-          PERSONA_A_VOICE_ID: ${{ secrets.PERSONA_A_VOICE_ID }}
-          PERSONA_B_VOICE_ID: ${{ secrets.PERSONA_B_VOICE_ID }}
+          PERSONA_A_VOICE_ID: ${{ vars.PERSONA_A_VOICE_ID || 'Charon' }}
+          PERSONA_B_VOICE_ID: ${{ vars.PERSONA_B_VOICE_ID || 'Aoede' }}
           CURATOR_MODEL: ${{ vars.CURATOR_MODEL || 'jev-1.14' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'deepseek/deepseek-v4.1-flash' }}
           TTS_MODEL: ${{ vars.TTS_MODEL || 'google/gemini-3.8-flash-tts' }}
