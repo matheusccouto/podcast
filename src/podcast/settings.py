@@ -35,6 +35,10 @@ class Settings(BaseSettings):
         default="google/gemini-3.8-flash-tts",
         description="OpenRouter TTS model ID.",
     )
+    cover_model: str = Field(
+        default="google/gemini-nano-banana-2.1",
+        description="OpenRouter image model ID for per-Episode cover generation.",
+    )
     podcast_language: str = Field(
         default="pt-BR",
         description="Target spoken Episode language (e.g. pt-BR).",
