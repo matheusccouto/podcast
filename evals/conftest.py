@@ -440,8 +440,12 @@ def build_script_metrics(jev_judge: OpenRouterJevModel) -> list[BaseMetric]:
             ),
             Noul(
                 "actual_output uses natural, idiomatic spoken phrasing native "
-                "to its language rather than stiff word-for-word translations "
-                "or awkward foreign-language calques.",
+                "to its language, free of stiff word-for-word translations, "
+                "awkward foreign-language calques, or over-translated English "
+                "tech jargon (keeping established English engineering/AI terms "
+                "like 'stack', 'Mixture of Experts', or 'self-hosted' natural "
+                "in English rather than literal calques like 'pilha', 'mistura "
+                "de especialistas', or 'auto-hospedado').",
             ),
         ],
         system_one_model=jev_judge,
