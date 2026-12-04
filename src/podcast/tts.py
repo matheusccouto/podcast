@@ -19,7 +19,8 @@ logger = logging.getLogger(__name__)
 
 _REQUEST_TIMEOUT_SECONDS = 180.0
 _BATCH_PAUSE_SECONDS = 0.15
-_CROSSFADE_SECONDS = 0.5
+_INTRO_PAUSE_SECONDS = 0.3
+_OUTRO_PAUSE_SECONDS = 0.6
 _DEFAULT_MAX_BATCH_CHARS = 2_400
 _LOUDNORM_FILTER = "loudnorm=I=-16:TP=-1.5:LRA=11"
 _STINGER_FORMAT_FILTER = "aresample=48000,aformat=channel_layouts=stereo"
@@ -200,33 +201,37 @@ class OpenRouterTTS:
             if self.intro_path is None and self.outro_path is None:
                 stream_option: dict[str, str] = {"af": _LOUDNORM_FILTER}
             else:
-                filter_parts = [
-                    f"[0:a]{_LOUDNORM_FILTER},{_STINGER_FORMAT_FILTER}[dlg]",
-                ]
-                current_label = "dlg"
+                filter_parts: list[str] = []
+                concat_labels: list[str] = []
                 next_input = 1
+
                 if self.intro_path is not None:
                     ffmpeg = ffmpeg.input(str(self.intro_path))
                     filter_parts.append(
-                        f"[{next_input}:a]{_STINGER_FORMAT_FILTER}[intro]",
+                        f"[{next_input}:a]{_STINGER_FORMAT_FILTER},"
+                        f"apad=pad_dur={_INTRO_PAUSE_SECONDS}[intro]",
                     )
-                    filter_parts.append(
-                        f"[intro][{current_label}]acrossfade="
-                        f"d={_CROSSFADE_SECONDS}:c1=tri:c2=tri[with_intro]",
-                    )
-                    current_label = "with_intro"
+                    concat_labels.append("[intro]")
                     next_input += 1
+
+                dlg_filters = f"{_LOUDNORM_FILTER},{_STINGER_FORMAT_FILTER}"
+                if self.outro_path is not None:
+                    dlg_filters = f"{dlg_filters},apad=pad_dur={_OUTRO_PAUSE_SECONDS}"
+                filter_parts.append(f"[0:a]{dlg_filters}[dlg]")
+                concat_labels.append("[dlg]")
+
                 if self.outro_path is not None:
                     ffmpeg = ffmpeg.input(str(self.outro_path))
                     filter_parts.append(
                         f"[{next_input}:a]{_STINGER_FORMAT_FILTER}[outro]",
                     )
-                    filter_parts.append(
-                        f"[{current_label}][outro]acrossfade="
-                        f"d={_CROSSFADE_SECONDS}:c1=tri:c2=tri[with_outro]",
-                    )
-                    current_label = "with_outro"
-                filter_parts.append(f"[{current_label}]{_LOUDNORM_FILTER}[out]")
+                    concat_labels.append("[outro]")
+
+                concat_inputs = "".join(concat_labels)
+                filter_parts.append(
+                    f"{concat_inputs}concat=n={len(concat_labels)}:v=0:a=1,"
+                    f"{_LOUDNORM_FILTER}[out]",
+                )
                 ffmpeg = ffmpeg.option("filter_complex", ";".join(filter_parts))
                 stream_option = {"map": "[out]"}
 

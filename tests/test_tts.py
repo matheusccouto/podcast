@@ -321,7 +321,7 @@ async def test_synthesize_concatenates_intro_and_outro_stingers_with_loudnorm(
     sample_turns: list[SpeechTurn],
     tmp_path: Path,
 ) -> None:
-    """Intro and outro stingers crossfade around dialogue into a -16 LUFS MP3."""
+    """Intro and outro stingers join around dialogue with clean pauses at -16 LUFS."""
     intro_path = _create_stinger_mp3(
         tmp_path / "intro.mp3",
         seconds=2,
@@ -353,6 +353,7 @@ async def test_synthesize_concatenates_intro_and_outro_stingers_with_loudnorm(
         )
         branded_audio = await branded_tts.synthesize(sample_turns, title="Branded Ep")
 
+    assert plain_audio.duration_seconds == 3
     assert branded_audio.mp3_bytes[:3] == b"ID3"
     probe = _probe_mp3(branded_audio.mp3_bytes)
     assert isinstance(probe["format"], dict)
@@ -361,20 +362,24 @@ async def test_synthesize_concatenates_intro_and_outro_stingers_with_loudnorm(
     probed_duration = float(probe["format"]["duration"])
     assert branded_audio.duration_seconds == round(probed_duration)
     assert branded_audio.duration_seconds > plain_audio.duration_seconds
-    assert 5.5 <= probed_duration <= 6.5
+    assert 7.7 <= probed_duration <= 8.2
 
     integrated_lufs, true_peak_dbtp = _measure_loudness(branded_audio.mp3_bytes)
     assert -17.5 <= integrated_lufs <= -14.5
     assert true_peak_dbtp <= -1.5
 
 
-@pytest.mark.parametrize("which", ["intro", "outro"])
+@pytest.mark.parametrize(
+    ("which", "expected_pause_seconds"),
+    [("intro", 0.3), ("outro", 0.6)],
+)
 async def test_synthesize_supports_single_stinger(
     sample_turns: list[SpeechTurn],
     tmp_path: Path,
     which: str,
+    expected_pause_seconds: float,
 ) -> None:
-    """Configuring only intro or only outro produces a valid longer MP3."""
+    """Configuring only intro or only outro adds its breathing-room pause."""
     stinger_path = _create_stinger_mp3(tmp_path / f"{which}.mp3", seconds=2)
     dialogue_pcm = _generate_sine_pcm(seconds=3, amplitude=8_000)
     transport = httpx.MockTransport(
@@ -401,8 +406,9 @@ async def test_synthesize_supports_single_stinger(
     probe = _probe_mp3(audio.mp3_bytes)
     assert isinstance(probe["format"], dict)
     probed_duration = float(probe["format"]["duration"])
+    expected_duration = 2.0 + 3.0 + expected_pause_seconds
     assert audio.duration_seconds == round(probed_duration)
-    assert 4.0 <= probed_duration <= 5.0
+    assert expected_duration - 0.15 <= probed_duration <= expected_duration + 0.25
 
 
 @pytest.mark.parametrize("which", ["intro", "outro"])
