@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
   <channel>
     <title>Daily Diff em Português</title>
     <link>https://matheusccouto.github.io/podcast</link>
@@ -21,14 +21,17 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
-      <title>Soberania em pilha: do 9B europeu ao data center em órbita</title>
+      <title>Soberania, radiadores e terminal multiplexer: o resumo da semana</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-04</guid>
       <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
-      <description>Carlos e Alice percorrem cinco notícias que, juntas, formam um mapa de quem controla a computação: o Prelude 9B do consórcio OpenEuroLLM e o dinheiro público europeu por trás dele; os data centers em órbita da Nvidia com a SpaceX e a física implacável do resfriamento radiativo; o Rex, terminal multiplexador que agora é aberto a todos mas segue com cliente fechado; o MiniMax-M4, que bate o GB300 da Nvidia rodando em chip chinês; e a declaração conjunta das big techs sobre criptografia pós-quântica. O fio condutor: soberania tecnológica não é um produto, é uma pilha — e você só manda até a camada que realmente controla.</description>
-      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-04.mp3" length="7565359" type="audio/mpeg" />
-      <itunes:duration>473</itunes:duration>
+      <description>Carlos e Alice destrincham cinco notícias da semana: o Prelude 9B do consórcio OpenEuroLLM e o que &#34;open source de verdade&#34; significa na prática; os datacenters orbitais da Nvidia com a SpaceX e a física cruel do calor no vácuo; o Rex, o multiplexer de terminal que quer virar plataforma para tudo; o MiniMax-M4 rodando em silício chinês; e o plano da Cloudflare de ficar totalmente post-quantum em 2027.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-04.mp3" length="8089848" type="audio/mpeg" />
+      <itunes:duration>506</itunes:duration>
 
       <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-04.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-04.txt" type="text/plain" language="pt-BR" />
 
     </item>
 

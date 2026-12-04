@@ -1,9 +1,10 @@
 {
   "published_at": "2026-12-04",
-  "title": "Soberania em pilha: do 9B europeu ao data center em órbita",
-  "summary": "Carlos e Alice percorrem cinco notícias que, juntas, formam um mapa de quem controla a computação: o Prelude 9B do consórcio OpenEuroLLM e o dinheiro público europeu por trás dele; os data centers em órbita da Nvidia com a SpaceX e a física implacável do resfriamento radiativo; o Rex, terminal multiplexador que agora é aberto a todos mas segue com cliente fechado; o MiniMax-M4, que bate o GB300 da Nvidia rodando em chip chinês; e a declaração conjunta das big techs sobre criptografia pós-quântica. O fio condutor: soberania tecnológica não é um produto, é uma pilha — e você só manda até a camada que realmente controla.",
+  "title": "Soberania, radiadores e terminal multiplexer: o resumo da semana",
+  "summary": "Carlos e Alice destrincham cinco notícias da semana: o Prelude 9B do consórcio OpenEuroLLM e o que \"open source de verdade\" significa na prática; os datacenters orbitais da Nvidia com a SpaceX e a física cruel do calor no vácuo; o Rex, o multiplexer de terminal que quer virar plataforma para tudo; o MiniMax-M4 rodando em silício chinês; e o plano da Cloudflare de ficar totalmente post-quantum em 2027.",
   "audio_url": "https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-04.mp3",
-  "byte_length": 7565359,
-  "duration_seconds": 473,
-  "cover_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-04.jpg"
+  "byte_length": 8089848,
+  "duration_seconds": 506,
+  "cover_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-04.jpg",
+  "transcript_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-04.txt"
 }
