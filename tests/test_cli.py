@@ -24,6 +24,7 @@ def test_cli_help_lists_options_and_hides_secrets(
     assert "--llm-model" in output
     assert "--tts-model" in output
     assert "--podcast-language" in output
+    assert "--podcast-owner-email" in output
     assert "--podcast-dist-dir" in output
     assert "--openrouter-api-key" not in output
     assert "--exa-api-key" not in output
@@ -58,6 +59,7 @@ def test_cli_applies_option_overrides(
 
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     monkeypatch.setenv("EXA_API_KEY", "test-exa-key")
+    monkeypatch.setenv("PODCAST_OWNER_EMAIL", "owner@example.com")
     monkeypatch.setattr(cli_module, "run_daily", _fake_run_daily)
     dist_dir = tmp_path / "out"
 
