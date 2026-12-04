@@ -68,7 +68,7 @@ class Settings(BaseSettings):
     )
     podcast_type: Literal["episodic", "serial"] = Field(
         default="episodic",
-        description="RSS iTunes show type (`episodic` or `serial`).",
+        description="RSS iTunes Feed type (`episodic` or `serial`).",
     )
     podcast_cover_path: str = Field(
         default="cover.jpg",

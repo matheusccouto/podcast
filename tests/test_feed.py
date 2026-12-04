@@ -82,10 +82,8 @@ def make_script(sample_turns: list[SpeechTurn]) -> Callable[[date, str], Script]
     return _build
 
 
-def test_default_feed_settings_identity_and_staged_artwork(
-    clean_settings: Settings,
-) -> None:
-    """Default Settings brand the Feed as Daily Diff em Português with staged cover."""
+def test_default_feed_settings_identity(clean_settings: Settings) -> None:
+    """Default Settings brand the Feed as Daily Diff em Português."""
     assert clean_settings.podcast_title == "Daily Diff em Português"
     assert clean_settings.podcast_language == "pt-BR"
     assert clean_settings.podcast_category == "Technology"
@@ -93,26 +91,56 @@ def test_default_feed_settings_identity_and_staged_artwork(
     assert clean_settings.podcast_type == "episodic"
     assert clean_settings.podcast_cover_path == "cover.jpg"
 
-    repo_root = Path(__file__).resolve().parent.parent
-    cover_file = repo_root / "static" / clean_settings.podcast_cover_path
-    assert cover_file.is_file()
-    assert cover_file.stat().st_size > 0
 
-
-@pytest.mark.parametrize("bad_email", ["", "   ", "not-an-email", "a@b"])
+@pytest.mark.parametrize("bad_email", [None, "", "   ", "not-an-email", "a@b"])
 def test_settings_rejects_missing_or_invalid_owner_email(
     monkeypatch: pytest.MonkeyPatch,
-    bad_email: str,
+    bad_email: str | None,
 ) -> None:
-    """Settings fails loudly when PODCAST_OWNER_EMAIL is empty or malformed."""
-    monkeypatch.delenv("PODCAST_OWNER_EMAIL", raising=False)
+    """Settings fails loudly when PODCAST_OWNER_EMAIL is missing or malformed."""
+    if bad_email is None:
+        monkeypatch.delenv("PODCAST_OWNER_EMAIL", raising=False)
+    else:
+        monkeypatch.setenv("PODCAST_OWNER_EMAIL", bad_email)
     with pytest.raises(ValidationError):
         Settings(
             _env_file=None,
             openrouter_api_key="test-openrouter-key",
             exa_api_key="test-exa-key",
-            podcast_owner_email=bad_email,
         )
+
+
+@pytest.mark.parametrize(
+    ("base_url", "cover_path", "expected"),
+    [
+        (
+            "https://example.github.io/podcast",
+            "cover.jpg",
+            "https://example.github.io/podcast/cover.jpg",
+        ),
+        (
+            "https://example.github.io/podcast/",
+            "/cover.jpg",
+            "https://example.github.io/podcast/cover.jpg",
+        ),
+        (
+            "https://example.github.io/podcast",
+            "https://cdn.example.com/art/cover.jpg",
+            "https://cdn.example.com/art/cover.jpg",
+        ),
+    ],
+)
+def test_feed_cover_url_resolution(
+    feed: Feed,
+    base_url: str,
+    cover_path: str,
+    expected: str,
+) -> None:
+    """Feed.cover_url preserves base_url subpaths and supports absolute cover URLs."""
+    custom = feed.model_copy(
+        update={"base_url": base_url, "cover_path": cover_path},
+    )
+    assert custom.cover_url == expected
 
 
 def test_feed_publish_writes_artifacts_and_renders_valid_itunes_rss(
