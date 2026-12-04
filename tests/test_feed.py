@@ -1,27 +1,60 @@
-"""Tests for RSS 2.0 Feed publishing."""
+"""Tests for RSS 2.0 Feed publishing and iTunes metadata contract."""
 
+import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from podcast.feed import Feed
 from podcast.models import Script, Segment, SpeechTurn, SynthesizedAudio
+from podcast.settings import Settings
+
+_NS = {
+    "itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",
+    "atom": "http://www.w3.org/2005/Atom",
+}
+_PODCAST_ENV_VARS = (
+    "PODCAST_TITLE",
+    "PODCAST_DESCRIPTION",
+    "PODCAST_LANGUAGE",
+    "PODCAST_AUTHOR",
+    "PODCAST_OWNER_EMAIL",
+    "PODCAST_CATEGORY",
+    "PODCAST_SUBCATEGORY",
+    "PODCAST_TYPE",
+    "PODCAST_COVER_PATH",
+    "PODCAST_BASE_URL",
+    "PODCAST_RELEASES_BASE_URL",
+    "PODCAST_DIST_DIR",
+)
 
 
 @pytest.fixture
-def feed(tmp_path: Path) -> Feed:
-    """Create a Feed publisher writing artifacts into a temporary dist directory."""
-    return Feed(
-        title="HN Daily BR",
-        description="Resumo diário de tecnologia.",
-        language="pt-BR",
-        author="Matheus Couto",
-        base_url="https://example.github.io/podcast",
-        releases_base_url="https://github.com/u/r/releases/download/latest",
-        dist_dir=tmp_path / "dist",
+def clean_settings(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> Settings:
+    """Build default Settings isolated from host PODCAST_* environment variables."""
+    for name in _PODCAST_ENV_VARS:
+        monkeypatch.delenv(name, raising=False)
+    return Settings(
+        _env_file=None,
+        openrouter_api_key="test-openrouter-key",
+        exa_api_key="test-exa-key",
+        podcast_owner_email="owner@example.com",
+        podcast_base_url="https://example.github.io/podcast",
+        podcast_releases_base_url="https://github.com/u/r/releases/download/episodes",
+        podcast_dist_dir=tmp_path / "dist",
     )
+
+
+@pytest.fixture
+def feed(clean_settings: Settings) -> Feed:
+    """Create a Feed publisher from isolated default Settings."""
+    return Feed.from_settings(clean_settings)
 
 
 @pytest.fixture
@@ -49,12 +82,45 @@ def make_script(sample_turns: list[SpeechTurn]) -> Callable[[date, str], Script]
     return _build
 
 
-def test_feed_publish_writes_artifacts_and_orders_rss_newest_first(
+def test_default_feed_settings_identity_and_staged_artwork(
+    clean_settings: Settings,
+) -> None:
+    """Default Settings brand the Feed as Daily Diff em Português with staged cover."""
+    assert clean_settings.podcast_title == "Daily Diff em Português"
+    assert clean_settings.podcast_language == "pt-BR"
+    assert clean_settings.podcast_category == "Technology"
+    assert clean_settings.podcast_subcategory == "Tech News"
+    assert clean_settings.podcast_type == "episodic"
+    assert clean_settings.podcast_cover_path == "cover.jpg"
+
+    repo_root = Path(__file__).resolve().parent.parent
+    cover_file = repo_root / "static" / clean_settings.podcast_cover_path
+    assert cover_file.is_file()
+    assert cover_file.stat().st_size > 0
+
+
+@pytest.mark.parametrize("bad_email", ["", "   ", "not-an-email", "a@b"])
+def test_settings_rejects_missing_or_invalid_owner_email(
+    monkeypatch: pytest.MonkeyPatch,
+    bad_email: str,
+) -> None:
+    """Settings fails loudly when PODCAST_OWNER_EMAIL is empty or malformed."""
+    monkeypatch.delenv("PODCAST_OWNER_EMAIL", raising=False)
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            openrouter_api_key="test-openrouter-key",
+            exa_api_key="test-exa-key",
+            podcast_owner_email=bad_email,
+        )
+
+
+def test_feed_publish_writes_artifacts_and_renders_valid_itunes_rss(
     feed: Feed,
     make_script: Callable[[date, str], Script],
     tmp_path: Path,
 ) -> None:
-    """Feed.publish saves Episode artifacts and regenerates feed.xml newest-first."""
+    """Feed.publish writes artifacts and renders a valid iTunes RSS 2.0 document."""
     dist_dir = tmp_path / "dist"
     ep1 = feed.publish(
         make_script(date(2026, 11, 14), "Dia Um"),
@@ -69,14 +135,79 @@ def test_feed_publish_writes_artifacts_and_orders_rss_newest_first(
     assert (dist_dir / "episodes" / "2026-11-15.json").exists()
     assert (
         ep1.audio_url
-        == "https://github.com/u/r/releases/download/latest/2026-11-14.mp3"
+        == "https://github.com/u/r/releases/download/episodes/2026-11-14.mp3"
     )
     assert ep2.duration_seconds == 420
     assert ep2.byte_length == len(b"ID3day2audio")
 
     rss_xml = (dist_dir / "feed.xml").read_text(encoding="utf-8")
-    assert "<title>HN Daily BR</title>" in rss_xml
+    root = ET.fromstring(rss_xml)  # noqa: S314
+    channel = root.find("channel")
+    assert channel is not None
+
+    assert channel.findtext("title") == "Daily Diff em Português"
+    assert channel.findtext("language") == "pt-BR"
+    assert channel.findtext("itunes:author", namespaces=_NS) == "Matheus Couto"
+    assert channel.findtext("itunes:type", namespaces=_NS) == "episodic"
+    assert channel.findtext("itunes:explicit", namespaces=_NS) == "false"
+
+    owner = channel.find("itunes:owner", namespaces=_NS)
+    assert owner is not None
+    assert owner.findtext("itunes:name", namespaces=_NS) == "Matheus Couto"
+    assert owner.findtext("itunes:email", namespaces=_NS) == "owner@example.com"
+
+    image = channel.find("itunes:image", namespaces=_NS)
+    assert image is not None
+    assert image.attrib["href"] == "https://example.github.io/podcast/cover.jpg"
+
+    category = channel.find("itunes:category", namespaces=_NS)
+    assert category is not None
+    assert category.attrib["text"] == "Technology"
+    subcategory = category.find("itunes:category", namespaces=_NS)
+    assert subcategory is not None
+    assert subcategory.attrib["text"] == "Tech News"
+
+    atom_link = channel.find("atom:link", namespaces=_NS)
+    assert atom_link is not None
+    assert atom_link.attrib["href"] == "https://example.github.io/podcast/feed.xml"
+
+    items = channel.findall("item")
+    assert [item.findtext("title") for item in items] == [
+        "Dia Dois & Kernel",
+        "Dia Um",
+    ]
     assert "<title>Dia Dois &amp; Kernel</title>" in rss_xml
-    assert "<itunes:author>Matheus Couto</itunes:author>" in rss_xml
-    assert 'type="audio/mpeg"' in rss_xml
-    assert rss_xml.index("Dia Dois &amp; Kernel") < rss_xml.index("Dia Um")
+
+    first_item = items[0]
+    assert first_item.findtext("description") == "Resumo tecnico do dia."
+    assert "https://example.com/story" not in (first_item.findtext("description") or "")
+    enclosure = first_item.find("enclosure")
+    assert enclosure is not None
+    assert enclosure.attrib["type"] == "audio/mpeg"
+    assert enclosure.attrib["length"] == str(len(b"ID3day2audio"))
+
+
+def test_feed_renders_single_category_when_subcategory_is_none(
+    clean_settings: Settings,
+    make_script: Callable[[date, str], Script],
+    tmp_path: Path,
+) -> None:
+    """Feed omits nested subcategory tag when subcategory is None and escapes text."""
+    custom = Feed.from_settings(clean_settings).model_copy(
+        update={
+            "category": "Science & Medicine",
+            "subcategory": None,
+            "dist_dir": tmp_path / "dist-single-cat",
+        },
+    )
+    custom.publish(
+        make_script(date(2026, 11, 16), "Single Category"),
+        SynthesizedAudio(mp3_bytes=b"ID3audio", duration_seconds=60),
+    )
+
+    rss_xml = (tmp_path / "dist-single-cat" / "feed.xml").read_text(encoding="utf-8")
+    root = ET.fromstring(rss_xml)  # noqa: S314
+    category = root.find("channel/itunes:category", namespaces=_NS)
+    assert category is not None
+    assert category.attrib["text"] == "Science & Medicine"
+    assert category.find("itunes:category", namespaces=_NS) is None

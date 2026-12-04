@@ -6,12 +6,14 @@ from datetime import UTC, datetime, time
 from email.utils import format_datetime
 from importlib import resources
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urljoin
 
 from jinja2 import Environment
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from podcast.models import Episode, Script, SynthesizedAudio
-from podcast.settings import Settings
+from podcast.settings import OWNER_EMAIL_PATTERN, Settings
 
 logger = logging.getLogger(__name__)
 
@@ -39,9 +41,19 @@ class Feed(BaseModel):
     description: str
     language: str
     author: str
+    owner_email: str = Field(pattern=OWNER_EMAIL_PATTERN)
+    category: str = "Technology"
+    subcategory: str | None = "Tech News"
+    podcast_type: Literal["episodic", "serial"] = "episodic"
+    cover_path: str = "cover.jpg"
     base_url: str
     releases_base_url: str
     dist_dir: Path
+
+    @property
+    def cover_url(self) -> str:
+        """Return the absolute public URL for the hosted Feed cover artwork."""
+        return urljoin(f"{self.base_url.rstrip('/')}/", self.cover_path.lstrip("/"))
 
     @classmethod
     def from_settings(cls, settings: Settings) -> Feed:
@@ -51,6 +63,11 @@ class Feed(BaseModel):
             description=settings.podcast_description,
             language=settings.podcast_language,
             author=settings.podcast_author,
+            owner_email=settings.podcast_owner_email,
+            category=settings.podcast_category,
+            subcategory=settings.podcast_subcategory,
+            podcast_type=settings.podcast_type,
+            cover_path=settings.podcast_cover_path,
             base_url=settings.podcast_base_url,
             releases_base_url=settings.podcast_releases_base_url,
             dist_dir=settings.podcast_dist_dir,
@@ -106,5 +123,6 @@ class Feed(BaseModel):
         return _RSS_TEMPLATE.render(
             feed=self,
             feed_url=f"{base_url}/feed.xml",
+            cover_url=self.cover_url,
             items=items,
         )

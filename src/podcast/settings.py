@@ -1,11 +1,14 @@
 """Application configuration and Persona definitions."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, CliSuppress, SettingsConfigDict
 
 from podcast.models import Persona
+
+OWNER_EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
 
 class Settings(BaseSettings):
@@ -37,16 +40,39 @@ class Settings(BaseSettings):
         description="Target spoken Episode language (e.g. pt-BR).",
     )
     podcast_title: str = Field(
-        default="HN Daily BR",
+        default="Daily Diff em Português",
         description="RSS Feed title.",
     )
     podcast_description: str = Field(
-        default="Resumo diário de tecnologia e Hacker News.",
+        default=(
+            "Resumo diário de tecnologia, engenharia e inteligência "
+            "artificial em português."
+        ),
         description="RSS Feed description.",
     )
     podcast_author: str = Field(
         default="Matheus Couto",
-        description="RSS iTunes author name.",
+        description="RSS iTunes author and owner name.",
+    )
+    podcast_owner_email: str = Field(
+        pattern=OWNER_EMAIL_PATTERN,
+        description="RSS iTunes owner email address for directory verification.",
+    )
+    podcast_category: str = Field(
+        default="Technology",
+        description="Primary RSS iTunes category.",
+    )
+    podcast_subcategory: str | None = Field(
+        default="Tech News",
+        description="Optional nested RSS iTunes subcategory.",
+    )
+    podcast_type: Literal["episodic", "serial"] = Field(
+        default="episodic",
+        description="RSS iTunes show type (`episodic` or `serial`).",
+    )
+    podcast_cover_path: str = Field(
+        default="cover.jpg",
+        description="Relative path (or URL) to the hosted Feed cover artwork.",
     )
     podcast_base_url: str = Field(
         default="http://localhost:8000",

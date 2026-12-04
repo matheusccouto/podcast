@@ -318,16 +318,33 @@ def curator_metrics() -> list[BaseMetric]:
     return [NDCGAtKMetric(k=5, threshold=0.5)]
 
 
+_EVAL_API_KEY_FIELDS = {"openrouter_api_key", "exa_api_key"}
+
+
 @pytest.fixture(scope="session")
 def eval_settings() -> Settings:
     """Build Settings with canonical golden voice IDs for scriptwriter evals."""
     try:
         return Settings(
+            podcast_owner_email="owner@example.com",
             persona_a_voice_id="persona_a",
             persona_b_voice_id="persona_b",
         )
-    except ValidationError:
-        pytest.skip("OPENROUTER_API_KEY not configured for evals")
+    except ValidationError as exc:
+        errors = exc.errors()
+        missing_fields = {
+            str(err["loc"][0])
+            for err in errors
+            if err["type"] == "missing" and err["loc"]
+        }
+        if (
+            len(missing_fields) == len(errors)
+            and missing_fields <= _EVAL_API_KEY_FIELDS
+        ):
+            pytest.skip(
+                f"Eval API keys not configured: {', '.join(sorted(missing_fields))}",
+            )
+        raise
 
 
 @pytest.fixture(scope="session")
