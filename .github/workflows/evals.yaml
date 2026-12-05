@@ -40,7 +40,7 @@ jobs:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
           CURATOR_MODEL: ${{ vars.CURATOR_MODEL || 'jev-1.14' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'deepseek/deepseek-v4.1-flash' }}
-          COVER_MODEL: ${{ vars.COVER_MODEL || 'google/gemini-nano-banana-2.1' }}
+          COVER_MODEL: ${{ vars.COVER_MODEL || 'bytedance-seed/seedream-5-0-flash' }}
           JEV_MODEL: ${{ vars.JEV_MODEL || 'jev-1.14' }}
           COVER_JUDGE_MODEL: ${{ vars.COVER_JUDGE_MODEL || 'google/gemini-3.8-flash' }}
           SUITE: ${{ inputs.suite }}
