@@ -2,7 +2,7 @@ name: Daily Podcast
 
 on:
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "15 8 * * *"
   workflow_dispatch:
 
 permissions:
