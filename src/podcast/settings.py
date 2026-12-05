@@ -49,6 +49,10 @@ class Settings(BaseSettings):
         default="google/gemini-nano-banana-2.1",
         description="OpenRouter image model ID for per-Episode cover generation.",
     )
+    reviewer_model: str = Field(
+        default="google/gemini-3.5-flash-lite",
+        description="OpenRouter multimodal model ID for catastrophic media review.",
+    )
     podcast_language: str = Field(
         default="pt-BR",
         description="Target spoken Episode language (e.g. pt-BR).",

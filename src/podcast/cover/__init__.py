@@ -37,15 +37,27 @@ _PROMPT_TEMPLATE = Environment(
 )
 
 
-def format_cover_prompt(script: Script) -> str:
+def format_cover_prompt(
+    script: Script,
+    *,
+    retry_guidance: str | None = None,
+) -> str:
     """Render the language-agnostic Episode cover prompt from Script metadata."""
     lead = script.segments[0]
-    return _PROMPT_TEMPLATE.render(
+    prompt = _PROMPT_TEMPLATE.render(
         title=script.title,
         summary=script.summary,
         lead_title=lead.title,
         lead_facts=lead.key_facts,
     ).strip()
+    if retry_guidance and retry_guidance.strip():
+        prompt = (
+            f"{prompt}\n\n"
+            "## Retry Correction\n\n"
+            f"Previous attempt failed quality check: {retry_guidance.strip()}. "
+            "Generate a clean replacement that resolves this defect."
+        )
+    return prompt
 
 
 def _encode_reference_data_url(path: Path) -> str:
@@ -79,7 +91,12 @@ class OpenRouterCoverGenerator:
         self.base_url = base_url.rstrip("/")
         self.client = client
 
-    async def generate(self, script: Script) -> bytes:
+    async def generate(
+        self,
+        script: Script,
+        *,
+        retry_guidance: str | None = None,
+    ) -> bytes:
         """Generate and normalize a 1400x1400 JPEG cover for the given Script."""
         ffmpeg_bin = shutil.which("ffmpeg")
         if ffmpeg_bin is None:
@@ -87,7 +104,7 @@ class OpenRouterCoverGenerator:
             raise FileNotFoundError(msg)
 
         reference_data_url = _encode_reference_data_url(self.reference_cover_path)
-        prompt = format_cover_prompt(script)
+        prompt = format_cover_prompt(script, retry_guidance=retry_guidance)
 
         ctx = (
             nullcontext(self.client) if self.client is not None else httpx.AsyncClient()

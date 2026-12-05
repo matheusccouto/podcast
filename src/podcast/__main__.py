@@ -3,6 +3,7 @@
 import asyncio
 import logging
 import sys
+from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime
 
 import httpx
@@ -10,6 +11,7 @@ from pydantic import Field
 from pydantic_settings import CliApp
 
 from podcast.agents import PodcastContext, PodcastState, llm_config, podcast_graph
+from podcast.agents.reviewer.media import MediaReview, OpenRouterMediaReviewer
 from podcast.cover import OpenRouterCoverGenerator
 from podcast.feed import Feed
 from podcast.fetcher import ExaFetcher
@@ -17,6 +19,45 @@ from podcast.models import Episode, Script, validate_persona_voices
 from podcast.settings import Settings
 from podcast.sources import HackerNewsSource
 from podcast.tts import OpenRouterTTS
+
+logger = logging.getLogger(__name__)
+
+_MEDIA_MAX_RETRIES = 1
+
+
+async def _generate_with_gate[T](
+    *,
+    artifact: str,
+    generate: Callable[[str | None], Awaitable[T]],
+    review: Callable[[T], Awaitable[MediaReview]],
+    max_retries: int = _MEDIA_MAX_RETRIES,
+) -> T:
+    """Generate media and gate it with bounded catastrophic-defect retries."""
+    retry_guidance: str | None = None
+    total_attempts = max_retries + 1
+    last_defect = "unspecified catastrophic defect"
+
+    for attempt in range(1, total_attempts + 1):
+        candidate = await generate(retry_guidance)
+        verdict = await review(candidate)
+        if verdict.approved:
+            return candidate
+        last_defect = verdict.defect or last_defect
+        if attempt < total_attempts:
+            logger.warning(
+                "%s failed catastrophic review on attempt %d/%d (%s); retrying once.",
+                artifact,
+                attempt,
+                total_attempts,
+                last_defect,
+            )
+            retry_guidance = last_defect
+
+    msg = (
+        f"{artifact} failed catastrophic review after {total_attempts} "
+        f"attempts: {last_defect}"
+    )
+    raise RuntimeError(msg)
 
 
 async def run_daily(
@@ -63,9 +104,30 @@ async def run_daily(
             model=resolved.cover_model,
             client=client,
         )
+        media_reviewer = OpenRouterMediaReviewer(
+            api_key=resolved.openrouter_api_key,
+            model=resolved.reviewer_model,
+        )
         audio, cover_bytes = await asyncio.gather(
-            tts.synthesize(script.turns, title=script.title),
-            cover_generator.generate(script),
+            _generate_with_gate(
+                artifact="Audio",
+                generate=lambda _guidance: tts.synthesize(
+                    script.turns,
+                    title=script.title,
+                ),
+                review=lambda synthesized: media_reviewer.review_audio(
+                    synthesized.mp3_bytes,
+                    language=script.language,
+                ),
+            ),
+            _generate_with_gate(
+                artifact="Cover",
+                generate=lambda guidance: cover_generator.generate(
+                    script,
+                    retry_guidance=guidance,
+                ),
+                review=media_reviewer.review_cover,
+            ),
         )
 
     return feed.publish(
