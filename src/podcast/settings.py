@@ -46,7 +46,7 @@ class Settings(BaseSettings):
         description="OpenRouter TTS model ID.",
     )
     cover_model: str = Field(
-        default="google/gemini-nano-banana-2.1",
+        default="bytedance-seed/seedream-5-0-flash",
         description="OpenRouter image model ID for per-Episode cover generation.",
     )
     reviewer_model: str = Field(
