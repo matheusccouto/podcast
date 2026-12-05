@@ -5,9 +5,10 @@ import logging
 import sys
 from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime
+from typing import Annotated
 
 import httpx
-from pydantic import Field
+from pydantic import BeforeValidator, Field
 from pydantic_settings import CliApp
 
 from podcast.agents import PodcastContext, PodcastState, llm_config, podcast_graph
@@ -138,10 +139,17 @@ async def run_daily(
     )
 
 
+def _blank_to_none(value: object) -> object:
+    """Read an unset scheduler input as absent rather than as an invalid date."""
+    if isinstance(value, str) and not value.strip():
+        return None
+    return value
+
+
 class PodcastCLI(Settings):
     """Generate and publish a daily tech podcast Episode."""
 
-    episode_date: date | None = Field(
+    episode_date: Annotated[date | None, BeforeValidator(_blank_to_none)] = Field(
         default=None,
         description="Target Episode date (YYYY-MM-DD, defaults to today UTC).",
     )

@@ -97,3 +97,15 @@ def test_cli_applies_option_overrides(
     assert getattr(invoked_settings, "reviewer_model", None) == "custom/reviewer:free"
     assert getattr(invoked_settings, "podcast_language", None) == "en-US"
     assert getattr(invoked_settings, "podcast_dist_dir", None) == dist_dir
+
+
+def test_blank_episode_date_from_a_scheduled_run_is_absent(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A scheduler input left empty must read as "no target date", not as a bad date."""
+    monkeypatch.setenv("EPISODE_DATE", "")
+    monkeypatch.setenv("PODCAST_OWNER_EMAIL", "owner@example.com")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("EXA_API_KEY", "test-key")
+
+    assert cli_module.PodcastCLI().episode_date is None
