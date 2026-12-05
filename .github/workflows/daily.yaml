@@ -65,15 +65,10 @@ jobs:
           PODCAST_BASE_URL: ${{ vars.PODCAST_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           PODCAST_RELEASES_BASE_URL: ${{ vars.PODCAST_RELEASES_BASE_URL || format('https://github.com/{0}/releases/download/episodes', github.repository) }}
           PODCAST_DIST_DIR: dist
-          # Not EPISODE_DATE: the CLI reads that name from the environment, and a
-          # scheduled run would hand it an empty string instead of no date at all.
-          INPUT_EPISODE_DATE: ${{ inputs.episode_date }}
-        run: |
-          if [ -n "$INPUT_EPISODE_DATE" ]; then
-            uv run podcast --episode-date "$INPUT_EPISODE_DATE"
-          else
-            uv run podcast
-          fi
+          # Named apart from EPISODE_DATE: the CLI reads that name from the environment.
+          EPISODE_DATE_INPUT: ${{ inputs.episode_date }}
+        # Backfill overrides the date; a scheduled run falls back to the run's own day.
+        run: uv run podcast --episode-date "${EPISODE_DATE_INPUT:-$(date -u +%F)}"
 
       - name: Upload episode MP3 to GitHub Releases first
         env:
