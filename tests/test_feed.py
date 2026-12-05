@@ -93,6 +93,10 @@ def make_script(sample_turns: list[SpeechTurn]) -> Callable[[date, str], Script]
 def test_default_feed_settings_identity(clean_settings: Settings) -> None:
     """Default Settings brand the Feed as Daily Diff em Português."""
     assert clean_settings.podcast_title == "Daily Diff em Português"
+    assert clean_settings.podcast_description == (
+        "Seu resumo diário de tecnologia, engenharia e IA em menos de 10 "
+        "minutos. Curado, roteirizado e narrado por inteligência artificial."
+    )
     assert clean_settings.podcast_language == "pt-BR"
     assert clean_settings.podcast_category == "Technology"
     assert clean_settings.podcast_subcategory == "Tech News"
