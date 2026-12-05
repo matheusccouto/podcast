@@ -12,7 +12,8 @@ C4Component
         Component(ingestion, "Ingestion Adapters", "sources/, fetcher.py", "Source & ContentFetcher protocols and adapters")
         Component(agents, "Editorial Workflow", "agents/", "Workflow orchestrating Curator, Writer, Script Reviewer & Script Editor subagents")
         Component(tts, "Audio Synthesizer", "tts.py", "Multi-speaker TTS synthesis, intro/outro stingers with pause transitions, and -16 LUFS MP3 encoding")
-        Component(cover, "Cover Generator", "cover/", "Single-shot 1400x1400 JPEG Episode cover generation via OpenRouter")
+        Component(cover, "Cover Generator", "cover/", "1400x1400 JPEG Episode cover generation via OpenRouter")
+        Component(reviewer, "Media Reviewer", "agents/reviewer/media.py", "Stateless multimodal catastrophic-defect gate for Cover JPEG and Audio MP3")
         Component(publishing, "Feed Publisher", "feed/", "Loads recent Episode JSON, renders RSS 2.0 template, and writes Episode JSON/MP3/JPEG/TXT")
     }
 
@@ -29,7 +30,9 @@ C4Component
     Rel(entry, tts, "Synthesizes Script turns")
     Rel(tts, ai, "Multi-speaker PCM audio", "HTTPS")
     Rel(entry, cover, "Generates Episode cover from Script")
-    Rel(cover, ai, "Single-shot image generation", "HTTPS")
+    Rel(cover, ai, "Image generation", "HTTPS")
+    Rel(entry, reviewer, "Gates Cover JPEG & Audio MP3 (max 1 retry)")
+    Rel(reviewer, ai, "Multimodal catastrophic-defect review", "HTTPS")
     Rel(entry, publishing, "Loads recent Episodes & publishes Script, audio & cover JPEG")
     Rel(publishing, pages, "Outputs feed.xml, cover JPEG, transcript TXT & JSON for Git deploy")
     Rel(publishing, releases, "Outputs Episode MP3 for upload")
