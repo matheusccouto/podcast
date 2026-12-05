@@ -4,11 +4,6 @@ on:
   schedule:
     - cron: "0 9 * * *"
   workflow_dispatch:
-    inputs:
-      episode_date:
-        description: "Optional target Episode date (YYYY-MM-DD, defaults to today UTC)"
-        required: false
-        default: ""
 
 permissions:
   contents: write
@@ -65,10 +60,7 @@ jobs:
           PODCAST_BASE_URL: ${{ vars.PODCAST_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           PODCAST_RELEASES_BASE_URL: ${{ vars.PODCAST_RELEASES_BASE_URL || format('https://github.com/{0}/releases/download/episodes', github.repository) }}
           PODCAST_DIST_DIR: dist
-          # Named apart from EPISODE_DATE: the CLI reads that name from the environment.
-          EPISODE_DATE_INPUT: ${{ inputs.episode_date }}
-        # Backfill overrides the date; a scheduled run falls back to the run's own day.
-        run: uv run podcast --episode-date "${EPISODE_DATE_INPUT:-$(date -u +%F)}"
+        run: uv run podcast
 
       - name: Upload episode MP3 to GitHub Releases first
         env:
