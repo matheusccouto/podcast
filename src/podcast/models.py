@@ -154,6 +154,13 @@ class Dialogue(_DomainModel):
         return self.turns
 
 
+class ScriptReview(_DomainModel):
+    """Structured editorial review verdict for a generated Dialogue."""
+
+    approved: bool
+    feedback: str = ""
+
+
 class Script(_DomainModel):
     """Localized podcast Episode Script ready for synthesis and publishing."""
 

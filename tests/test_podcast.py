@@ -1,26 +1,47 @@
 """Tests for Pydantic validations, NDCG@k metric, and podcast_graph."""
 
 import json
+import logging
 from datetime import date
 from pathlib import Path
 from typing import Any
+from unittest.mock import AsyncMock
 
 import httpx
 import pytest
 from deepeval.test_case import LLMTestCase
+from langgraph.runtime import Runtime
 from pydantic import SecretStr
 
+import podcast.agents.workflow as workflow_module
 from evals.conftest import NDCGAtKMetric
 from podcast.agents import (
+    MAX_SCRIPT_REVISIONS,
     Curator,
+    EditorContext,
     PodcastContext,
     PodcastState,
+    ScriptReviewContext,
+    format_editor_prompt,
+    format_review_prompt,
     llm_config,
     podcast_graph,
 )
+from podcast.agents.editor.agent import _SYSTEM_TEMPLATE as _EDITOR_SYSTEM_TEMPLATE
+from podcast.agents.editor.agent import _validate_voices as _validate_editor_voices
+from podcast.agents.reviewer.script import _SYSTEM_TEMPLATE as _REVIEWER_SYSTEM_TEMPLATE
 from podcast.feed import Feed
 from podcast.fetcher import ContentFetcher
-from podcast.models import Episode, Script, Story, SynthesizedAudio
+from podcast.models import (
+    Dialogue,
+    Episode,
+    Persona,
+    Script,
+    ScriptReview,
+    SpeechTurn,
+    Story,
+    SynthesizedAudio,
+)
 from podcast.settings import Settings
 from podcast.sources import Source
 
@@ -252,6 +273,246 @@ async def test_curator_omits_recent_episodes_when_empty(
         await curator.curate(date(2026, 11, 14))
 
     assert "recent_episodes" not in captured["body"]["state"]
+
+
+def _test_personas() -> tuple[Persona, Persona]:
+    """Return two distinct test Personas for offline workflow tests."""
+    return (
+        Persona(name="Alex", role="Builder", tone="Curious", voice_id="voice-a"),
+        Persona(name="Clara", role="Skeptic", tone="Dry wit", voice_id="voice-b"),
+    )
+
+
+def _make_dialogue(
+    title: str,
+    *,
+    voice_a: str = "voice-a",
+    voice_b: str = "voice-b",
+) -> Dialogue:
+    """Build a valid Dialogue meeting the minimum spoken-word and turn budgets."""
+    filler = " ".join(["palavra"] * 105)
+    return Dialogue(
+        title=title,
+        summary=f"Resumo editorial de {title}.",
+        turns=[
+            SpeechTurn(voice=voice_a, text=f"Oi Clara, {filler}", instructions=None),
+            SpeechTurn(
+                voice=voice_b,
+                text=f"Oi Alex, {filler}",
+                instructions="Light chuckle at the start",
+            ),
+            SpeechTurn(voice=voice_a, text=f"Olha so, {filler}", instructions=None),
+            SpeechTurn(voice=voice_b, text=f"Fechando hoje, {filler}"),
+        ],
+    )
+
+
+def _mock_jev_transport() -> httpx.MockTransport:
+    """Return a mock transport answering Jev Curator ranking calls offline."""
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        del request
+        return httpx.Response(
+            200,
+            json={"answers": {"9002": {"score": 4.0}, "9004": {"score": 3.0}}},
+        )
+
+    return httpx.MockTransport(_handler)
+
+
+async def test_podcast_graph_approves_on_first_pass(
+    monkeypatch: pytest.MonkeyPatch,
+    sample_source: Source,
+    sample_fetcher: ContentFetcher,
+) -> None:
+    """Approved initial Dialogue skips edit_script with zero revisions."""
+    draft = _make_dialogue("Draft Inicial")
+    writer_mock = AsyncMock(return_value={"structured_response": draft})
+    reviewer_mock = AsyncMock(
+        return_value={"structured_response": ScriptReview(approved=True)},
+    )
+    editor_mock = AsyncMock()
+
+    monkeypatch.setattr(workflow_module.writer, "ainvoke", writer_mock)
+    monkeypatch.setattr(workflow_module.script_reviewer, "ainvoke", reviewer_mock)
+    monkeypatch.setattr(workflow_module.script_editor, "ainvoke", editor_mock)
+
+    async with httpx.AsyncClient(transport=_mock_jev_transport()) as client:
+        result = await podcast_graph.ainvoke(
+            PodcastState(episode_date=date(2026, 11, 15)),
+            context=PodcastContext(
+                personas=_test_personas(),
+                openrouter_api_key=SecretStr("test-key"),
+                source=sample_source,
+                fetcher=sample_fetcher,
+                client=client,
+            ),
+        )
+
+    assert writer_mock.await_count == 1
+    assert reviewer_mock.await_count == 1
+    assert editor_mock.await_count == 0
+    assert result["script_revisions"] == 0
+    assert result["script_review"] == ScriptReview(approved=True)
+    assert result["script"].title == "Draft Inicial"
+
+
+async def test_podcast_graph_reject_then_approve_edits_surgically(
+    monkeypatch: pytest.MonkeyPatch,
+    sample_source: Source,
+    sample_fetcher: ContentFetcher,
+) -> None:
+    """Single rejection runs one surgical edit with only Dialogue and feedback."""
+    draft = _make_dialogue("Draft Com Bio")
+    edited = _make_dialogue("Draft Polido")
+    feedback = "Turn 0: remove job title from greeting and use first names only."
+
+    writer_mock = AsyncMock(return_value={"structured_response": draft})
+    reviewer_mock = AsyncMock(
+        side_effect=[
+            {"structured_response": ScriptReview(approved=False, feedback=feedback)},
+            {"structured_response": ScriptReview(approved=True)},
+        ],
+    )
+    editor_mock = AsyncMock(return_value={"structured_response": edited})
+
+    monkeypatch.setattr(workflow_module.writer, "ainvoke", writer_mock)
+    monkeypatch.setattr(workflow_module.script_reviewer, "ainvoke", reviewer_mock)
+    monkeypatch.setattr(workflow_module.script_editor, "ainvoke", editor_mock)
+
+    async with httpx.AsyncClient(transport=_mock_jev_transport()) as client:
+        result = await podcast_graph.ainvoke(
+            PodcastState(episode_date=date(2026, 11, 15)),
+            context=PodcastContext(
+                personas=_test_personas(),
+                openrouter_api_key=SecretStr("test-key"),
+                source=sample_source,
+                fetcher=sample_fetcher,
+                client=client,
+            ),
+        )
+
+    assert writer_mock.await_count == 1
+    assert editor_mock.await_count == 1
+    assert reviewer_mock.await_count == 2
+    assert result["script_revisions"] == 1
+    assert result["script_review"] == ScriptReview(approved=True)
+    assert result["script"].title == "Draft Polido"
+
+    assert editor_mock.await_args is not None
+    editor_payload = editor_mock.await_args.args[0]["messages"][0]["content"]
+    assert feedback in editor_payload
+    assert "Draft Com Bio" in editor_payload
+    assert "io_uring" not in editor_payload
+
+
+async def test_podcast_graph_caps_revisions_and_logs_warning(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    sample_source: Source,
+    sample_fetcher: ContentFetcher,
+) -> None:
+    """Repeated rejections cap at MAX_SCRIPT_REVISIONS, warn, and ship latest Script."""
+    draft = _make_dialogue("Draft 0")
+    edit_1 = _make_dialogue("Draft 1")
+    edit_2 = _make_dialogue("Draft 2 Final")
+
+    writer_mock = AsyncMock(return_value={"structured_response": draft})
+    reviewer_mock = AsyncMock(
+        side_effect=[
+            {"structured_response": ScriptReview(approved=False, feedback="Fix 1")},
+            {"structured_response": ScriptReview(approved=False, feedback="Fix 2")},
+            {"structured_response": ScriptReview(approved=False, feedback="Nit 3")},
+        ],
+    )
+    editor_mock = AsyncMock(
+        side_effect=[
+            {"structured_response": edit_1},
+            {"structured_response": edit_2},
+        ],
+    )
+
+    monkeypatch.setattr(workflow_module.writer, "ainvoke", writer_mock)
+    monkeypatch.setattr(workflow_module.script_reviewer, "ainvoke", reviewer_mock)
+    monkeypatch.setattr(workflow_module.script_editor, "ainvoke", editor_mock)
+
+    with caplog.at_level(logging.WARNING, logger="podcast.agents.workflow"):
+        async with httpx.AsyncClient(transport=_mock_jev_transport()) as client:
+            result = await podcast_graph.ainvoke(
+                PodcastState(episode_date=date(2026, 11, 15)),
+                context=PodcastContext(
+                    personas=_test_personas(),
+                    openrouter_api_key=SecretStr("test-key"),
+                    source=sample_source,
+                    fetcher=sample_fetcher,
+                    client=client,
+                ),
+            )
+
+    assert writer_mock.await_count == 1
+    assert editor_mock.await_count == MAX_SCRIPT_REVISIONS
+    assert reviewer_mock.await_count == MAX_SCRIPT_REVISIONS + 1
+    assert result["script_revisions"] == MAX_SCRIPT_REVISIONS
+    assert result["script_review"] == ScriptReview(approved=False, feedback="Nit 3")
+    assert result["script"].title == "Draft 2 Final"
+    assert any(
+        record.levelno == logging.WARNING
+        and "proceeding with latest draft" in record.message
+        for record in caplog.records
+    )
+
+
+def test_review_and_editor_validate_persona_voices() -> None:
+    """Contexts and editor after_agent middleware reject invalid Persona voice_ids."""
+    duplicate_personas = (
+        Persona(name="Alex", role="Builder", tone="Curious", voice_id="same-voice"),
+        Persona(name="Clara", role="Skeptic", tone="Dry wit", voice_id="same-voice"),
+    )
+    with pytest.raises(ValueError, match="distinct, non-empty voice_id"):
+        ScriptReviewContext(personas=duplicate_personas)
+    with pytest.raises(ValueError, match="distinct, non-empty voice_id"):
+        EditorContext(personas=duplicate_personas)
+
+    personas = _test_personas()
+    runtime = Runtime(context=EditorContext(personas=personas))
+
+    valid_dialogue = _make_dialogue("Valid Voices")
+    _validate_editor_voices.after_agent(
+        {"messages": [], "structured_response": valid_dialogue},
+        runtime,
+    )
+
+    bad_dialogue = _make_dialogue("Bad Voices", voice_a="unknown-voice")
+    with pytest.raises(ValueError, match="Unknown voice"):
+        _validate_editor_voices.after_agent(
+            {"messages": [], "structured_response": bad_dialogue},
+            runtime,
+        )
+
+
+def test_reviewer_and_editor_prompts_render_multilingual() -> None:
+    """Reviewer and Editor templates render cleanly for any configured language."""
+    personas = _test_personas()
+    dialogue = _make_dialogue("Multilingual Check")
+
+    reviewer_sys = _REVIEWER_SYSTEM_TEMPLATE.format(
+        language="en-US",
+        personas=personas,
+    )
+    editor_sys = _EDITOR_SYSTEM_TEMPLATE.format(
+        language="en-US",
+        personas=personas,
+    )
+    assert "en-US" in reviewer_sys
+    assert "en-US" in editor_sys
+    assert "pt-BR" not in reviewer_sys
+    assert "pt-BR" not in editor_sys
+
+    review_user = format_review_prompt(dialogue)
+    editor_user = format_editor_prompt(dialogue, "Turn 1: tighten phrasing.")
+    assert "Multilingual Check" in review_user
+    assert "Turn 1: tighten phrasing." in editor_user
+    assert "Multilingual Check" in editor_user
 
 
 @pytest.mark.live
