@@ -1,0 +1,61 @@
+Alice: Oi, eu sou a Alice. Essa semana teve um tema escondido em tudo que a gente leu: gente prometendo mais por menos, e ninguém mostrando quem paga a diferença no fim.
+
+Carlos: Carlos. E eu passo o expediente inteiro procurando essa diferença, porque é ali que mora o problema de verdade — nunca no gráfico bonito do lançamento.
+
+Alice: Então hoje a gente vai de um modelo que roda na sua mesa até a maior bolha de capital da década. E, no meio, um detalhe que ninguém quer encarar: o que isso faz com a sua cabeça.
+
+Carlos: Começa pelo modelo, porque essa parte eu gosto. A Alibaba soltou o Qwen4-35B-A3B: trinta e cinco bilhões de parâmetros, mas só três bilhões ativos por token.
+
+Alice: É um Mixture of Experts de duzentos e cinquenta e seis experts, oito roteados mais um compartilhado. E a sacada é a atenção híbrida: linear attention no meio, sparse attention a cada dez blocos, segurando um contexto nativo de um milhão de tokens. Fora os vinte bilhões de parâmetros em n-gram embeddings, que melhoram a qualidade sem custar VRAM.
+
+Carlos: E o número que importa: numa RTX 6000 MaxQ de noventa e seis gigas, em NVFP4, quatrocentos e trinta e oito tokens por segundo. Em FP8, trezentos e cinquenta e nove. Isso já não é hobby de fim de semana, é escritório pequeno.
+
+Alice: Só que tem porém. No índice de inteligência da Artificial Analysis, versão cinco ponto zero ponto dois, ele marca vinte e cinco. O Mistral Large 4 marca vinte e seis, e o Qwen3.8-Flash-Next marca vinte e oito.
+
+Carlos: E na prática aparece. Teve gente que precisou pedir três vezes para o modelo subir um arquivo, porque ele insistia em propor uma estrutura de upload em vez de simplesmente fazer. No Blender, o baú de tesouro saiu; o alinhamento do UV map, não.
+
+Alice: Mesmo assim: Apache 2.0, o Unsloth e o llama.cpp prontos no dia do lançamento, e gente rodando a oitenta e quatro tokens por segundo num MacBook Pro M5. Isso vira plataforma de fine-tuning.
+
+Carlos: Tá, a parte técnica fecha. Agora muda o assunto, porque o dinheiro essa semana não estava no mesmo lugar que a tecnologia. O Financial Times reportou que a OpenAI está penando para fechar uma rodada de vinte bilhões de dólares, depois de cortar a meta.
+
+Alice: E o contraste é cruel. A Anthropic abriu capital e levantou oitenta e um bilhões. Enquanto isso, a OpenAI queimou treze vírgula cinco bilhões de prejuízo operacional em um único trimestre — mais do que a Anthropic perdeu na vida inteira.
+
+Carlos: E ela admitiu aos investidores que a receita anualizada seria de cinquenta bilhões, quase vinte abaixo do que dissera um mês antes. Soma isso à janela de crédito fechando: as neoclouds já pagam juros de dois dígitos, e todo mundo olha agora para a Oracle.
+
+Alice: Mas o argumento que mais me convenceu é sobre o tipo de cliente. A Anthropic tem enterprise cativo, que troca de fornecedor no dia em que o conselho mandar. A OpenAI tem hábito de consumidor — e hábito ninguém te obriga a largar. É o roteiro dos minutos de longa distância no celular: margem absurda, tarifa fixa, e depois ninguém mais pensa no assunto.
+
+Carlos: O ponto zero um por cento mais rico dos Estados Unidos, cerca de vinte e seis mil pessoas, concentra agora doze vírgula um por cento da riqueza das famílias americanas. Maior patamar em mais de um século.
+
+Alice: E o que me interessa não é o pico, é o vale. Entre o New Deal e o começo dos anos oitenta essa fatia caiu — e o PIB americano cresceu de forma sustentada no mesmo período.
+
+Carlos: Mas aqui eu vou ser o chato: tem crítica séria de medição. O Tax Reform Act de mil novecentos e oitenta e seis mudou o incentivo de declarar lucro dentro de uma C-corp ou como pass-through. Lucro que antes não aparecia no imposto de renda pessoal passou a aparecer.
+
+Alice: E o trabalho do Auten e do Splinter, no Journal of Political Economy, tenta corrigir exatamente esses furos. A leitura honesta é que esse gráfico é o limite superior da estimativa, não um espelho da realidade.
+
+Carlos: E falando em poder de decisão: o Jensen Huang foi ao Senado americano na quinta-feira. A manchete da Politico foi literalmente que ele bombou. Não no sentido bom.
+
+Alice: Ele depôs na Comissão Bancária do Senado dos Estados Unidos, em três de dezembro, e saiu de lá com acusações bipartidárias de arrogância, de ter mentido, e promessa de mais fiscalização sobre ele e sobre a Nvidia.
+
+Carlos: E tem um detalhe que eu não conhecia: hoje uma empresa chinesa pode usar quantas placas Blackwell quiser, desde que estejam fisicamente em solo americano. Dá para usar remotamente do mesmo jeito. A política de bloqueio tem um buraco do tamanho de um rack.
+
+Alice: E o que me assusta não é o Huang, é a consequência. Se a solução vira placa que liga para casa avisando onde está sendo usada, quem paga a conta é quem comprou hardware para treinar modelo no porão.
+
+Carlos: Segurança nacional justifica muita coisa. E o custo de segunda ordem sempre cai em quem não estava na sala. O que me leva à última história: tem uma dívida que ninguém está medindo, e ela não é financeira.
+
+Alice: Então fecha o círculo: a dívida que ninguém está medindo não é financeira, é intelectual. E ela já tem número.
+
+Carlos: O Ward Cunningham cunhou technical debt em mil novecentos e noventa e dois para explicar para o chefe dele, que entendia de finanças e não de software. Em dois mil e dezenove, o Jonathan Zittrain esticou a metáfora: a aspirina foi vendida por quase um século antes de alguém explicar por quê.
+
+Alice: E agora tem dado. O MIT Media Lab publicou, em junho de dois mil e vinte e cinco, um estudo com cinquenta e quatro participantes escrevendo redações. Quem usou o ChatGPT teve conectividade de E-E-G menor, lembrava menos do que escreveu e sentia menos dono do texto.
+
+Carlos: E tem a METR, no começo de dois mil e vinte e cinco. Desenvolvedores experientes achavam que iam ficar vinte e quatro por cento mais rápidos com IA. Levantaram dezenove por cento mais tempo. E, depois de terminar, continuavam achando que tinham sido mais rápidos.
+
+Alice: Isso é o que a psicologia chama de ilusão de profundidade explicativa: você jura que entende um zíper até alguém pedir para desenhar o mecanismo. E na Polônia, endoscopistas experientes detectavam vinte e oito vírgula quatro por cento dos adenomas com a IA ligada — e caíram para vinte e dois vírgula quatro com ela desligada.
+
+Carlos: A ferramenta melhorou o número e atrofiou a habilidade. Tem também os advogados sancionados por citar julgados inventados no processo Mata contra a Avianca, e o escândalo do Horizon, no Reino Unido, com mais de setecentas condenações baseadas num software da Fujitsu que estava errado.
+
+Alice: Só que tem saída, e é chata. Num estudo com alunos na Turquia, a versão do modelo que dava dica em vez de resposta deixou o grupo indo tão bem quanto quem nunca usou IA. Você só precisa querer.
+
+Carlos: Um modelo rodando a quatrocentos tokens por segundo na sua mesa, uma empresa tentando levantar dinheiro, vinte e seis mil pessoas com doze por cento da riqueza, o CEO mais importante da década levando bronca no Senado. O gargalo continua sendo a mesma pergunta.
+
+Alice: Quem entende o que está acontecendo. Eu sou a Alice, e vou continuar escrevendo à mão de vez em quando — nem que seja só para descobrir o que eu penso. Até a próxima.
