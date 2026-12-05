@@ -2,9 +2,11 @@ C4Component
     title Component Diagram — Editorial Agents (src/podcast/agents/)
 
     Container_Boundary(workflow, "src/podcast/agents/") {
-        Component(graph, "Editorial Graph", "workflow.py", "Orchestrates curation -> scriptwriting flow")
+        Component(graph, "Editorial Graph", "workflow.py", "Orchestrates curation -> scriptwriting -> bounded review/edit loop (max 2 revisions)")
         Component(curator, "Curator", "curator/", "Ranks Stories via OpenRouter Jev with 7-day Episode memory and hydrates readable picks")
         Component(writer, "Writer Subagent", "writer/", "Writes two-Persona Dialogue with voice validation")
+        Component(reviewer, "Script Reviewer", "reviewer/", "Reviews draft Dialogue against editorial rubric and emits ScriptReview")
+        Component(editor, "Script Editor", "editor/", "Applies surgical edits from ScriptReview feedback with voice validation")
         Component(model, "Chat Model", "model.py", "Runtime-configurable LLM binding")
     }
 
@@ -12,9 +14,13 @@ C4Component
     System_Ext(ai, "AI Provider", "LLM & System One APIs")
 
     Rel(graph, curator, "Ranks & hydrates candidate Stories")
-    Rel(graph, writer, "Writes Script Dialogue")
+    Rel(graph, writer, "Writes initial Script Dialogue")
+    Rel(graph, reviewer, "Reviews draft Dialogue")
+    Rel(graph, editor, "Applies surgical edits when rejected (< 2 revisions)")
     Rel(curator, ai, "Jev System One ranking", "HTTPS")
     Rel(writer, model, "Structured Dialogue output")
+    Rel(reviewer, model, "Structured ScriptReview output")
+    Rel(editor, model, "Structured Dialogue output")
     Rel(curator, sources, "Fetches Stories, content & comments")
     Rel(model, ai, "LLM inference", "HTTPS")
 
