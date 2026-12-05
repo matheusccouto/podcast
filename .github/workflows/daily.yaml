@@ -1,9 +1,8 @@
 name: Daily Podcast
 
 on:
-  # Disabled for now; uncomment to enable daily 09:00 UTC runs:
-  # schedule:
-  #   - cron: "0 9 * * *"
+  schedule:
+    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       episode_date:
