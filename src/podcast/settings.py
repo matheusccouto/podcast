@@ -63,8 +63,8 @@ class Settings(BaseSettings):
     )
     podcast_description: str = Field(
         default=(
-            "Resumo diário de tecnologia, engenharia e inteligência "
-            "artificial em português."
+            "Seu resumo diário de tecnologia, engenharia e IA em menos de 10 "
+            "minutos. Curado, roteirizado e narrado por inteligência artificial."
         ),
         description="RSS Feed description.",
     )
