@@ -3,7 +3,7 @@
   <channel>
     <title>Daily Diff em Português</title>
     <link>https://matheusccouto.github.io/podcast</link>
-    <description>Resumo diário de tecnologia, engenharia e inteligência artificial em português.</description>
+    <description>Seu resumo diário de tecnologia, engenharia e IA em menos de 10 minutos. Curado, roteirizado e narrado por inteligência artificial.</description>
     <language>pt-BR</language>
     <itunes:author>Matheus Couto</itunes:author>
     <itunes:owner>
@@ -21,12 +21,12 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
-      <title>Soberania, radiadores e terminal multiplexer: o resumo da semana</title>
+      <title>Open source até o espaço: Prelude 9B, Rex, data centers em órbita, MiniMax-M4 e criptografia pós-quântica</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-04</guid>
       <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
-      <description>Carlos e Alice destrincham cinco notícias da semana: o Prelude 9B do consórcio OpenEuroLLM e o que &#34;open source de verdade&#34; significa na prática; os datacenters orbitais da Nvidia com a SpaceX e a física cruel do calor no vácuo; o Rex, o multiplexer de terminal que quer virar plataforma para tudo; o MiniMax-M4 rodando em silício chinês; e o plano da Cloudflare de ficar totalmente post-quantum em 2027.</description>
-      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-04.mp3" length="8089848" type="audio/mpeg" />
-      <itunes:duration>506</itunes:duration>
+      <description>Carlos e Alice passam pelas cinco notícias da semana: o Prelude 9B do consórcio europeu OpenEuroLLM, que abre dados, código e logs sob Apache 2.0; o Rex, multiplexer de terminal que sai da beta grátis e sem telemetria; o Kyber Galaxy da Nvidia com a SpaceX rumo a data centers em órbita; o MiniMax-M4 rodando em chips Huawei; e a Cloudflare antecipando a migração pós-quântica para 2027. O fio condutor é quem controla a infraestrutura — e quem paga o segundo custo.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-04.mp3" length="5408909" type="audio/mpeg" />
+      <itunes:duration>338</itunes:duration>
 
       <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-04.jpg" />
 

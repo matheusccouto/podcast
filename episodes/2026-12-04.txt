@@ -1,65 +1,55 @@
-Carlos: Bem-vindo de volta ao programa. Eu sou o Carlos, engenheiro de sistemas de longa data e cético profissional por necessidade.
+Alice: Oi, eu sou a Alice! E hoje a gente vai misturar o que é competente com o que é absurdo, porque dezembro veio carregado.
 
-Alice: E eu sou a Alice, faço ferramentas de IA e desenvolvimento, e hoje tenho uma pilha de notícias boas demais para caber em uma só.
+Carlos: Carlos aqui. Traduzindo: metade do episódio é gente séria fazendo coisa séria, e a outra metade é bilionário olhando pro céu e perguntando se dá pra colocar o rack ali.
 
-Carlos: Boas demais para você. Vamos ver quantas sobrevivem ao contato com a realidade.
+Alice: Começa pela Europa então, que é a notícia boa da semana.
 
-Alice: Justo. Começando pela Europa: o consórcio OpenEuroLLM soltou o Prelude 9B, o primeiro modelo da família, e não lançaram só os pesos — soltaram o pacote inteiro.
+Carlos: O consórcio OpenEuroLLM anunciou o Prelude 9B. Um base model denso, text-only, e pela primeira vez, tudo aberto de ponta a ponta.
 
-Carlos: Quanto do pacote inteiro? Detalha, porque essa parte é onde todo mundo costuma fazer charminho.
+Alice: E não é 'open weights' de novo: é o base model, os checkpoints pré e pós-annealing, os checkpoints intermediários, os dados de treino, a configuração, o código e os logs do W&B. Tudo Apache 2.0.
 
-Alice: Checkpoints pré e pós-anneal, checkpoints intermediários, o dataset de treino, a config e o código de treinamento, os logs do Weight and Biases e os resultados de avaliação. Tudo sob Apache 2.0.
+Carlos: Olha, isso é genuinamente raro. Mas... e o cheiro de dinheiro europeu? Porque projeto assim costuma existir mais pra justificar verba do que pra servir alguém.
 
-Carlos: Isso é raro mesmo. A maioria chama de open-weight e dorme tranquila. Mas repara no detalhe: 1.024 GPUs no supercomputador Leonardo, na Itália, dez trilhões de tokens, mistura com 35 línguas e financiamento do programa Digital Europe da União Europeia.
+Alice: É justo desconfiar, mas repara: teve dez trilhões de tokens, tokenizer próprio pra 35 línguas, arquitetura seguindo o Qwen 3, 36 camadas. Isso não é protótipo de slides.
 
-Alice: E é aí que eu quero te provocar. Todo mundo no meio diz que esses projetos europeus nunca vão bater a fronteira, mas o argumento que mais me convence é outro: o valor não é o modelo, é a prova de que dá para fazer com trilha auditável de ponta a ponta.
+Carlos: E foram mil e vinte e quatro GPUs no Leonardo, o supercomputador italiano. Isso é muito ou pouco? Porque se dá pra chegar perto da fronteira com isso, só levando mais tempo, o tal do 'pace the frontier' vira teatro.
 
-Carlos: Concordo com a parte do sinal. O que me incomoda é a segunda ordem: quem paga essa conta é o contribuinte, e a pergunta honesta é se o dinheiro vira capacidade real ou vira linha de currículo em Bruxelas.
+Alice: Não dá pra bater os labs grandes no mesmo prazo, mas dá pra chegar perto com muito mais horas. E aí a catraca abre: o gargalo vira compute, não talento. E ainda falta o instruct, que sai nas próximas semanas.
 
-Alice: E ainda tem o mistério técnico. Como é base model, sem instrut tuning, sem alignment, prometendo nenhuma habilidade de conversa — só que quando a galera testou o quantizado, ele seguia instruções, sabia que era uma assistente e até recusava uns pedidos ruins. Isso tudo veio só do pré-treino.
+Carlos: Beleza, então guarda essa ideia de 'aberto de verdade'. Porque a próxima notícia é um terminal fechado que também diz que é ótimo pra todo mundo.
 
-Carlos: Ou seja: o comportamento de assistente, a recusa, a persona, boa parte disso é colhida no scraping e depois só refinada. É uma pista boa para quem acha que alignment começa no fine-tuning. Mas 9B e 1.024 GPUs é brinquedo perto da fronteira, né.
+Alice: O Rex saiu da beta e abriu pra geral. Ele não é só um terminal: é um multiplexer. Separa client e server — o server roda na sua máquina ou num VPS, e o client, por enquanto só macOS, conecta por SSH, Tailscale ou Unix socket.
 
-Alice: E olha o gancho perfeito para a próxima: se 1.024 GPUs parece pouco, imagine quando a conta de energia e de terra não cabe mais no planeta. A Nvidia anunciou uma parceria com a SpaceX para botar datacenters em órbita.
+Carlos: E é grátis, self-hosted, sem conta e sem telemetria. Então a pergunta de sempre: quem paga a conta? Produto que não custa nada geralmente é isca pra vender outra coisa depois.
 
-Carlos: Kyber Galaxy. Uma versão menor do rack Vera Rubin NVL72, 72 GPUs Rubin e 32 CPUs Vera, um terço do tamanho, justamente para caber na economia de lançamento. A promessa é energia solar ilimitada e espaço infinito para escalar.
+Alice: E eles nem escondem. Falam de PAM, controle de acesso à frota, visibilidade corporativa, e até de alugar máquina sob demanda pra rodar teste. O client é grátis porque o dinheiro tá em cima.
 
-Alice: E o contraponto é brutal, porque em órbita você só tem radiação. A conta que a galera fez é a lei de Stefan-Boltzmann: para dissipar um gigawatt a 40 graus, dá uns dois quilômetros quadrados de radiador, e mais uns dois e meio de painel solar.
+Carlos: Certo. Agora sobe a escala: em vez de discutir terminal, vamos discutir mandar o data center pro espaço. A Nvidia fechou com a SpaceX.
 
-Carlos: Exato. No vácuo não tem convecção, não tem ar, não tem rio. Você depende de área de radiador gigantesca e tarefa de manutenção impossível. E isso sem falar em bit flip por raio cósmico, que é justamente o problema que a NASA resolve com hardware rad-hard e votação tripla.
+Alice: O Kyber Galaxy é um rack Vera Rubin encolhido pra um terço do tamanho: 72 GPUs Rubin, 32 CPUs Vera, interligados por NVLink. Vai dentro dos satélites Starmind, alimentados por solar.
 
-Alice: E a pergunta que ninguém quer responder: se um desses está se alimentando sozinho de sol lá em cima e dá errado, qual é o botão de desligar? Não tem tomada para puxar.
+Carlos: Peraí. No vácuo você só tem resfriamento radiativo. Stefan-Boltzmann: jogar um gigawatt de calor fora a quarenta graus pede quase dois quilômetros quadrados de radiador. Isso não é detalhe... é o projeto inteiro.
 
-Carlos: Aí entra o lado que eu sigo mais de perto. A FCC americana já aprovou o pedido da SpaceX para até um milhão de datacenters em órbita, com prazo de lançamento começando em 2033. Órbita baixa é recurso compartilhado, e ninguém está precificando o lixo que fica lá.
+Alice: E tem o detalhe menos sexy: raio cósmico virando bit flip. Hardware endurecido existe, com voto triplo e correção de erro, mas ninguém publicou como isso escala pra inferência de IA em massa. A pergunta boa não é 'dá pra construir', é 'dá pra confiar'.
 
-Alice: Kessler, alumínio queimando na reentrada, interferência em radioastronomia, risco para aviação civil. É o custo que os de baixo pagam pela conveniência de quem está em cima. E olha que até a análise do Boston Consulting Group diz que o prêmio de custo fica entre uma vez e meia e três vezes.
+Carlos: Enquanto uns fogem da Terra, outros fogem do silício da Nvidia. A MiniMax soltou o M4 rodando em chip Huawei.
 
-Carlos: Ou seja, não é substituição, é camada complementar — e para inferência tolerante a latência. Mudando de órbita para o seu teclado, Alice: o Rex saiu da lista de espera.
+Alice: O M4 é Mixture-of-Experts nativo multimodal: 2,74 trilhões de parâmetros no total, mas só 66 bilhões ativos por token, com contexto de um milhão de tokens. E o número que assusta: no acelerador Ascend 950DT, entrega três vezes o throughput do Kimi K3.1 rodando em GB300.
 
-Alice: O Rex é um terminal mais um multiplexer, com backend de servidor e clientes para macOS, iPhone e iPad. A ideia central é fazer qualquer máquina parecer localhost: a sessão roda no servidor, sobrevive a desconexão e a reboot, e você retoma de qualquer aparelho.
+Carlos: Com metade da HBM e treze por cento do compute do GB300? Isso parece bom demais pra ser verdade. É exatamente o número que me faz pedir o benchmark de novo... de preferência não publicado pela própria MiniMax.
 
-Carlos: E tem uma coisa boa de ver ali. O próprio servidor não tem conceito de terminal — não existe pty nem stream de VT dentro dele. O terminal é só um bloco entre vários. Isso é arquitetura de verdade, não é tmux com tema bonito.
+Alice: A aposta deles é co-design: atenção esparsa, offload do KV cache direto pro SSD, e uma estratégia de RL que treina especialistas em paralelo e depois destila tudo num modelo só.
 
-Alice: O que me pega é o CLI. Você dá um comando, ele abre um split, espera terminar e lê o scrollback. Ou seja, o agente deixa de fazer screen scraping e passa a chamar API. Isso muda o jogo para quem roda agente em paralelo.
+Carlos: Troca de assunto, mas o tema não muda tanto. Se a matemática por trás da criptografia começa a rachar, quem corre primeiro é quem tem a infraestrutura.
 
-Carlos: Só que é fechado, e isso é a reclamação número um de quem vive no terminal. Eu entendo o argumento de que o terminal é infraestrutura de base. Mas o modelo de negócio deles é óbvio: controle de acesso a máquinas remotas, tipo PAM, e provisionar uma máquina Windows na hora. O cliente é grátis porque o dinheiro está no meio.
+Alice: A Cloudflare anunciou que vai estar totalmente post-quantum em 2027, dois anos antes do previsto. Hoje 73% das conexões de navegador até eles já são post-quantum, e os primeiros Merkle Tree Certificates saem no começo do ano.
 
-Alice: E se a gente já está falando de modelo aberto, o MiniMax-M4 é a notícia que eu quero emoldurar. Nativamente multimodal, Mixture-of-Experts, 2,74 trilhão de parâmetros totais e 66 bilhões ativos por token, com contexto de 1 milhão de tokens.
+Carlos: Mas vamos separar engenharia de marketing. O comunicado do governo americano diz que as descobertas recentes não são ameaça imediata. E a Cloudflare acelera o cronograma no dia seguinte... isso cheira a posicionamento.
 
-Carlos: Segura o que vem. Eles dizem que, rodando em silício chinês — o Ascend 950DT da Huawei — o M4 entrega o triplo da vazão do Kimi K3.1 rodando no GB300, sendo que o acelerador chinês tem metade da capacidade de memória HBM e 13% do poder de compute.
+Alice: Só que a lógica deles fecha: quebrar criptografia antiga expõe tráfego que já foi gravado. Autenticação pode vir depois, mas migrar o WebPKI inteiro leva anos. Acelerar agora é caro; ficar pra trás é pior.
 
-Alice: A mágica está no co-design entre modelo e sistema. Eles fizeram atenção esparsa, o MSA2, mais o MFlashKV, que joga o KV cache direto para SSD em tempo de execução sem matar a latência. Ou seja, contornam a falta de HBM com I/O bem desenhado.
+Carlos: Ou seja: um modelo aberto que ninguém garante que vai durar, um terminal grátis sem modelo de negócio claro, um data center que a física questiona, um chip chinês que desmente a Nvidia, e uma criptografia que muda porque a matemática mudou.
 
-Carlos: E o preço: algo como oitenta centavos de dólar por milhão de tokens de entrada contra dois da concorrência, num dólar igual para todos. Mas eu jogo água fria. A geração anterior era muito overfitada em benchmark e não aguentava uso real, e teve um episódio em que os prompts enviados a esses modelos foram lidos por terceiros. Eficiência impressionante não compra confiança.
+Alice: E o fio que costura tudo é o mesmo: quem controla a infraestrutura dita as regras. Terminal, chip, órbita, certificado — é a mesma briga.
 
-Alice: Justo. E o último da fila é sobre confiança em escala de internet inteira. A Cloudflare anunciou que vai estar totalmente post-quantum em 2027 — dois anos antes do plano original.
-
-Carlos: E o gatilho é interessante: não é só o computador quântico, é a pesquisa de criptoanálise acelerada por IA. A empresa diz que qualquer coisa em RSA ou criptografia de curva elíptica precisa migrar, e cita um comunicado conjunto da NSA, da CISA e do escritório de cibersegurança americano.
-
-Alice: A parte que eu acho elegante é a assimetria. Eles primeiro atacaram criptografia, porque tráfego gravado hoje pode ser guardado e destravado depois — o store now, decrypt later. A autenticação podia vir depois, mas a pesquisa por IA mudou o cálculo. Então eles correm com certificados pós-quânticos usando Merkle Tree Certificates.
-
-Carlos: E aqui eu volto ao meu papel de chato. Metade disso é problema técnico e a outra metade é movimento de mercado. Quando o fornecedor é quem define o padrão, quem paga a conta de migrar os sistemas antigos é você. Além disso, ser resistente a algorítmo quântico não significa ser resistente a IA encontrando problemas novos.
-
-Alice: Fecho então com o fio que costura tudo. Prelude prova que dá para abrir o processo inteiro. O datacenter orbital mostra quem externaliza custo. O Rex mostra que a plataforma grátis tem uma camada paga embaixo. O MiniMax mostra eficiência sem confiança automática. E a Cloudflare mostra que migração urgente e lobby andam juntos.
-
-Carlos: Resumindo: sempre pergunte quem paga, quem audita e quem apaga a luz. Na próxima semana, se alguém prometer capacidade infinita, eu já vou pedir a área do radiador.
+Carlos: Bonito. Eu diria mais simples: quem paga o segundo custo. Fecho por aí, que é mais honesto.
