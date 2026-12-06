@@ -7,8 +7,8 @@ from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime
 
 import httpx
-from pydantic import Field
-from pydantic_settings import CliApp
+from pydantic import Field, field_validator
+from pydantic_settings import CliApp, CliPositionalArg
 
 from podcast.agents import PodcastContext, PodcastState, llm_config, podcast_graph
 from podcast.agents.reviewer.media import MediaReview, OpenRouterMediaReviewer
@@ -141,13 +141,34 @@ async def run_daily(
     )
 
 
+def _resolve_episode_date(value: datetime | None) -> date | None:
+    """Extract the UTC calendar date from an optional naive or aware datetime."""
+    if value is None:
+        return None
+    if value.tzinfo is not None:
+        return value.astimezone(UTC).date()
+    return value.date()
+
+
 class PodcastCLI(Settings):
     """Generate and publish a daily tech podcast Episode."""
 
-    episode_date: date | None = Field(
+    episode_date: CliPositionalArg[datetime | None] = Field(
         default=None,
-        description="Target Episode date (YYYY-MM-DD, defaults to today UTC).",
+        description=(
+            "Target Episode date or timestamp (YYYY-MM-DD, ISO-8601, or "
+            "Unix epoch; defaults to today UTC)."
+        ),
     )
+
+    @field_validator("episode_date", mode="before")
+    @classmethod
+    def _normalize_episode_date(cls, value: object) -> object:
+        """Strip whitespace and treat empty or blank inputs as unset (None)."""
+        if isinstance(value, str):
+            stripped = value.strip()
+            return stripped or None
+        return value
 
     def cli_cmd(self) -> None:
         """Run the daily Episode generation workflow and report the published output."""
@@ -156,7 +177,9 @@ class PodcastCLI(Settings):
             format="%(levelname)s %(name)s: %(message)s",
         )
         logging.getLogger("httpx").setLevel(logging.WARNING)
-        episode = asyncio.run(run_daily(settings=self, today=self.episode_date))
+        episode = asyncio.run(
+            run_daily(settings=self, today=_resolve_episode_date(self.episode_date)),
+        )
         sys.stdout.write(
             f"Published {episode.published_at.isoformat()} "
             f"({episode.duration_seconds}s, {episode.byte_length} bytes): "
