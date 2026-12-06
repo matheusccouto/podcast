@@ -97,7 +97,10 @@ async def test_review_cover_sends_stateless_jpeg_human_message() -> None:
     )
     jpeg_bytes = b"\xff\xd8\xffsample-jpeg-bytes"
 
-    verdict = await reviewer.review_cover(jpeg_bytes)
+    verdict = await reviewer.review_cover(
+        jpeg_bytes,
+        lead_story="Zero-Copy Ring Buffers in Rust Async Kernels",
+    )
 
     assert verdict == MediaReview(approved=True, defect="")
     assert fake_model.schema is MediaReview
@@ -108,6 +111,9 @@ async def test_review_cover_sends_stateless_jpeg_human_message() -> None:
     blocks = cast("list[dict[str, Any]]", messages[0].content)
     assert blocks[0]["type"] == "text"
     assert "50x50px" in blocks[0]["text"]
+    assert "border" in blocks[0]["text"].lower()
+    assert "full-bleed" in blocks[0]["text"].lower()
+    assert "Zero-Copy Ring Buffers in Rust Async Kernels" in blocks[0]["text"]
     assert blocks[1] == {
         "type": "image",
         "base64": base64.b64encode(jpeg_bytes).decode("ascii"),
@@ -211,7 +217,7 @@ class _PipelineSpy:
         self.cover_generates = 0
         self.cover_guidances: list[str | None] = []
         self.audio_reviews: list[tuple[bytes, str]] = []
-        self.cover_reviews: list[bytes] = []
+        self.cover_reviews: list[tuple[bytes, str | None]] = []
         self.published: tuple[SynthesizedAudio, bytes] | None = None
         self.reviewer_model: str | None = None
 
@@ -261,9 +267,14 @@ class _PipelineSpy:
         self.audio_reviews.append((mp3_bytes, language))
         return self.audio_verdicts.pop(0)
 
-    async def review_cover(self, jpeg_bytes: bytes) -> MediaReview:
+    async def review_cover(
+        self,
+        jpeg_bytes: bytes,
+        *,
+        lead_story: str | None = None,
+    ) -> MediaReview:
         """Record a cover review call and return the next canned verdict."""
-        self.cover_reviews.append(jpeg_bytes)
+        self.cover_reviews.append((jpeg_bytes, lead_story))
         return self.cover_verdicts.pop(0)
 
     def recent_episodes(self, _today: date) -> list[Episode]:
@@ -353,7 +364,12 @@ async def test_run_daily_passes_cover_and_audio_on_first_try(
     assert spy.audio_generates == 1
     assert spy.cover_generates == 1
     assert len(spy.audio_reviews) == 1
-    assert len(spy.cover_reviews) == 1
+    assert spy.cover_reviews == [
+        (
+            b"\xff\xd8\xffcover-attempt-1",
+            f"{sample_script.segments[0].title} — {sample_script.title}",
+        ),
+    ]
     assert spy.cover_guidances == [None]
     assert spy.published is not None
     published_audio, published_cover = spy.published

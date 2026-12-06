@@ -98,6 +98,8 @@ def test_format_cover_prompt_uses_lead_story_and_positive_framing(
 
     assert "pt-BR" not in prompt
     assert "textless" in prompt.lower()
+    assert "full-bleed" in prompt.lower()
+    assert "edge-to-edge" in prompt.lower()
     assert "#0D1117" in prompt
     assert sample_script.title in prompt
     assert sample_script.segments[0].title in prompt

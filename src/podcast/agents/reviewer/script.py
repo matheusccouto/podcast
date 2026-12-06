@@ -34,9 +34,16 @@ class ScriptReviewContext:
         validate_persona_voices(self.personas)
 
 
-def format_review_prompt(dialogue: Dialogue) -> str:
-    """Serialize a draft Dialogue as JSON for editorial review."""
-    return dialogue.model_dump_json(indent=2)
+def format_review_prompt(
+    dialogue: Dialogue,
+    *,
+    lead_story_title: str | None = None,
+) -> str:
+    """Serialize a draft Dialogue (with optional lead Story title) for review."""
+    payload = dialogue.model_dump_json(indent=2)
+    if lead_story_title:
+        return f"Lead Story: {lead_story_title}\n\n{payload}"
+    return payload
 
 
 @dynamic_prompt
