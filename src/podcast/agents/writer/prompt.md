@@ -4,10 +4,9 @@ Episode date: {{ episode_date }}
 {% for story in stories %}
 ### {% if loop.first %}LEAD STORY{% else %}STORY {{ loop.index }}{% endif %}: {{ story.title }}
 Source URL: {{ story.url or "N/A" }}
-Key Facts:
-{% if story.key_facts %}{% for fact in story.key_facts %}  - {{ fact }}
-{% endfor %}{% else %}  - None recorded
-{% endif %}Discussion:
+{% if story.key_facts %}Key Facts:
+{% for fact in story.key_facts %}  - {{ fact }}
+{% endfor %}{% endif %}Discussion:
 {% if story.comments %}{% for comment in story.comments %}  - {{ comment }}
 {% endfor %}{% else %}  - None recorded
 {% endif %}Article Text:
