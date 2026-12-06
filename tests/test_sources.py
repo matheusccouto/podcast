@@ -1,6 +1,7 @@
 """Tests for HackerNewsSource Story and comment collection."""
 
-from datetime import UTC, date, datetime
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import httpx
 import pytest
@@ -9,6 +10,7 @@ from podcast.models import Story
 from podcast.sources import HackerNewsSource
 
 _SAMPLE_DAY = date(2026, 11, 19)
+_HN_TZ = ZoneInfo("America/Los_Angeles")
 
 
 @pytest.fixture
@@ -19,8 +21,8 @@ def live_source() -> HackerNewsSource:
 
 async def test_hackernews_parses_algolia_stories_and_skips_incomplete_hits() -> None:
     """Offline Algolia Search JSON parses into Stories and skips missing titles."""
-    day_start = int(datetime(2026, 11, 19, tzinfo=UTC).timestamp())
-    day_end = day_start + 86_400
+    day_start = int(datetime(2026, 11, 19, tzinfo=_HN_TZ).timestamp())
+    day_end = int(datetime(2026, 11, 20, tzinfo=_HN_TZ).timestamp())
     payload = {
         "hits": [
             {
@@ -83,24 +85,40 @@ async def test_hackernews_parses_algolia_stories_and_skips_incomplete_hits() -> 
     ]
 
 
-async def test_hackernews_strips_html_from_comments() -> None:
-    """Offline comment payloads strip HTML tags and unescape HTML entities."""
-    payloads: dict[str, object] = {
-        "/v0/item/101.json": {"id": 101, "kids": [201, 202]},
-        "/v0/item/201.json": {
-            "id": 201,
-            "text": "Latency &amp; throughput.<p>Second <i>line</i>.",
-        },
-        "/v0/item/202.json": {"id": 202, "deleted": True, "text": "gone"},
+async def test_hackernews_ranks_and_cleans_algolia_comments() -> None:
+    """Offline Algolia item comments rank by reply count, strip HTML, and skip nulls."""
+    payload = {
+        "id": 101,
+        "children": [
+            {
+                "id": 201,
+                "text": "Brief note.",
+                "children": [],
+            },
+            {
+                "id": 202,
+                "text": None,
+                "children": [{"id": 301}, {"id": 302}, {"id": 303}],
+            },
+            {
+                "id": 203,
+                "text": "Latency &amp; throughput.<p>Second <i>line</i>.",
+                "children": [{"id": 304}, {"id": 305}],
+            },
+        ],
     }
 
     def _handler(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(200, json=payloads[request.url.path])
+        assert request.url.path == "/api/v1/items/101"
+        return httpx.Response(200, json=payload)
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
         comments = await HackerNewsSource(client=client).fetch_comments("101", limit=5)
 
-    assert comments == ["Latency & throughput.\nSecond line."]
+    assert comments == [
+        "Latency & throughput.\nSecond line.",
+        "Brief note.",
+    ]
 
 
 @pytest.mark.live
@@ -147,3 +165,5 @@ async def test_hackernews_raises_loudly_on_http_error() -> None:
         source = HackerNewsSource(client=client)
         with pytest.raises(httpx.HTTPStatusError):
             await source.fetch_stories(_SAMPLE_DAY, limit=3)
+        with pytest.raises(httpx.HTTPStatusError):
+            await source.fetch_comments("101", limit=3)
