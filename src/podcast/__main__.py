@@ -126,7 +126,10 @@ async def run_daily(
                     script,
                     retry_guidance=guidance,
                 ),
-                review=media_reviewer.review_cover,
+                review=lambda jpeg: media_reviewer.review_cover(
+                    jpeg,
+                    lead_story=script.segments[0].title,
+                ),
             ),
         )
 
