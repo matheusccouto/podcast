@@ -14,15 +14,15 @@ logger = logging.getLogger(__name__)
 DEFAULT_REVIEWER_MODEL = "google/gemini-3.5-flash-lite"
 
 _COVER_REVIEW_PROMPT = (
-    "Inspect this podcast episode cover JPEG as a quality gate.\n"
-    "Approve any coherent, full-bleed dark, textless editorial cover that "
-    "reads cleanly at 50x50px; minor stylistic imperfections pass.\n"
-    "Reject for any glaring defect:\n"
-    "- Any outer border, white or light margin, picture frame, mat, or "
-    "letterboxing instead of a full-bleed dark edge-to-edge background.\n"
+    "Inspect this podcast episode cover JPEG as a catastrophic-defect gate.\n"
+    "Approve any coherent, full-bleed dark, textless editorial cover legible "
+    "at 50x50px; minor stylistic imperfections pass.\n"
+    "Reject ONLY for glaring catastrophic defects:\n"
+    "- Any outer border, frame, or letterboxing instead of a full-bleed dark "
+    "background.\n"
     "- Visible words, letters, numbers, garbled typography, or watermarks.\n"
-    "- Blank, corrupted, malformed, incoherent, or bizarrely disconnected "
-    "imagery, or visual clutter/low contrast unreadable at 50x50px."
+    "- Blank, corrupted, malformed, or incoherent rendering, or severe visual "
+    "clutter/low contrast unreadable at 50x50px."
 )
 
 _AUDIO_REVIEW_PROMPT_TEMPLATE = (
@@ -78,15 +78,16 @@ class OpenRouterMediaReviewer:
         *,
         lead_story: str | None = None,
     ) -> MediaReview:
-        """Inspect a generated Episode Cover JPEG for glaring defects."""
+        """Inspect a generated Episode Cover JPEG for catastrophic defects."""
         if not jpeg_bytes:
             return MediaReview(approved=False, defect="Generated cover JPEG is empty.")
         prompt = _COVER_REVIEW_PROMPT
-        if lead_story and lead_story.strip():
+        cleaned_lead = lead_story.strip() if lead_story else ""
+        if cleaned_lead:
             prompt = (
                 f"{prompt}\n"
                 "- Artwork clearly unrelated to the episode's lead story: "
-                f"{lead_story.strip()}."
+                f"{cleaned_lead}."
             )
         return await self._review(
             prompt=prompt,

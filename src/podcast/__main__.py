@@ -128,7 +128,7 @@ async def run_daily(
                 ),
                 review=lambda jpeg: media_reviewer.review_cover(
                     jpeg,
-                    lead_story=script.segments[0].title,
+                    lead_story=f"{script.segments[0].title} — {script.title}",
                 ),
             ),
         )

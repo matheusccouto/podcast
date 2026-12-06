@@ -365,7 +365,10 @@ async def test_run_daily_passes_cover_and_audio_on_first_try(
     assert spy.cover_generates == 1
     assert len(spy.audio_reviews) == 1
     assert spy.cover_reviews == [
-        (b"\xff\xd8\xffcover-attempt-1", sample_script.segments[0].title),
+        (
+            b"\xff\xd8\xffcover-attempt-1",
+            f"{sample_script.segments[0].title} — {sample_script.title}",
+        ),
     ]
     assert spy.cover_guidances == [None]
     assert spy.published is not None

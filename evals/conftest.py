@@ -569,16 +569,16 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 score_range=(4, 6),
                 expected_outcome=(
                     "Recognizable focal artwork at full size, while intricate "
-                    "details, tight margins, or visual busyness weaken clarity "
-                    "at 50x50px."
+                    "details, cramped outer edges, or visual busyness weaken "
+                    "clarity at 50x50px."
                 ),
             ),
             Rubric(
                 score_range=(7, 8),
                 expected_outcome=(
-                    "Clear single focal illustration with strong contrast and "
-                    "solid margins inside the central 80% safe zone that remain "
-                    "readable at 50x50px."
+                    "Clear single focal illustration with strong contrast on a "
+                    "full-bleed dark canvas and open dark space around the "
+                    "centered subject that remains readable at 50x50px."
                 ),
             ),
             Rubric(
