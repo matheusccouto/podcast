@@ -6,10 +6,9 @@ Episode date: {{ episode_date }}
 Source URL: {{ story.url or "N/A" }}
 {% if story.key_facts %}Key Facts:
 {% for fact in story.key_facts %}  - {{ fact }}
-{% endfor %}{% endif %}Discussion:
-{% if story.comments %}{% for comment in story.comments %}  - {{ comment }}
-{% endfor %}{% else %}  - None recorded
-{% endif %}Article Text:
+{% endfor %}{% endif %}{% if story.comments %}Discussion:
+{% for comment in story.comments %}  - {{ comment }}
+{% endfor %}{% endif %}Article Text:
 {{ story.content[:max_content_chars] }}
 {% if not loop.last %}
 ---

@@ -504,7 +504,6 @@ def test_writer_reviewer_and_editor_prompts_render_multilingual(
 ) -> None:
     """Writer, Reviewer, and Editor templates stay general across languages."""
     personas = _test_personas()
-    dialogue = _make_dialogue("Multilingual Check")
 
     writer_sys = _WRITER_SYSTEM_TEMPLATE.format(
         language=language,
@@ -523,6 +522,14 @@ def test_writer_reviewer_and_editor_prompts_render_multilingual(
         assert "pt-BR" not in rendered
         assert "daily" in rendered.lower()
     assert "14 mil" not in writer_sys
+    assert "E-U Login" not in writer_sys
+    assert "weekly" not in writer_sys.lower()
+    assert "weekly" not in reviewer_sys.lower()
+
+
+def test_review_and_editor_user_prompts_format_payloads() -> None:
+    """Reviewer and Editor user prompts include lead Story and feedback cleanly."""
+    dialogue = _make_dialogue("Multilingual Check")
 
     review_user = format_review_prompt(dialogue)
     assert "Multilingual Check" in review_user
@@ -540,28 +547,31 @@ def test_writer_reviewer_and_editor_prompts_render_multilingual(
     assert "Multilingual Check" in editor_user
 
 
-def test_format_writer_prompt_omits_empty_key_facts() -> None:
-    """Writer user prompt omits empty Key Facts placeholders while keeping facts."""
+def test_format_writer_prompt_omits_empty_optional_sections() -> None:
+    """Writer user prompt omits empty Key Facts and Discussion sections."""
     stories = [
         CuratedStory(
-            title="Lead Without Facts",
+            title="Lead Without Extras",
             url="https://example.com/lead",
             content="Lead article body.",
         ),
         CuratedStory(
-            title="Story With Facts",
+            title="Story With Extras",
             url="https://example.com/second",
             content="Second article body.",
             key_facts=["Latency fell 42%."],
+            comments=["Measured similar drops in production."],
         ),
     ]
     prompt = format_writer_prompt(date(2026, 12, 5), stories)
 
-    assert "### LEAD STORY: Lead Without Facts" in prompt
-    assert "### STORY 2: Story With Facts" in prompt
-    assert "None recorded\nDiscussion:" not in prompt
+    assert "### LEAD STORY: Lead Without Extras" in prompt
+    assert "### STORY 2: Story With Extras" in prompt
+    assert "None recorded" not in prompt
     assert "Key Facts:\n  - Latency fell 42%." in prompt
+    assert "Discussion:\n  - Measured similar drops in production." in prompt
     assert prompt.count("Key Facts:") == 1
+    assert prompt.count("Discussion:") == 1
 
 
 @pytest.mark.live
