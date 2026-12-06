@@ -65,7 +65,8 @@ jobs:
           PODCAST_BASE_URL: ${{ vars.PODCAST_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           PODCAST_RELEASES_BASE_URL: ${{ vars.PODCAST_RELEASES_BASE_URL || format('https://github.com/{0}/releases/download/episodes', github.repository) }}
           PODCAST_DIST_DIR: dist
-        run: uv run podcast "${{ inputs.episode_date || '$(date -u -Iseconds)' }}"
+          BACKFILL_DATE: ${{ inputs.episode_date }}
+        run: uv run podcast "$BACKFILL_DATE"
 
       - name: Upload episode MP3 to GitHub Releases first
         env:

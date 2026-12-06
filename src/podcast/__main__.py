@@ -7,7 +7,7 @@ from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime
 
 import httpx
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import CliApp, CliPositionalArg
 
 from podcast.agents import PodcastContext, PodcastState, llm_config, podcast_graph
@@ -138,6 +138,15 @@ async def run_daily(
     )
 
 
+def _resolve_episode_date(value: datetime | None) -> date | None:
+    """Extract the UTC calendar date from an optional naive or aware datetime."""
+    if value is None:
+        return None
+    if value.tzinfo is not None:
+        return value.astimezone(UTC).date()
+    return value.date()
+
+
 class PodcastCLI(Settings):
     """Generate and publish a daily tech podcast Episode."""
 
@@ -149,6 +158,15 @@ class PodcastCLI(Settings):
         ),
     )
 
+    @field_validator("episode_date", mode="before")
+    @classmethod
+    def _normalize_episode_date(cls, value: object) -> object:
+        """Strip whitespace and treat empty or blank inputs as unset (None)."""
+        if isinstance(value, str):
+            stripped = value.strip()
+            return stripped or None
+        return value
+
     def cli_cmd(self) -> None:
         """Run the daily Episode generation workflow and report the published output."""
         logging.basicConfig(
@@ -156,10 +174,9 @@ class PodcastCLI(Settings):
             format="%(levelname)s %(name)s: %(message)s",
         )
         logging.getLogger("httpx").setLevel(logging.WARNING)
-        target_date = (
-            self.episode_date.date() if self.episode_date is not None else None
+        episode = asyncio.run(
+            run_daily(settings=self, today=_resolve_episode_date(self.episode_date)),
         )
-        episode = asyncio.run(run_daily(settings=self, today=target_date))
         sys.stdout.write(
             f"Published {episode.published_at.isoformat()} "
             f"({episode.duration_seconds}s, {episode.byte_length} bytes): "
