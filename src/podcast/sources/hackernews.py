@@ -1,130 +1,124 @@
-"""Hacker News upstream Source using daily front pages and the Firebase JSON API."""
+"""Hacker News upstream Source backed by the Algolia HN Search API."""
 
-import asyncio
 import re
 from contextlib import nullcontext
-from datetime import date
+from datetime import date, datetime, time, timedelta
 from html import unescape
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import httpx
 
 from podcast.models import Story
 
-_DEFAULT_BASE_URL = "https://hacker-news.firebaseio.com/v0"
-_DEFAULT_FRONT_URL = "https://news.ycombinator.com/front"
+_DEFAULT_BASE_URL = "https://hn.algolia.com/api/v1"
+_HN_TIMEZONE = ZoneInfo("America/Los_Angeles")
 _REQUEST_TIMEOUT_SECONDS = 15.0
-_MAX_CONCURRENCY = 3
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
-_FRONT_ITEM_ID_RE = re.compile(r'<tr[^>]*class="athing[^"]*"[^>]*id="(\d+)"')
+
+
+def _day_bounds(day: date) -> tuple[int, int]:
+    """Return `[start, end)` Unix timestamps for `day` in Pacific time."""
+    start = datetime.combine(day, time.min, tzinfo=_HN_TIMEZONE)
+    end = datetime.combine(day + timedelta(days=1), time.min, tzinfo=_HN_TIMEZONE)
+    return int(start.timestamp()), int(end.timestamp())
+
+
+def _parse_story(hit: dict[str, Any]) -> Story | None:
+    """Convert one Algolia search hit into a Story, or None if incomplete."""
+    raw_id = hit.get("objectID")
+    raw_title = hit.get("title")
+    story_id = str(raw_id).strip() if raw_id is not None else ""
+    if not story_id or not isinstance(raw_title, str) or not raw_title.strip():
+        return None
+    raw_url = hit.get("url")
+    url = raw_url if isinstance(raw_url, str) and raw_url.strip() else None
+    return Story(
+        id=story_id,
+        source="hackernews",
+        title=raw_title,
+        url=url,
+        discussion_url=f"https://news.ycombinator.com/item?id={story_id}",
+        score=int(hit.get("points") or 0),
+        comment_count=int(hit.get("num_comments") or 0),
+    )
+
+
+def _clean_comment(raw_html: str) -> str:
+    """Strip HTML tags and unescape entities from an Algolia comment body."""
+    return unescape(
+        _HTML_TAG_RE.sub("", raw_html.replace("<p>", "\n")),
+    ).strip()
 
 
 class HackerNewsSource:
-    """Collector for Hacker News daily front-page Stories and comments."""
+    """Collector for daily Hacker News Stories and comments via Algolia API."""
 
     def __init__(
         self,
         *,
         base_url: str = _DEFAULT_BASE_URL,
-        front_url: str = _DEFAULT_FRONT_URL,
         client: httpx.AsyncClient | None = None,
     ) -> None:
-        """Configure API/front-page URLs and optional shared HTTP client."""
+        """Configure the Algolia HN API base URL and optional shared HTTP client."""
         self.base_url = base_url.rstrip("/")
-        self.front_url = front_url.rstrip("/")
         self.client = client
 
-    def _client_ctx(self) -> nullcontext[httpx.AsyncClient] | httpx.AsyncClient:
-        """Return the injected shared client or a short-lived AsyncClient."""
-        if self.client is not None:
-            return nullcontext(self.client)
-        return httpx.AsyncClient()
-
-    async def _fetch_items(
+    async def _get_json(
         self,
-        client: httpx.AsyncClient,
-        item_ids: list[int],
-    ) -> list[dict[str, Any] | None]:
-        """Fetch multiple Hacker News items concurrently under bounded concurrency."""
-        semaphore = asyncio.Semaphore(_MAX_CONCURRENCY)
-
-        async def _get(item_id: int) -> dict[str, Any] | None:
-            async with semaphore:
-                response = await client.get(
-                    f"{self.base_url}/item/{item_id}.json",
-                    timeout=_REQUEST_TIMEOUT_SECONDS,
-                )
-                response.raise_for_status()
-                payload: dict[str, Any] | None = response.json()
-                return payload
-
-        return await asyncio.gather(*(_get(item_id) for item_id in item_ids))
-
-    async def fetch_stories(self, day: date, limit: int = 30) -> list[Story]:
-        """Return Hacker News front-page Stories for `day` without comments."""
-        if limit <= 0:
-            return []
-
-        async with self._client_ctx() as active_client:
+        path: str,
+        *,
+        params: dict[str, str | int] | None = None,
+    ) -> dict[str, Any]:
+        """Issue one GET request against the Algolia HN API and decode a JSON object."""
+        ctx = (
+            nullcontext(self.client) if self.client is not None else httpx.AsyncClient()
+        )
+        async with ctx as active_client:
             response = await active_client.get(
-                self.front_url,
-                params={"day": day.isoformat()},
+                f"{self.base_url}/{path}",
+                params=params,
                 timeout=_REQUEST_TIMEOUT_SECONDS,
             )
             response.raise_for_status()
-            candidate_ids = [
-                int(match) for match in _FRONT_ITEM_ID_RE.findall(response.text)
-            ][: limit * 2]
-            entries = await self._fetch_items(active_client, candidate_ids)
+            payload = response.json()
+        if not isinstance(payload, dict):
+            msg = f"Expected JSON object from Algolia {path!r}, got {type(payload)}."
+            raise TypeError(msg)
+        return payload
 
-        stories: list[Story] = []
-        for entry in entries:
-            if not entry or entry.get("dead") or entry.get("deleted"):
-                continue
-            if entry.get("type") != "story" or not entry.get("title"):
-                continue
-            story_id = str(entry["id"])
-            stories.append(
-                Story(
-                    id=story_id,
-                    source="hackernews",
-                    title=str(entry["title"]),
-                    url=entry.get("url"),
-                    discussion_url=f"https://news.ycombinator.com/item?id={story_id}",
-                    score=int(entry.get("score") or 0),
-                    comment_count=int(entry.get("descendants") or 0),
-                ),
-            )
-            if len(stories) >= limit:
-                break
-        return stories
-
-    async def fetch_comments(self, story_id: str, limit: int = 15) -> list[str]:
-        """Return plain-text top-level comments for a Hacker News Story."""
+    async def fetch_stories(self, day: date, limit: int = 30) -> list[Story]:
+        """Return top Hacker News Stories submitted on Pacific `day`."""
         if limit <= 0:
             return []
 
-        async with self._client_ctx() as active_client:
-            entries = await self._fetch_items(active_client, [int(story_id)])
-            story_entry = entries[0]
-            if not story_entry:
-                return []
-            kid_ids = [int(kid) for kid in story_entry.get("kids", [])][: limit * 2]
-            comment_entries = await self._fetch_items(active_client, kid_ids)
+        day_start, day_end = _day_bounds(day)
+        payload = await self._get_json(
+            "search",
+            params={
+                "tags": "story",
+                "numericFilters": f"created_at_i>={day_start},created_at_i<{day_end}",
+                "hitsPerPage": limit,
+            },
+        )
+        hits: list[dict[str, Any]] = payload["hits"]
+        return [story for hit in hits if (story := _parse_story(hit)) is not None]
 
-        comments: list[str] = []
-        for entry in comment_entries:
-            if not entry or entry.get("dead") or entry.get("deleted"):
-                continue
-            raw_text = entry.get("text")
-            if not isinstance(raw_text, str):
-                continue
-            cleaned = unescape(
-                _HTML_TAG_RE.sub("", raw_text.replace("<p>", "\n")),
-            ).strip()
-            if not cleaned:
-                continue
-            comments.append(cleaned)
-            if len(comments) >= limit:
-                break
-        return comments
+    async def fetch_comments(self, story_id: str, limit: int = 15) -> list[str]:
+        """Return top-level comments for a Story ordered by reply engagement."""
+        if limit <= 0:
+            return []
+
+        payload = await self._get_json(f"items/{story_id}")
+        children: list[dict[str, Any]] = payload["children"] or []
+        ranked = sorted(
+            children,
+            key=lambda child: len(child.get("children") or ()),
+            reverse=True,
+        )
+        return [
+            cleaned
+            for child in ranked
+            if isinstance(raw_text := child.get("text"), str)
+            and (cleaned := _clean_comment(raw_text))
+        ][:limit]
