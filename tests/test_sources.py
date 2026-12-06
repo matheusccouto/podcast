@@ -1,6 +1,6 @@
 """Tests for HackerNewsSource Story and comment collection."""
 
-from datetime import date, datetime
+from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -21,8 +21,10 @@ def live_source() -> HackerNewsSource:
 
 async def test_hackernews_parses_algolia_stories_and_skips_incomplete_hits() -> None:
     """Offline Algolia Search JSON parses into Stories and skips missing titles."""
-    day_start = int(datetime(2026, 11, 19, tzinfo=_HN_TZ).timestamp())
-    day_end = int(datetime(2026, 11, 20, tzinfo=_HN_TZ).timestamp())
+    day_start = int(datetime.combine(_SAMPLE_DAY, time.min, tzinfo=_HN_TZ).timestamp())
+    day_end = int(
+        datetime.combine(date(2026, 11, 20), time.min, tzinfo=_HN_TZ).timestamp(),
+    )
     payload = {
         "hits": [
             {
@@ -36,8 +38,13 @@ async def test_hackernews_parses_algolia_stories_and_skips_incomplete_hits() -> 
                 "objectID": "102",
                 "title": "Ask HN: Best local LLM setup?",
                 "url": "",
-                "points": 150,
-                "num_comments": 42,
+                "points": None,
+                "num_comments": None,
+            },
+            {
+                "objectID": "   ",
+                "title": "Blank ID Story",
+                "points": 50,
             },
             {
                 "objectID": "103",
@@ -79,21 +86,21 @@ async def test_hackernews_parses_algolia_stories_and_skips_incomplete_hits() -> 
             title="Ask HN: Best local LLM setup?",
             url=None,
             discussion_url="https://news.ycombinator.com/item?id=102",
-            score=150,
-            comment_count=42,
+            score=0,
+            comment_count=0,
         ),
     ]
 
 
 async def test_hackernews_ranks_and_cleans_algolia_comments() -> None:
-    """Offline Algolia item comments rank by reply count, strip HTML, and skip nulls."""
+    """Offline Algolia Story comments rank by replies, strip HTML, and honor limit."""
     payload = {
         "id": 101,
         "children": [
             {
                 "id": 201,
                 "text": "Brief note.",
-                "children": [],
+                "children": None,
             },
             {
                 "id": 202,
@@ -105,6 +112,10 @@ async def test_hackernews_ranks_and_cleans_algolia_comments() -> None:
                 "text": "Latency &amp; throughput.<p>Second <i>line</i>.",
                 "children": [{"id": 304}, {"id": 305}],
             },
+            {
+                "id": 204,
+                "text": "Trailing note.",
+            },
         ],
     }
 
@@ -113,12 +124,25 @@ async def test_hackernews_ranks_and_cleans_algolia_comments() -> None:
         return httpx.Response(200, json=payload)
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
-        comments = await HackerNewsSource(client=client).fetch_comments("101", limit=5)
+        comments = await HackerNewsSource(client=client).fetch_comments("101", limit=2)
 
     assert comments == [
         "Latency & throughput.\nSecond line.",
         "Brief note.",
     ]
+
+
+async def test_hackernews_returns_empty_without_http_when_limit_non_positive() -> None:
+    """Non-positive limits return [] immediately without issuing HTTP requests."""
+
+    def _fail(_request: httpx.Request) -> httpx.Response:
+        msg = "HTTP should not be called when limit <= 0"
+        raise AssertionError(msg)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_fail)) as client:
+        source = HackerNewsSource(client=client)
+        assert await source.fetch_stories(_SAMPLE_DAY, limit=0) == []
+        assert await source.fetch_comments("101", limit=0) == []
 
 
 @pytest.mark.live
@@ -156,14 +180,22 @@ async def test_hackernews_fetch_comments_returns_plain_text_comments(
     assert all("<p>" not in comment for comment in comments)
 
 
-async def test_hackernews_raises_loudly_on_http_error() -> None:
-    """Upstream API HTTP errors raise instead of silently returning empty lists."""
-    transport = httpx.MockTransport(
+async def test_hackernews_raises_loudly_on_http_error_or_bad_payload() -> None:
+    """Upstream HTTP errors and non-object JSON fail loudly instead of returning []."""
+    http_err = httpx.MockTransport(
         lambda _request: httpx.Response(status_code=503, text="upstream down"),
     )
-    async with httpx.AsyncClient(transport=transport) as client:
+    async with httpx.AsyncClient(transport=http_err) as client:
         source = HackerNewsSource(client=client)
         with pytest.raises(httpx.HTTPStatusError):
             await source.fetch_stories(_SAMPLE_DAY, limit=3)
         with pytest.raises(httpx.HTTPStatusError):
             await source.fetch_comments("101", limit=3)
+
+    null_json = httpx.MockTransport(
+        lambda _request: httpx.Response(status_code=200, text="null"),
+    )
+    async with httpx.AsyncClient(transport=null_json) as client:
+        source = HackerNewsSource(client=client)
+        with pytest.raises(TypeError, match="Expected JSON object"):
+            await source.fetch_stories(_SAMPLE_DAY, limit=3)
