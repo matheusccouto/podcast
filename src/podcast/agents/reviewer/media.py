@@ -15,13 +15,14 @@ DEFAULT_REVIEWER_MODEL = "google/gemini-3.5-flash-lite"
 
 _COVER_REVIEW_PROMPT = (
     "Inspect this podcast episode cover JPEG as a catastrophic-defect gate.\n"
-    "Approve any coherent, textless, legible visual cover; minor stylistic "
-    "imperfections pass.\n"
+    "Approve any coherent, full-bleed dark, textless editorial cover legible "
+    "at 50x50px; minor stylistic imperfections pass.\n"
     "Reject ONLY for glaring catastrophic defects:\n"
+    "- Any outer border, frame, or letterboxing instead of a full-bleed dark "
+    "background.\n"
     "- Visible words, letters, numbers, garbled typography, or watermarks.\n"
-    "- Blank, solid-color, corrupted, or broken image rendering.\n"
-    "- Severe visual clutter or low contrast that makes the subject "
-    "unrecognizable at 50x50px."
+    "- Blank, corrupted, malformed, or incoherent rendering, or severe visual "
+    "clutter/low contrast unreadable at 50x50px."
 )
 
 _AUDIO_REVIEW_PROMPT_TEMPLATE = (
@@ -71,12 +72,25 @@ class OpenRouterMediaReviewer:
             api_key=api_key,
         )
 
-    async def review_cover(self, jpeg_bytes: bytes) -> MediaReview:
+    async def review_cover(
+        self,
+        jpeg_bytes: bytes,
+        *,
+        lead_story: str | None = None,
+    ) -> MediaReview:
         """Inspect a generated Episode Cover JPEG for catastrophic defects."""
         if not jpeg_bytes:
             return MediaReview(approved=False, defect="Generated cover JPEG is empty.")
+        prompt = _COVER_REVIEW_PROMPT
+        cleaned_lead = lead_story.strip() if lead_story else ""
+        if cleaned_lead:
+            prompt = (
+                f"{prompt}\n"
+                "- Artwork clearly unrelated to the episode's lead story: "
+                f"{cleaned_lead}."
+            )
         return await self._review(
-            prompt=_COVER_REVIEW_PROMPT,
+            prompt=prompt,
             block_type="image",
             mime_type="image/jpeg",
             media_bytes=jpeg_bytes,
