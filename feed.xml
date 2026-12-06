@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Anthropic e OpenAI juntas: criptografia sob suspeita</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Anthropic e OpenAI assinaram um comunicado conjunto sobre fraquezas descobertas na criptografia que protege a internet e anteciparam a migração pós-quântica dos próprios sistemas para o primeiro semestre de 2027. Na sequência: a nova lei da Califórnia que obriga grandes empresas a oferecer atendimento humano em até quinze minutos, o preço real da atenção no X, o MAI Transcribe 2.5 da Microsoft e a condenação do Google no Brasil por canais de falsos médicos no YouTube.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-06.mp3" length="6791148" type="audio/mpeg" />
+      <itunes:duration>424</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-06.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-06.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Qwen4-35B local: velocidade de sobra, limites reais</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-05</guid>
       <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>

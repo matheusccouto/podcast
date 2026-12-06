@@ -1,0 +1,67 @@
+Carlos: Hoje é domingo, seis de dezembro, e o dia começa com um daqueles avisos que ninguém quer receber: duas rivais dizendo, juntas, que acharam uma fraqueza na criptografia que protege a internet. Eu sou o Carlos.
+
+Alice: E eu sou a Alice. E antes que alguém corra para o bunker: não, seu banco não caiu hoje e ninguém está lendo seus e-mails. Mas o que Anthropic e OpenAI publicaram ontem merece atenção de verdade.
+
+Alice: Vamos aos fatos. As duas empresas dizem que, testando modelos ainda não lançados, cada uma delas, de forma independente, encontrou fraquezas em criptografia que protege a internet. E as fraquezas estão na matemática de base, sempre estiveram lá.
+
+Carlos: E dois detalhes importam: não afeta os padrões pós-quânticos do NIST, e não é ameaça imediata ao público. A palavra delas é essa. Imediata.
+
+Carlos: E é exatamente aí que eu começo a apertar. Se não é imediato, por que as duas estão correndo para migrar sistemas próprios de daqui a alguns anos para o primeiro semestre de 2027?
+
+Alice: Boa pergunta, e a hipótese mais comentada hoje faz sentido técnico. O boato é que um algoritmo novo reduz a segurança de uma chave de curva elíptica de N bits para N dividido por três, em vez de N sobre dois. Em P-256, isso daria uns dois elevado a 85 operações.
+
+Carlos: Dois elevado a 85 é factível, mas no limite. Não é script kiddie com notebook na garagem. É orçamento de estado-nação suando bastante.
+
+Alice: Exato. E nada teria mudado para RSA, segundo essa leitura. Ou seja: é rotação de chaves e correção de emergência, não o fim do mundo em que a gente faz login todo dia.
+
+Carlos: A parte que me incomoda não é a matemática, é a governança. Elas reportaram ao governo dos Estados Unidos, trabalharam de perto com a NSA, e não vão publicar métodos nem cronograma de descoberta.
+
+Alice: E aí tem uma tensão real: a Shafi Goldwasser, que ganhou o Turing, escreveu que frear pesquisa legítima não impede adversários de chegar à mesma descoberta. Se é assim, o sigilo protege quem, exatamente?
+
+Carlos: É a pergunta que fica. E repara no efeito colateral: o Bitcoin caiu cerca de um terço nos últimos dias. O mercado está precificando um risco que ninguém consegue verificar.
+
+Alice: E verificar é tudo. Uma galera pediu o teste mais óbvio do mundo: pega uma chave pública de uma CA séria, assina algo que só quem tem a chave privada poderia assinar, e deixa o mundo inteiro conferir. Se funcionar, você cala todo mundo.
+
+Carlos: Mas aí vem o argumento da responsabilidade: publicar uma técnica funcional é entregar a arma. O problema é que confie em nós é justamente o que ninguém quer ouvir de duas empresas e uma agência.
+
+Alice: E tem o timing, que o Carlos não vai deixar passar.
+
+Carlos: Não vou mesmo. Mesma semana: Nvidia numa crise, os laboratórios apertados de caixa, e um pedido para acelerar o rollout pós-quântico. Pode ser tudo coincidência. Pode não ser. Em qualquer um dos casos, o ônus da prova é de quem afirma.
+
+Alice: Concordo, e a parte útil é chata mas concreta: migração pós-quântica não é da noite para o dia. Não é rasgar e colar. É inventário de chaves, HSM, todo aquele legado que ainda fala RSA dentro da sua infraestrutura.
+
+Carlos: Falando em confiança que ninguém consegue auditar, a Califórnia entrou em vigor com a AB 1609, que obriga grandes empresas a oferecer atendimento humano.
+
+Alice: A parte boa: a empresa não pode fingir que o chatbot é humano, e precisa dar um caminho simples para pedir uma pessoa, com boa-fé para conectar em até quinze minutos ou agendar. Multa de cinco mil dólares na primeira violação, dez mil depois.
+
+Carlos: Quinze minutos é uma eternidade quando você está travado. E o problema de fundo nem é o bot: é que não existia consequência de mercado por não atender ninguém.
+
+Alice: Justo. Mas a lei às vezes erra o alvo. O bot não é o vilão, o vilão é o bot sem autoridade para resolver nada. Tem gente que só recebeu reembolso quando escalou para humano.
+
+Carlos: E aí tem aquele caso clássico: o cara digitou o e-mail errado, assinou sem perceber, e ficou preso pagando porque o bot não podia cancelar. A solução foi spammar o bot até alguém humano aparecer.
+
+Alice: Triste e real. Agora muda de assunto, mas nem tanto: quanto custa a sua atenção? Cem mil dólares, segundo um post que circulou ontem.
+
+Carlos: Ah, a Doomers. Agência que organiza lançamento no X. Briefing de oitenta a cem contas, tudo comprimido numa hora, para o ranker do X empurrar o post original para o topo. Agora o piso é duzentos mil dólares.
+
+Alice: E vendido como organic buzz. Se você achou que aquele lançamento de IA explodiu sozinho, pode ter sido pago. A lição até é libertadora: quando seu post não decola, nem sempre é culpa do seu trabalho.
+
+Carlos: De marketing pago para transcrição paga, com mudança de tema mínima. A Microsoft soltou o MAI Transcribe 2.5.
+
+Alice: E esse é bom de verdade. Uma hora de áudio em menos de seis segundos. Erro de palavra vinte e três por cento menor que a geração anterior. Dez mil termos de viés, sessenta e cinco idiomas, e diarização muito melhor, aquela de separar quem falou o quê.
+
+Carlos: E dez centavos por hora de áudio. Repara no padrão: mais acurado, mais barato, mais rápido, tudo ao mesmo tempo.
+
+Alice: O que abre casos interessantes: atendimento, reuniões, e a turma que roda tudo on-premise. Várias pessoas dizem que não vão mandar áudio para a nuvem de jeito nenhum.
+
+Carlos: E para fechar com notícia nossa: um juiz de São Paulo condenou o Google a pagar dois milhões de reais e derrubar catorze canais no YouTube onde médicos inventados vendiam cura para diabetes e demência.
+
+Alice: E o detalhe que dói: espectadores disseram que pararam de tomar remédio depois dos vídeos. Uma senhora de 82 anos, quase trezentas mil views, com aviso de conteúdo gerado por IA e tudo. Parecia razoável. E é exatamente isso o assustador.
+
+Carlos: A defesa do Google foi que derrubar canal inteiro seria censura. A juíza viu fraude organizada. E o ponto que eu levo daqui é simples: derrubar vídeo não chega na caixa de remédios de ninguém.
+
+Alice: Não chega mesmo. Mas uma pergunta na próxima consulta chega. O que você começou a tomar, e o que você parou? Essa é a auditoria que funciona de verdade.
+
+Carlos: E é uma boa nota para fechar. Criptografia, chatbot ou falso médico no YouTube, o padrão do dia é o mesmo: confiança que ninguém consegue verificar por conta própria.
+
+Alice: Exato. Pede a prova, pede o teste, pede a checagem. Amanhã voltamos com mais. Até lá, Carlos.
