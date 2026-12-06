@@ -9,12 +9,12 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "httpx>=0.28.1",
+    "httpx>=0.29.0",
     "jinja2>=3.1.0",
-    "langchain>=1.0.0",
-    "langchain-openrouter>=0.2.0",
-    "pydantic>=2.11.0",
-    "pydantic-settings>=2.8.0",
+    "langchain>=1.5.2",
+    "langchain-openrouter>=0.3.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
     "python-ffmpeg>=2.0.12",
 ]
 
@@ -22,7 +22,7 @@ dependencies = [
 podcast = "podcast.__main__:main"
 
 [build-system]
-requires = ["uv_build>=0.13.8,<0.14.0"]
+requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.ruff.lint]
@@ -59,7 +59,7 @@ markers = [
 
 [dependency-groups]
 dev = [
-    "deepeval>=4.3.4",
+    "deepeval>=4.3.7",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
 ]
