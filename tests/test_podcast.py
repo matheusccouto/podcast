@@ -24,15 +24,18 @@ from podcast.agents import (
     ScriptReviewContext,
     format_editor_prompt,
     format_review_prompt,
+    format_writer_prompt,
     llm_config,
     podcast_graph,
 )
 from podcast.agents.editor.agent import _SYSTEM_TEMPLATE as _EDITOR_SYSTEM_TEMPLATE
 from podcast.agents.editor.agent import _validate_voices as _validate_editor_voices
 from podcast.agents.reviewer.script import _SYSTEM_TEMPLATE as _REVIEWER_SYSTEM_TEMPLATE
+from podcast.agents.writer.agent import _SYSTEM_TEMPLATE as _WRITER_SYSTEM_TEMPLATE
 from podcast.feed import Feed
 from podcast.fetcher import ContentFetcher
 from podcast.models import (
+    CuratedStory,
     Dialogue,
     Episode,
     Persona,
@@ -355,6 +358,11 @@ async def test_podcast_graph_approves_on_first_pass(
     assert result["script_revisions"] == 0
     assert result["script_review"] == ScriptReview(approved=True)
     assert result["script"].title == "Draft Inicial"
+    assert reviewer_mock.await_args is not None
+    reviewer_payload = reviewer_mock.await_args.args[0]["messages"][0]["content"]
+    assert (
+        "Lead Story: Zero-Copy Ring Buffers in Rust Async Kernels" in reviewer_payload
+    )
 
 
 async def test_podcast_graph_reject_then_approve_edits_surgically(
@@ -490,29 +498,70 @@ def test_review_and_editor_validate_persona_voices() -> None:
         )
 
 
-def test_reviewer_and_editor_prompts_render_multilingual() -> None:
-    """Reviewer and Editor templates render cleanly for any configured language."""
+@pytest.mark.parametrize("language", ["en-US", "es-ES"])
+def test_writer_reviewer_and_editor_prompts_render_multilingual(
+    language: str,
+) -> None:
+    """Writer, Reviewer, and Editor templates stay general across languages."""
     personas = _test_personas()
     dialogue = _make_dialogue("Multilingual Check")
 
+    writer_sys = _WRITER_SYSTEM_TEMPLATE.format(
+        language=language,
+        personas=personas,
+    )
     reviewer_sys = _REVIEWER_SYSTEM_TEMPLATE.format(
-        language="en-US",
+        language=language,
         personas=personas,
     )
     editor_sys = _EDITOR_SYSTEM_TEMPLATE.format(
-        language="en-US",
+        language=language,
         personas=personas,
     )
-    assert "en-US" in reviewer_sys
-    assert "en-US" in editor_sys
-    assert "pt-BR" not in reviewer_sys
-    assert "pt-BR" not in editor_sys
+    for rendered in (writer_sys, reviewer_sys, editor_sys):
+        assert language in rendered
+        assert "pt-BR" not in rendered
+        assert "daily" in rendered.lower()
+    assert "14 mil" not in writer_sys
 
     review_user = format_review_prompt(dialogue)
-    editor_user = format_editor_prompt(dialogue, "Turn 1: tighten phrasing.")
     assert "Multilingual Check" in review_user
+    assert "Lead Story:" not in review_user
+
+    review_with_lead = format_review_prompt(
+        dialogue,
+        lead_story_title="Flagship AI Release",
+    )
+    assert review_with_lead.startswith("Lead Story: Flagship AI Release\n\n")
+    assert "Multilingual Check" in review_with_lead
+
+    editor_user = format_editor_prompt(dialogue, "Turn 1: tighten phrasing.")
     assert "Turn 1: tighten phrasing." in editor_user
     assert "Multilingual Check" in editor_user
+
+
+def test_format_writer_prompt_omits_empty_key_facts() -> None:
+    """Writer user prompt omits empty Key Facts placeholders while keeping facts."""
+    stories = [
+        CuratedStory(
+            title="Lead Without Facts",
+            url="https://example.com/lead",
+            content="Lead article body.",
+        ),
+        CuratedStory(
+            title="Story With Facts",
+            url="https://example.com/second",
+            content="Second article body.",
+            key_facts=["Latency fell 42%."],
+        ),
+    ]
+    prompt = format_writer_prompt(date(2026, 12, 5), stories)
+
+    assert "### LEAD STORY: Lead Without Facts" in prompt
+    assert "### STORY 2: Story With Facts" in prompt
+    assert "None recorded\nDiscussion:" not in prompt
+    assert "Key Facts:\n  - Latency fell 42%." in prompt
+    assert prompt.count("Key Facts:") == 1
 
 
 @pytest.mark.live

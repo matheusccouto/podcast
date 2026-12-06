@@ -138,7 +138,8 @@ async def _review_node(
     if state.dialogue is None:
         msg = "Cannot review Script before Dialogue is generated."
         raise ValueError(msg)
-    prompt = format_review_prompt(state.dialogue)
+    lead_story_title = state.segments[0].title if state.segments else None
+    prompt = format_review_prompt(state.dialogue, lead_story_title=lead_story_title)
     result = await script_reviewer.ainvoke(
         {"messages": [{"role": "user", "content": prompt}]},
         context=ScriptReviewContext(personas=ctx.personas, language=ctx.language),
