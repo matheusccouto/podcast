@@ -8,7 +8,7 @@ from datetime import UTC, date, datetime
 
 import httpx
 from pydantic import Field
-from pydantic_settings import CliApp
+from pydantic_settings import CliApp, CliPositionalArg
 
 from podcast.agents import PodcastContext, PodcastState, llm_config, podcast_graph
 from podcast.agents.reviewer.media import MediaReview, OpenRouterMediaReviewer
@@ -141,9 +141,12 @@ async def run_daily(
 class PodcastCLI(Settings):
     """Generate and publish a daily tech podcast Episode."""
 
-    episode_date: date | None = Field(
+    episode_date: CliPositionalArg[datetime | None] = Field(
         default=None,
-        description="Target Episode date (YYYY-MM-DD, defaults to today UTC).",
+        description=(
+            "Target Episode date or timestamp (YYYY-MM-DD, ISO-8601, or "
+            "Unix epoch; defaults to today UTC)."
+        ),
     )
 
     def cli_cmd(self) -> None:
@@ -153,7 +156,10 @@ class PodcastCLI(Settings):
             format="%(levelname)s %(name)s: %(message)s",
         )
         logging.getLogger("httpx").setLevel(logging.WARNING)
-        episode = asyncio.run(run_daily(settings=self, today=self.episode_date))
+        target_date = (
+            self.episode_date.date() if self.episode_date is not None else None
+        )
+        episode = asyncio.run(run_daily(settings=self, today=target_date))
         sys.stdout.write(
             f"Published {episode.published_at.isoformat()} "
             f"({episode.duration_seconds}s, {episode.byte_length} bytes): "
