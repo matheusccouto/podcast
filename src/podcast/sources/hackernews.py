@@ -1,9 +1,9 @@
-"""Hacker News upstream Source using daily front pages and the Firebase JSON API."""
+"""Hacker News upstream Source using the Algolia Search and Firebase JSON APIs."""
 
 import asyncio
 import re
 from contextlib import nullcontext
-from datetime import date
+from datetime import UTC, date, datetime
 from html import unescape
 from typing import Any
 
@@ -12,26 +12,26 @@ import httpx
 from podcast.models import Story
 
 _DEFAULT_BASE_URL = "https://hacker-news.firebaseio.com/v0"
-_DEFAULT_FRONT_URL = "https://news.ycombinator.com/front"
+_DEFAULT_SEARCH_URL = "https://hn.algolia.com/api/v1/search"
 _REQUEST_TIMEOUT_SECONDS = 15.0
 _MAX_CONCURRENCY = 3
+_SECONDS_PER_DAY = 86_400
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
-_FRONT_ITEM_ID_RE = re.compile(r'<tr[^>]*class="athing[^"]*"[^>]*id="(\d+)"')
 
 
 class HackerNewsSource:
-    """Collector for Hacker News daily front-page Stories and comments."""
+    """Collector for daily Hacker News Stories (Algolia) and comments (Firebase)."""
 
     def __init__(
         self,
         *,
         base_url: str = _DEFAULT_BASE_URL,
-        front_url: str = _DEFAULT_FRONT_URL,
+        search_url: str = _DEFAULT_SEARCH_URL,
         client: httpx.AsyncClient | None = None,
     ) -> None:
-        """Configure API/front-page URLs and optional shared HTTP client."""
+        """Configure Firebase/Algolia API URLs and optional shared HTTP client."""
         self.base_url = base_url.rstrip("/")
-        self.front_url = front_url.rstrip("/")
+        self.search_url = search_url.rstrip("/")
         self.client = client
 
     def _client_ctx(self) -> nullcontext[httpx.AsyncClient] | httpx.AsyncClient:
@@ -61,38 +61,46 @@ class HackerNewsSource:
         return await asyncio.gather(*(_get(item_id) for item_id in item_ids))
 
     async def fetch_stories(self, day: date, limit: int = 30) -> list[Story]:
-        """Return Hacker News front-page Stories for `day` without comments."""
+        """Return top Hacker News Stories submitted on UTC `day` via Algolia API."""
         if limit <= 0:
             return []
 
+        day_start = int(datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp())
+        day_end = day_start + _SECONDS_PER_DAY
+
         async with self._client_ctx() as active_client:
             response = await active_client.get(
-                self.front_url,
-                params={"day": day.isoformat()},
+                self.search_url,
+                params={
+                    "tags": "story",
+                    "numericFilters": (
+                        f"created_at_i>={day_start},created_at_i<{day_end}"
+                    ),
+                    "hitsPerPage": limit,
+                },
                 timeout=_REQUEST_TIMEOUT_SECONDS,
             )
             response.raise_for_status()
-            candidate_ids = [
-                int(match) for match in _FRONT_ITEM_ID_RE.findall(response.text)
-            ][: limit * 2]
-            entries = await self._fetch_items(active_client, candidate_ids)
+            hits: list[dict[str, Any]] = response.json().get("hits") or []
 
         stories: list[Story] = []
-        for entry in entries:
-            if not entry or entry.get("dead") or entry.get("deleted"):
+        for hit in hits:
+            raw_id = hit.get("objectID")
+            raw_title = hit.get("title")
+            if not raw_id or not isinstance(raw_title, str) or not raw_title.strip():
                 continue
-            if entry.get("type") != "story" or not entry.get("title"):
-                continue
-            story_id = str(entry["id"])
+            story_id = str(raw_id)
+            raw_url = hit.get("url")
+            url = raw_url if isinstance(raw_url, str) and raw_url.strip() else None
             stories.append(
                 Story(
                     id=story_id,
                     source="hackernews",
-                    title=str(entry["title"]),
-                    url=entry.get("url"),
+                    title=raw_title,
+                    url=url,
                     discussion_url=f"https://news.ycombinator.com/item?id={story_id}",
-                    score=int(entry.get("score") or 0),
-                    comment_count=int(entry.get("descendants") or 0),
+                    score=int(hit.get("points") or 0),
+                    comment_count=int(hit.get("num_comments") or 0),
                 ),
             )
             if len(stories) >= limit:

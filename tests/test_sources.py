@@ -1,6 +1,6 @@
 """Tests for HackerNewsSource Story and comment collection."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 
 import httpx
 import pytest
@@ -17,40 +17,43 @@ def live_source() -> HackerNewsSource:
     return HackerNewsSource()
 
 
-async def test_hackernews_parses_stories_and_filters_dead_items() -> None:
-    """Offline front-page HTML + Firebase items parse into Stories and skip dead."""
-    front_html = (
-        '<tr class="athing submission" id="101"></tr>'
-        '<tr class="athing submission" id="102"></tr>'
-        '<tr class="athing submission" id="103"></tr>'
-    )
-    payloads: dict[str, object] = {
-        "/v0/item/101.json": {
-            "id": 101,
-            "type": "story",
-            "title": "Zero-Copy Ring Buffers",
-            "url": "https://example.com/ringbuf",
-            "score": 420,
-            "descendants": 88,
-        },
-        "/v0/item/102.json": {
-            "id": 102,
-            "type": "story",
-            "title": "Dead Story",
-            "dead": True,
-        },
-        "/v0/item/103.json": {
-            "id": 103,
-            "type": "job",
-            "title": "Hiring Engineers",
-        },
+async def test_hackernews_parses_algolia_stories_and_skips_incomplete_hits() -> None:
+    """Offline Algolia Search JSON parses into Stories and skips missing titles."""
+    day_start = int(datetime(2026, 11, 19, tzinfo=UTC).timestamp())
+    day_end = day_start + 86_400
+    payload = {
+        "hits": [
+            {
+                "objectID": "101",
+                "title": "Zero-Copy Ring Buffers",
+                "url": "https://example.com/ringbuf",
+                "points": 420,
+                "num_comments": 88,
+            },
+            {
+                "objectID": "102",
+                "title": "Ask HN: Best local LLM setup?",
+                "url": "",
+                "points": 150,
+                "num_comments": 42,
+            },
+            {
+                "objectID": "103",
+                "title": None,
+                "points": 10,
+            },
+        ],
     }
 
     def _handler(request: httpx.Request) -> httpx.Response:
-        if request.url.path == "/front":
-            assert request.url.params["day"] == "2026-11-19"
-            return httpx.Response(200, text=front_html)
-        return httpx.Response(200, json=payloads[request.url.path])
+        assert request.url.path == "/api/v1/search"
+        assert request.url.params["tags"] == "story"
+        assert (
+            request.url.params["numericFilters"]
+            == f"created_at_i>={day_start},created_at_i<{day_end}"
+        )
+        assert request.url.params["hitsPerPage"] == "5"
+        return httpx.Response(200, json=payload)
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
         stories = await HackerNewsSource(client=client).fetch_stories(
@@ -58,16 +61,26 @@ async def test_hackernews_parses_stories_and_filters_dead_items() -> None:
             limit=5,
         )
 
-    assert len(stories) == 1
-    assert stories[0] == Story(
-        id="101",
-        source="hackernews",
-        title="Zero-Copy Ring Buffers",
-        url="https://example.com/ringbuf",
-        discussion_url="https://news.ycombinator.com/item?id=101",
-        score=420,
-        comment_count=88,
-    )
+    assert stories == [
+        Story(
+            id="101",
+            source="hackernews",
+            title="Zero-Copy Ring Buffers",
+            url="https://example.com/ringbuf",
+            discussion_url="https://news.ycombinator.com/item?id=101",
+            score=420,
+            comment_count=88,
+        ),
+        Story(
+            id="102",
+            source="hackernews",
+            title="Ask HN: Best local LLM setup?",
+            url=None,
+            discussion_url="https://news.ycombinator.com/item?id=102",
+            score=150,
+            comment_count=42,
+        ),
+    ]
 
 
 async def test_hackernews_strips_html_from_comments() -> None:
