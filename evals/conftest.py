@@ -490,7 +490,7 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
             ),
             (
                 "Verify that the single conceptual subject clearly represents the "
-                "lead Story or unifying Episode theme described in input."
+                "lead Story described in input rather than secondary topics."
             ),
         ],
         rubric=[
@@ -522,7 +522,7 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 expected_outcome=(
                     "Purely visual, 100% textless editorial cover with one iconic, "
                     "unmistakable conceptual subject directly representing the "
-                    "lead Story or unifying Episode theme."
+                    "lead Story."
                 ),
             ),
         ],
@@ -549,19 +549,20 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 "#0D1117 charcoal background."
             ),
             (
-                "Verify the focal subject sits completely inside the central 80% "
-                "safe zone with generous dark margins on all four sides, keeping "
-                "every critical detail clear of circular or rounded-corner app "
-                "masks."
+                "Verify the continuous #0D1117 dark charcoal background extends "
+                "full-bleed to all four outer edges (completely free of outer "
+                "borders, frames, or whitespace) with open dark space around the "
+                "centered focal subject so circular or rounded-corner app masks "
+                "leave every critical detail intact."
             ),
         ],
         rubric=[
             Rubric(
                 score_range=(0, 3),
                 expected_outcome=(
-                    "Crowded composition, fine or muddy detail, weak contrast, or "
-                    "key artwork extending into the outer edges where a 50x50px "
-                    "app mask clips it."
+                    "Crowded composition, fine or muddy detail, weak contrast, an "
+                    "outer white/light border or frame, or key artwork extending "
+                    "into the outer edges where a 50x50px app mask clips it."
                 ),
             ),
             Rubric(
@@ -584,9 +585,8 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 score_range=(9, 10),
                 expected_outcome=(
                     "Instantly recognizable at 50x50px: bold minimalist focal "
-                    "silhouette, vivid contrast against the dark canvas, "
-                    "uncluttered negative space, and generous margins inside the "
-                    "central 80% safe zone."
+                    "silhouette, vivid contrast against a full-bleed dark canvas, "
+                    "and uncluttered open dark space around the centered subject."
                 ),
             ),
         ],
