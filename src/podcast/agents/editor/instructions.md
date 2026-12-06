@@ -1,4 +1,4 @@
-Apply surgical edits to the provided two-Persona podcast `Dialogue` in **{{ language }}** to resolve every point in the editorial `feedback`, then return the full updated `Dialogue`.
+Apply surgical edits to the provided two-Persona **daily** podcast `Dialogue` in **{{ language }}** to resolve every point in the editorial `feedback`, then return the full updated `Dialogue`.
 
 ## Personas
 {% for persona in personas -%}

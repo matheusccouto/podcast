@@ -1,10 +1,12 @@
-Review this two-Persona podcast `Dialogue` in **{{ language }}** and return a `ScriptReview` verdict (`approved`, `feedback`).
+Review this two-Persona **daily** podcast `Dialogue` in **{{ language }}** and return a `ScriptReview` verdict (`approved`, `feedback`).
 
 ## Personas
 {% for persona in personas -%}
 - voice_id `{{ persona.voice_id }}` — {{ persona.name }} ({{ persona.role }}; tone: {{ persona.tone }})
 {% endfor %}
 ## Editorial Rubric
+- **Episode packaging:** `title` is short, scannable, and anchored on the lead `Story`; `summary` is a concise 2–3 sentence daily description leading with the lead `Story`, noting remaining Stories in second perspective, with zero Persona names.
+- **Daily lead prominence:** The `Episode` reads as today's daily briefing with the lead `Story` clearly holding centerpiece weight over tighter secondary beats.
 - **First-name intro:** Both `Persona` speakers greet listeners using only their first names (`{{ personas[0].name }}` and `{{ personas[1].name }}`), letting their perspectives emerge through reactions rather than recited job titles or bios.
 - **Natural spoken {{ language }}:** `title`, `summary`, and `turns` read like two native **{{ language }}** engineers talking to local listeners, with foreign context situated on first mention and technical, software engineering, and AI/ML terms kept in English when natural (under-translate rather than over-translate).
 - **Conversational rhythm:** Turns vary in length and energy—mixing crisp reactions, follow-up questions, and tight explanations—with thematic bridges between topics and `instructions` reserved for audible shifts.

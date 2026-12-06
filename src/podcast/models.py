@@ -111,8 +111,17 @@ class SpeechTurn(_DomainModel):
 class Dialogue(_DomainModel):
     """Validated two-Persona spoken dialogue emitted by the Writer subagent."""
 
-    title: str = Field(min_length=1)
-    summary: str = Field(min_length=1)
+    title: str = Field(
+        min_length=1,
+        description="Short Episode headline anchored on the lead Story.",
+    )
+    summary: str = Field(
+        min_length=1,
+        description=(
+            "Concise daily RSS description leading with the lead Story, with "
+            "zero Persona names."
+        ),
+    )
     turns: list[SpeechTurn] = Field(min_length=4)
 
     @property
