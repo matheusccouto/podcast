@@ -20,7 +20,7 @@ def test_cli_help_lists_options_and_hides_secrets(
 
     assert exc_info.value.code == 0
     output = capsys.readouterr().out
-    assert "--episode-date" in output
+    assert "EPISODE-DATE" in output
     assert "--llm-model" in output
     assert "--tts-model" in output
     assert "--cover-model" in output
@@ -70,7 +70,6 @@ def test_cli_applies_option_overrides(
     CliApp.run(
         cli_module.PodcastCLI,
         cli_args=[
-            "--episode-date",
             "2026-11-15",
             "--llm-model",
             "custom/llm:free",
@@ -97,3 +96,52 @@ def test_cli_applies_option_overrides(
     assert getattr(invoked_settings, "reviewer_model", None) == "custom/reviewer:free"
     assert getattr(invoked_settings, "podcast_language", None) == "en-US"
     assert getattr(invoked_settings, "podcast_dist_dir", None) == dist_dir
+
+
+@pytest.mark.parametrize(
+    ("raw_arg", "expected"),
+    [
+        (None, None),
+        ("2026-12-05", date(2026, 12, 5)),
+        ("2026-12-05T08:15:00Z", date(2026, 12, 5)),
+        ("2026-12-05T08:15:00+00:00", date(2026, 12, 5)),
+        ("2026-12-05T05:15:00-03:00", date(2026, 12, 5)),
+        ("2026-12-05 08:15:00", date(2026, 12, 5)),
+        ("1796457600", date(2026, 12, 5)),
+    ],
+)
+def test_cli_accepts_flexible_date_and_timestamp_positional_args(
+    monkeypatch: pytest.MonkeyPatch,
+    raw_arg: str | None,
+    expected: date | None,
+) -> None:
+    """Positional episode_date accepts ISO dates, timestamps, Unix epoch, or None."""
+    captured: dict[str, date | None] = {}
+
+    async def _fake_run_daily(
+        settings: Settings | None = None,
+        *,
+        today: date | None = None,
+    ) -> Episode:
+        _ = settings
+        captured["today"] = today
+        return Episode(
+            published_at=today or date(2026, 12, 6),
+            title="Timestamp Episode",
+            summary="Summary",
+            audio_url="https://example.com/ep.mp3",
+            duration_seconds=60,
+            byte_length=1024,
+        )
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("EXA_API_KEY", "test-exa-key")
+    monkeypatch.setenv("PODCAST_OWNER_EMAIL", "owner@example.com")
+    monkeypatch.setattr(cli_module, "run_daily", _fake_run_daily)
+
+    CliApp.run(
+        cli_module.PodcastCLI,
+        cli_args=[] if raw_arg is None else [raw_arg],
+    )
+
+    assert captured["today"] == expected
