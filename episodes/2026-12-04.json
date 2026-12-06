@@ -1,7 +1,7 @@
 {
   "published_at": "2026-12-04",
-  "title": "Open source até o espaço: Prelude 9B, Rex, data centers em órbita, MiniMax-M4 e criptografia pós-quântica",
-  "summary": "Carlos e Alice passam pelas cinco notícias da semana: o Prelude 9B do consórcio europeu OpenEuroLLM, que abre dados, código e logs sob Apache 2.0; o Rex, multiplexer de terminal que sai da beta grátis e sem telemetria; o Kyber Galaxy da Nvidia com a SpaceX rumo a data centers em órbita; o MiniMax-M4 rodando em chips Huawei; e a Cloudflare antecipando a migração pós-quântica para 2027. O fio condutor é quem controla a infraestrutura — e quem paga o segundo custo.",
+  "title": "Prelude 9B: o modelo europeu aberto de ponta a ponta",
+  "summary": "O consórcio europeu OpenEuroLLM lançou o Prelude 9B liberando não só pesos, mas dados de treino, checkpoints, código e logs sob Apache 2.0. Hoje também entram em pauta o terminal Rex, data centers em órbita da Nvidia com a SpaceX, o MiniMax-M4 em chips Huawei e a migração pós-quântica da Cloudflare.",
   "audio_url": "https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-04.mp3",
   "byte_length": 5408909,
   "duration_seconds": 338,
