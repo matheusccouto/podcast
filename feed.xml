@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Lutnick travou investigações da Nvidia; investigadores foram ao F-B-I</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>O Secretário de Comércio dos Estados Unidos, Howard Lutnick, teria travado dezenas de investigações internas sobre exportação de chips da Nvidia para a China — a ponto de investigadores do próprio governo levarem o material ao F-B-I. No restante do episódio: a N-S-A avaliando restringir pesquisa de criptografia com I-A, uma planta química no Texas isenta de regras de poluição, o número de anúncios da OpenAI anualizado a partir de um único dia e modelos open-source da Tencent resolvendo problemas matemáticos em aberto.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-07.mp3" length="7023557" type="audio/mpeg" />
+      <itunes:duration>439</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-07.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-07.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Anthropic e OpenAI juntas: criptografia sob suspeita</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-06</guid>
       <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>

@@ -1,0 +1,65 @@
+Carlos: Bom dia. Carlos aqui, e o meu café hoje tá mais amargo que o normal.
+
+Alice: E eu sou a Alice. Amargo por quê? Já começou o dia mal-humorado?
+
+Carlos: Amargo porque a manchete de hoje me deixou de mau humor. O Secretário de Comércio dos Estados Unidos, Howard Lutnick, teria atravessado tantas investigações internas sobre chips da Nvidia indo pra China que os próprios investigadores foram bater na porta do F-B-I.
+
+Alice: Contexto pra quem não acompanha: o B-I-S, Bureau of Industry and Security, dentro do Comércio americano, é quem deveria vigiar exportação de tecnologia sensível. E o que os funcionários relatam é que os casos simplesmente morriam lá dentro.
+
+Carlos: Uma fonte falou literalmente que os casos morriam dentro do Comércio. Aí, como saída, mandaram o material pro FBI. E não era caso isolado: falam de cinquenta ou sessenta investigações, todas macheteadas depois de reuniões com o Jensen Huang, CEO da Nvidia.
+
+Alice: E tem um detalhe que me arrepia: o advogado geral da Nvidia, Tim Teter, falava com o subsecretário do B-I-S várias vezes por dia. Isso não é reunião de compliance, Carlos. Isso é relacionamento.
+
+Carlos: E tem o caso Megaspeed, onde fica estranho de verdade. A empresa comprou treze bilhões de dólares em servidores da Nvidia. A CEO, a Alice Huang — pessoa diferente, só nome parecido —, teria tido um caso extraconjugal com o Jensen Huang.
+
+Alice: E o Huang foi depor no Comitê Bancário do Senado no dia três de dezembro. Debaixo de juramento, admitiu que soube de relatos de contrabando de chips já em maio de dois mil e vinte e cinco, mas continuou o caso até o começo de dois mil e vinte e seis.
+
+Carlos: E aí vem a parte que parece roteiro: ele contou que o Trump ligou duas vezes pra ele, e o vice-presidente Vance também ligou, oferecendo garantias ao conselho da Nvidia. Basicamente o governo dizendo pode voltar, tá tudo bem.
+
+Alice: O senador democrata Mark Warner perguntou se ele sabia que o presidente, o filho do presidente e a família do Lutnick eram grandes investidores da Nvidia. Ele respondeu eu não sabia. A reportagem chama a resposta de pouco convincente.
+
+Carlos: E repara no incentivo. O Lutnick presidiu a Cantor Fitzgerald, uma firma financeira. Quando saiu pra assumir o Comércio, o filho, Brandon Lutnick, ficou no lugar. A empresa tinha milhões de ações da Nvidia. A família lucra se a Nvidia vende mais chip.
+
+Alice: O que mais me incomoda é a impunidade. Nenhum caso vira processo. O porta-voz do Lutnick nega tudo, chama de completamente falso. Mas as fontes são funcionários do próprio governo.
+
+Carlos: E se a lei de exportação vale pra todo mundo menos pra quem tem acesso ao Salão Oval, então ela não é lei, é sugestão. Guarda essa frase, porque encaixa direto na próxima.
+
+Alice: Encaixa mesmo. A N-S-A, a agência de inteligência dos Estados Unidos, está avaliando restringir pesquisa de criptografia feita com I-A. A Reuters apurou que a proposta inclui exigir security clearance pra quem trabalha com criptografia sensível, e querer acesso de primeira mão a qualquer descoberta relevante.
+
+Carlos: E os fatos já aconteceram: Google, OpenAI e Anthropic pausaram pesquisa de criptografia com I-A a pedido da N-S-A. O Google teria parado em novembro, a Anthropic desde outubro.
+
+Alice: Só que a matemática não respeita fronteira, né? O especialista Christopher Soghoian resumiu: não tem como manter monopólio sobre matemática. Se os laboratórios americanos param, os chineses não param junto.
+
+Carlos: Isso lembra os anos noventa, quando o governo americano tentou controlar exportação de criptografia e levou um não gigante. E tem o motivo histórico: a N-S-A é serviço de espionagem. Como disse o Soghoian, você nunca sabe se é a espada ou o escudo que tá no comando.
+
+Alice: E na mesma semana a N-S-A anunciou que alguns protocolos criptográficos são mais fracos do que se pensava. O bitcoin despencou, a Mozilla acelerou a migração pra criptografia pós-quântica. Ou seja: restringir pesquisa agora é o pior timing possível.
+
+Carlos: Mudando de dano digital pra dano físico. No sudeste do Texas, tem uma planta química da Indorama Ventures em Port Neches. O Trump isentou essa planta das novas regras de poluição do ar adotadas no fim do governo Biden.
+
+Alice: E o New York Times trouxe dados novos: em cinco dias de agosto, os níveis de substâncias cancerígenas no ar, perto de um bairro residencial, ficaram bem acima do que o governo americano considera seguro.
+
+Carlos: E não é uma planta só. Eram setenta e uma instalações que teriam que monitorar emissões até julho e fazer upgrades até o próximo verão. A indústria química pressionou pra isentar dezenas delas. E olha que o Clean Air Act original era bipartidário — foi assinado pelo Nixon em mil novecentos e setenta.
+
+Alice: O padrão nas histórias de hoje é sempre o mesmo: quem paga o custo é quem não tem lobby. Quem mora ao lado da planta, quem depende da lei valer.
+
+Carlos: E quem depende do número parecer grande. A CFO da OpenAI, Sarah Friar, revelou que aquele três bilhões de dólares de receita com anúncios foi anualizado com base em um único dia.
+
+Alice: E pra ser justa, ela mesma contextualizou: foi um dia atípico, não espera consistência no curto prazo. Mas o número que saiu primeiro na imprensa foi só o três bilhões de annualized run rate, sem o detalhe do dia único.
+
+Carlos: É o clássico A-R-R, Annual Recurring Revenue, usado como unidade de conveniência. Só que A-R-R nasceu pra contratos recorrentes de software, com compromisso contratual. Não pra melhor dia do ano vezes trezentos e sessenta e cinco. E a OpenAI indo pra I-P-O, número grande com asterisco minúsculo é receita certa de manchete.
+
+Alice: E a última de hoje é o outro lado da moeda. A Tencent, na China, publicou um estudo com modelos open-source resolvendo problemas de matemática em aberto. Um benchmark com cento e quarenta problemas ainda não resolvidos.
+
+Carlos: A ideia é boa: se a resposta ainda não existe, o modelo não tem como ter decorado. E o modelo pequeno deles resolveu um problema de mil novecentos e sessenta e um de tomografia geométrica.
+
+Alice: E o caminho da prova é bonito, Carlos. Eles transformaram um problema de reconstrução em um problema de sistemas dinâmicos, usando o teorema da twist de Moser. Atravessou áreas que normalmente não se falam.
+
+Carlos: Mas aqui eu bato no ponto cético: quem faz o trabalho pesado é o Lean, o assistente de provas, e o loop de tentativa e erro. Roda até achar. No fundo, é tempo e token comprando resultado. Ainda assim, eles liberaram os pesos e as trajetórias de raciocínio em aberto — mais transparência do que a gente viu nas outras histórias.
+
+Alice: Então o resumo do dia é meio isso: sigilo sendo usado pra proteger lucro, e abertura sendo usada pra construir confiança.
+
+Carlos: E o teste é sempre o mesmo: quando o número grande aparece, procura o asterisco. Quando o asterisco aparece, alguém tá te contando uma história muito bem financiada.
+
+Alice: Amanhã eu volto com mais. Bom dia pra quem ficou até o fim.
+
+Carlos: E bom dia pro asterisco. Ele merece um aumento.
