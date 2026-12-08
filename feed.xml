@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Tesla e SpaceX desistem da fusão: quem pagaria a conta?</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Tesla e SpaceX encerraram as conversas sobre a maior fusão corporativa da história: os comitês especiais não chegaram a um acordo sobre valuation, e a Tesla caiu 9% no pré-mercado enquanto a SpaceX subiu. Na sequência, o CEO da Allstate diz que o apagão de mais de uma semana foi &#34;necessário&#34; e &#34;intencional&#34;, a New Yorker discute o achatamento cultural na era da IA, e a Cohere lança o Transcribe 2 com pesos abertos.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-08.mp3" length="7136809" type="audio/mpeg" />
+      <itunes:duration>446</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-08.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-08.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Lutnick travou investigações da Nvidia; investigadores foram ao F-B-I</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-07</guid>
       <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>

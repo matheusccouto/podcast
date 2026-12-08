@@ -1,0 +1,59 @@
+Alice: Bom dia! É segunda-feira, oito de dezembro, e a notícia que dominou o fim de semana foi... uma fusão que não vai acontecer. Eu sou a Alice.
+
+Carlos: E eu sou o Carlos. E sim, hoje o assunto é Elon Musk negociando com Elon Musk — e perdendo feio. Vamos começar por aí.
+
+Alice: Detalhe: a Tesla informou num filing à S-E-C, a comissão de valores dos Estados Unidos, que os comitês especiais das duas empresas não chegaram a acordo sobre os termos — incluindo valuation. Seria uma fusão all-stock, a maior da história corporativa.
+
+Carlos: Repara na engenharia de ficção aqui. Os dois lados da mesa são presididos pela mesma pessoa. Esses comitês especiais existem justamente pra fingir que havia dois interesses distintos numa negociação.
+
+Alice: E o mercado deu o veredito na hora: a Tesla caiu nove por cento no pré-mercado, e a SpaceX subiu um vírgula quatro. Ou seja, o mercado achou que a fusão seria boa pra Tesla e ruim pra SpaceX. O que é bem estranho.
+
+Carlos: Não é estranho se você olhar pra quem paga. Os acionistas da SpaceX teriam que engolir uma diluição gigante por causa do pacote de remuneração do Musk, e ainda levar pra dentro uma Tesla que está caríssima em forward P/E. Trocar o ativo que performa por um que patina é difícil de vender.
+
+Alice: Tem também a China. A Tesla opera na China, a SpaceX não opera e não pode. Uma fusão criaria uma exposição geopolítica que nenhum advogado de M&A sério deixaria passar sem muita dor de cabeça.
+
+Carlos: E tem o ponto que ninguém quer dizer em voz alta: conselho de administração que carimba. Depois do desastre de governança que a gente viu no board da Nvidia, ninguém quer ser lembrado como o conselho que aprovou de olhos fechados a decisão de um CEO imprevisível.
+
+Alice: Mas o detalhe mais interessante é o que os acionistas da Tesla estavam esperando. Pelo que circulou, eles queriam um prêmio de aquisição de vinte por cento acima dos quinhentos dólares por ação. Basicamente, que a SpaceX pagasse caro pra levar a Tesla.
+
+Carlos: E aí entra o incentivo silencioso: numa fusão all-stock, o acionista da Tesla troca de papel sem realizar ganho de capital. É a saída limpa de um ativo que subperformou nos últimos cinco anos e continua abaixo do pico de 2021, direto pra dentro do que cresce.
+
+Alice: E a SpaceX está numa trajetória absurda. Falam em quinhentos megawatts de nova capacidade de compute por mês. Isso é uma capacidade de receita anualizada de quinze a vinte e cinco bilhões de dólares adicionada todo mês.
+
+Carlos: Exato. Então o resultado de hoje não é só um acordo que falhou: é uma porta que fechou pra quem estava contando com ela. E a Tesla segue com dois anos difíceis pela frente antes de robotaxi e Optimus virarem dinheiro de verdade.
+
+Alice: Mudando completamente de assunto, mas não tanto: apagão. O CEO da Allstate, Tom Wilson, disse num podcast interno que a parada de mais de uma semana nos sistemas da seguradora foi necessária — e intencional.
+
+Carlos: Cita ele: 'Não foi alguém que tinha o dedo gordo e apertou o botão errado. Nós sabíamos exatamente o que estávamos fazendo. Sabíamos quando tínhamos que fazer.' Ou isso é competência fria, ou é eufemismo elegante pra incidente de segurança que não querem nomear.
+
+Alice: O timing também chama atenção. Começou em vinte e três de novembro, véspera do Thanksgiving, o feriado de ação de graças nos Estados Unidos. A maioria dos sistemas voltou no dia trinta, mas o eAgent e outras ferramentas internas seguiam fora hoje, sete de dezembro.
+
+Carlos: E aqui está o buraco jurídico. Empresa de capital aberto nos Estados Unidos tem que divulgar incidente cibernético material num formulário 8-K em até quatro dias úteis. A Allstate não divulgou nada. Nada.
+
+Alice: Enquanto isso, as agências receberam uma ajuda de custo que girou em torno de dois mil dólares, calculada pelo tamanho da carteira. Só que elas perderam clientes de forma permanente pra outras seguradoras. Dois mil dólares não cobrem isso.
+
+Carlos: Ninguém desliga tudo por uma semana sem comunicação prévia, nem interna. Se você faz isso, é porque está correndo atrás de alguma coisa. E o silêncio sobre o gatilho diz mais do que qualquer nota oficial.
+
+Alice: E o Wilson ainda brincou no fim, dizendo que desligaram o e-mail de propósito também. Piada ou não, é o tipo de humor que não cai bem quando as agências estão sem faturar.
+
+Carlos: Agora, falando em coisas que ficaram todas iguais em todo lugar... saiu na New Yorker um texto do Kyle Chayka sobre o achatamento da cultura entrando na era da I-A.
+
+Alice: Ele retoma um conceito que ele mesmo cunhou há dez anos, o AirSpace: aquele café com azulejo branco, madeira recuperada e avocado toast que aparecia em Berlim, Kyoto e Reykjavik sem ninguém ter combinado. Agora, diz ele, o vetor é a I-A.
+
+Carlos: Com números deliciosos. Noventa e quatro por cento das vezes que você pede uma recomendação de camiseta branca a um modelo, ele sugere Uniqlo. E aparentemente todo mundo está lendo Lonesome Dove porque o Claude e o ChatGPT empurram o livro por padrão.
+
+Alice: Mas tem uma leitura mais otimista circulando por aí, e eu gosto dela. Tradução em tempo real, com um fone no ouvido, pode descentralizar cultura em vez de achatar. Você deixa de precisar de inglês pra participar, e volta a conversar em português, em alemão, em árabe.
+
+Carlos: Talvez. Mas vale lembrar que a era mais homogênea da cultura foi a da TV aberta: três canais, todo mundo assistindo a mesma coisa. A internet fragmentou, e agora três modelos grandes podem recentralizar. Três canais de novo, só que com chat.
+
+Alice: E pra fechar, uma que eu realmente consigo testar hoje: a Cohere lançou o Transcribe 2 e o Transcribe 2 Nano. Pesos abertos, licença Apache dois ponto zero, e o Nano tem só quatrocentos e cinquenta milhões de parâmetros.
+
+Carlos: Os números são bons: W-E-R de quatro vírgula três nove por cento em inglês no Open ASR Leaderboard, contra sete vírgula oito do Whisper large-v3. Timestamp por palavra, detecção automática de idioma e modo verbatim ou limpo, tudo nativo.
+
+Alice: E o throughput é o que impressiona. O modelo grande roda a mais de oito mil e setecentas vezes tempo real, e o Nano passa de vinte mil vezes. Isso é transcrever um arquivo inteiro de horas em segundos, em GPU única.
+
+Carlos: Só que aqui eu bato no meu tambor de sempre. Benchmark não é produção. Quem transcreve áudio real reclama que esses modelos alucinam bonito: já teve caso de jogar dentro um áudio de duas pessoas falando de poesia e sair uma transcrição completa de um vlog na Disneylândia.
+
+Alice: Justo. Mas o fato de um modelo de quatrocentos e cinquenta milhões de parâmetros rodar local, num laptop, com essa qualidade, muda o jogo pra ditado offline. E Apache dois ponto zero significa que ninguém vai te cobrar por token.
+
+Carlos: Então o resumo do dia é esse: duas empresas do mesmo dono descobriram que não conseguem se fundir, uma seguradora descobriu que apagar tudo por uma semana é 'resiliente', e a cultura e a transcrição estão as duas virando genéricas — só que uma delas você pode rodar offline. Boa segunda, Alice.
