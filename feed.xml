@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Nano Banana 3 quer trocar o &#34;gerador de imagem&#34; pelo &#34;editor de imagem&#34;</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+      <description>O Google lançou o Nano Banana 3, e a aposta é trocar geração de imagem por edição cirúrgica: isolar objetos, separar camadas, cores em hex exato e fundo transparente. Em testes abertos, o modelo venceu a versão anterior em 60% das comparações com 7 mil votos — mas ainda derrapa em detalhes. Também hoje: doações ligadas à Anthropic em audiência no Senado americano, o Chat Control voltando pela porta dos fundos na União Europeia, o retrato de 3,13 quatrilhões de tokens da OpenRouter e o primeiro pagamento do acordo bilionário com a Bloomsbury.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-09.mp3" length="6875647" type="audio/mpeg" />
+      <itunes:duration>430</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-09.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-09.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Tesla e SpaceX desistem da fusão: quem pagaria a conta?</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-08</guid>
       <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>

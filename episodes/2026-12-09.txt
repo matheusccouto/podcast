@@ -1,0 +1,67 @@
+Alice: Bom dia! Eu sou a Alice, e hoje o papo é aquele tópico que sempre gera briga no grupo: geração de imagem por IA.
+
+Carlos: E eu sou o Carlos. E sim, o Google acabou de soltar o Nano Banana 3. Ontem, oito de dezembro, o blog oficial já estava no ar.
+
+Alice: E dessa vez o argumento não é "olha que bonito". É controle. Isolar um objeto com um toque, separar a imagem em camadas, trocar cor por código hex exato, exportar logo com fundo transparente.
+
+Carlos: Controle cirúrgico, então. Só que eu li a frase que me incomodou: "preenche o que estava escondido atrás de cada peça". Isso não é recuperação de informação, Alice. É chute bem vestido.
+
+Alice: Concordo, e é importante dizer isso em voz alta. O modelo infere uma continuação plausível — parede, grama, o que for. Ele não descompacta a realidade. O nome técnico é generative fill, e a diferença importa muito pra quem trabalha com arquivo final.
+
+Carlos: Mas teve um caso hoje que me fez parar. Um cara pediu um diagrama de zipper merge, aquela fusão de duas faixas em uma perto de obra. Os modelos anteriores produziam carnificina: carro entrando em carro, gente rodando em círculo, todo mundo indo pra vala.
+
+Alice: E esse acertou?!
+
+Carlos: Esse acertou. Setas numeradas, placa de faixa fechada no lugar certo, carros na largura da pista. Não é bonito, é correto — e correção em diagrama é bem mais difícil que correção em paisagem.
+
+Alice: E a galera mediu isso de forma bem crua. Montaram uma votação às cegas comparando o 3 com o 2.1, com prompts tipo "uma alpaca costurando um edredom". Sete mil votos e lá pelos 60% de vitória pro modelo novo.
+
+Carlos: Sessenta por cento. Ou seja: em quatro de cada dez comparações, o antigo ganhou. E quando você olha os casos, o 3 não perde por ser feio, perde por ser burro. Tem um macaco jogando boliche com a bola indo pro lado errado.
+
+Alice: O que é a assinatura clássica desses modelos: textura impecável, física e lógica ainda escorregando. E o teste do nó de marinheiro continua falhando. A divindade da imagem não sabe dar um nó.
+
+Carlos: Curioso, porque no relógio analógico eles melhoraram. Alguém conseguiu estudante canhoto com relógio quase na hora certa, depois de dois prompts. Progresso em migalhas específicas.
+
+Alice: E aí entra a parte que o Google empacotou junto: SynthID, uma marca d'água imperceptível, e Content Credentials no padrão C-2-P-A, com histórico de edição. Dá pra checar origem no Gemini, na Busca e no Chrome.
+
+Carlos: Que é o reconhecimento implícito de que o problema real não é gerar imagem, é confiar em imagem. E marca d'água não resolve isso, só documenta. Quem quiser fraudar vai tirar o carimbo.
+
+Alice: Verdade. E tem a fila de gente que já não distingue foto real de foto gerada desde o 2.1. O ganho marginal ficou invisível pra maioria.
+
+Carlos: Aí eu já sei quem paga a conta: quem edita profissionalmente. Camadas, hex code, SVG, integração com Adobe, Figma Weave, Comfy e Unreal Engine. Isso não é app de meme, é fluxo de trabalho caro.
+
+Alice: E tem uma galera fazendo o caminho inverso, por sinal. Preferindo gerar código, SVG ou cena no Blender justamente pra ter um resultado reproduzível, versionável, auditável.
+
+Carlos: O que me leva a um tema que parece outro e é o mesmo: incentivos. Dos vinte e três senadores que falaram na audiência do Senate Banking Committee, nos Estados Unidos, com o Jensen Huang, da Nvidia, dezenove tinham doações ligadas à Anthropic.
+
+Alice: Um vírgula dois milhão de dólares no total. Mas separe os ingredientes, porque o número é montado: um milhão e cem mil vieram de funcionários doando individualmente, trinta mil do AnthroPAC, o comitê de ação política, e setenta e quatro mil e oitocentos de lobistas.
+
+Carlos: E quase tudo nos últimos doze meses. Só que doação individual não é ordem da empresa. Estão colando funcionário e corporação na mesma frase pra criar um efeito que os registros do F-E-C não sustentam.
+
+Alice: E olha o contraste: Warren e Kennedy, dois dos mais duros na sabatina, não receberam nada. Enquanto isso, a própria Nvidia colocou vinte e cinco milhões de dólares no salão de baile da Casa Branca.
+
+Carlos: Exato. Se dinheiro comprasse pergunta amiga, o ranking tá claro. Agora, mudando de continente, porque a Europa resolveu fechar o ano testando a paciência de todo mundo.
+
+Alice: Chat Control de novo. E o detalhe do rascunho vazado é brutal: uma "autoridade administrativa independente" podendo emitir ordem de varredura sem ordem judicial. Criptografia de ponta a ponta fica de fora, mas client-side scanning não.
+
+Carlos: Ou seja, a inspeção acontece no aparelho, antes de cifrar. Chamar isso de exceção é criativo. E os próprios números que eles usam não ajudam: estimativa da polícia federal suíça aponta que uns 80% do que a máquina marca não é ilegal.
+
+Alice: E a Europol já sinalizou querer estender pra terrorismo, drogas e direitos autorais. É o clássico function creep: a infraestrutura nasce pra uma coisa e aluga pra todas as outras.
+
+Carlos: O sétimo trilogue acabou hoje, aliás, e terminou sem acordo. Parlamento e Conselho continuam distantes. Então a pressão funcionou de novo — até a próxima tentativa.
+
+Alice: E falando em escala, mudando de assunto pra números que dão vertigem: o relatório State of AI da OpenRouter. Três vírgula treze quatrilhões de tokens em um ano. Vinte e cinco vezes o ano anterior.
+
+Carlos: E o que mais mudou não foi volume, foi quem consome. Em novembro, 79% dos tokens vieram de chaves agenticas — agentes lendo o próprio trabalho dezenas de vezes. Chave de humano usa três mil e quinhentos tokens por request; agente usa oitenta e seis mil.
+
+Alice: E aí o preço despencou 84%, muito mais por cache do que por corte de tabela. Caching explodiu de 28% pra 85% do input pago. Modelo de peso aberto ficou com 78% dos tokens, mas os fechados ainda levam três quartos de cada dólar gasto.
+
+Carlos: Meu número favorito é outro: 82% dos tokens rodam em modelos que não existiam três meses antes. Half-life de duas semanas. Lealdade a lab virou anedota.
+
+Alice: E fechando com o cheque, literalmente. A Bloomsbury, editora britânica do Harry Potter, recebeu o primeiro pagamento: sete vírgula dois milhões de libras, parte de um acordo de um vírgula cinco bilhão de dólares com a Anthropic.
+
+Carlos: Quatrocentas e oitenta e duas mil obras no processo, mais de 91% já reclamadas. E o detalhe que me pega: daqui pra frente, em vez de baixar scan pirata, vão comprar livro usado e destruir no scanner.
+
+Alice: Destruir o livro pra treinar máquina. E os autores individuais veem uma fração, enquanto o escritório de advocacia fatura alto.
+
+Carlos: É o resumo do dia, Alice. Pedir perdão custa menos que pedir permissão — e a multa vira só mais uma linha no orçamento. Amanhã a gente vê quem tentou de novo.
