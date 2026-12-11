@@ -1,10 +1,12 @@
 {
   "published_at": "2026-12-11",
-  "title": "DeepSeek mira US$ 250 bilhões em IPO na Bolsa de Xangai",
-  "summary": "A DeepSeek pretende buscar uma avaliação de cerca de US$ 250 bilhões em sua estreia na Bolsa de Xangai, com pedido de listagem até 6 de fevereiro de 2027 — quase o triplo da rodada privada de outubro. O plano, revelado por duas fontes à Reuters e não confirmado pela empresa, aposta em aumento de preços da API e adoção institucional para justificar o salto. Na sequência: a queda de Netanyahu em Israel, o novo AlphaFold Kinome do Google DeepMind, os modelos de transcrição do Gemini e dois projetos de lei que ameaçam os pesos abertos nos EUA.",
+  "title": "DeepSeek mira IPO de US$ 250 bilhões em Xangai",
+  "summary": "A DeepSeek quer uma I-P-O avaliada em cerca de 250 bilhões de dólares em Xangai, com filing mirando o começo de fevereiro — quase o triplo do valuation de outubro, mesmo com receita anualizada de apenas 1 bilhão de dólares. Também entram no episódio o AlphaFold Kinome, que mapeia a sinalização das quinases na célula, os dois projetos de lei na Câmara dos Estados Unidos que miram modelos open-weight com K-Y-C e restrição na liberação dos pesos, e o Gemini Transcribe 1.",
   "audio_url": "https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-11.mp3",
-  "byte_length": 7807657,
-  "duration_seconds": 488,
+  "byte_length": 5421847,
+  "duration_seconds": 339,
+  "kind": "daily",
+  "slug": null,
   "cover_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-11.jpg",
   "transcript_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-11.txt"
 }

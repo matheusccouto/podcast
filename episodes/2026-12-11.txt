@@ -1,59 +1,61 @@
-Alice: Bom dia! Eu sou a Alice, e hoje o dia começa com um número que me fez pausar o café no meio do caminho: a DeepSeek quer valer 250 bilhões de dólares.
+Alice: A DeepSeek quer levantar uma I-P-O avaliada em torno de 250 bilhões de dólares em Xangai... e já mira o filing para o começo de fevereiro. Duas fontes diretas.
 
-Carlos: E eu sou o Carlos. Duas fontes anônimas conversaram com a Reuters ontem, 10 de dezembro, e a DeepSeek não respondeu nada até agora. Começamos bem.
+Carlos: Um salto de quase três vezes em dois meses. Em outubro ela valia noventa bilhões de dólares; em junho, cinquenta e dois e meio. Agora, duzentos e cinquenta. Isso não é crescimento, é reavaliação.
 
-Alice: O plano é esse: pedido de listagem em Xangai até 6 de fevereiro de 2027, estreia em torno de meados do ano, no STAR Market, que é a versão chinesa da Nasdaq. E o detalhe importante — isso acontece três semanas depois de a Anthropic abrir capital na Nasdaq americana.
+Alice: E olha que o setor está derretendo. As ações de tecnologia listadas na China caíram com o medo de queda na demanda e com as restrições de chip.
 
-Carlos: Três semanas depois. Isso não é coincidência, é cronograma de corrida. E ainda é só um alvo: nenhum preço de ação foi definido, nenhum documento foi protocolado. Avaliação, no papel, é a coisa mais fácil de anunciar.
+Carlos: Tem um número que incomoda. A receita anualizada da DeepSeek é de cerca de um bilhão de dólares. A Anthropic estreou na bolsa em novembro avaliada em um trilhão e meio.
 
-Alice: Mas compara com o histórico recente deles. Em outubro, uma rodada privada levantou mais de 100 bilhões de yuans e avaliou a empresa em mais de 600 bilhões de yuans, algo perto de 90 bilhões de dólares. Em junho, eles valiam cerca de 52 bilhões. Ou seja: cinco vezes em seis meses.
+Alice: Sim, o múltiplo é obsceno. Mas pergunta pra qualquer engenheiro que usa a 4.1 Flash — o preço por token é imbatível. Tem gente rodando mais de mil tokens por segundo via Bedrock, com um cache hit rate absurdo.
 
-Carlos: E o pessoal que usa a API todo dia faz a conta na hora. A Alibaba, com toda a infraestrutura, negocia perto de 220 bilhões de dólares. A DeepSeek quer mais do que isso, e a Reuters admite que não sabe como ela pretende chegar lá, porque receita e lucro simplesmente não são públicos.
+Carlos: E é aí que está o ponto. Quando o custo por tarefa despenca, o volume compensa. O vencedor vira o atacadista da inferência: quem vende mais barato pra mais gente.
 
-Alice: A única pista sobre o dinheiro vem de uma das fontes: a empresa espera um grande impulso na receita com aumento de preços e adoção institucional dos modelos. Só que, até ontem, nenhum aumento tinha sido anunciado. Nenhum.
+Alice: Tipo um Walmart do token.
 
-Carlos: E dá para ver onde a margem mora. No pico, o V4 Pro custa 3 dólares e 96 centavos por milhão de tokens de saída. O Flash custa 1 dólar e 20. Na entrada, 1 e 32 contra 30 centavos. O Pro é três vírgula três vezes mais caro na saída, quatro vírgula quatro na entrada.
+Carlos: Com a diferença de que esse Walmart não precisa de chip da Nvidia. E aí a DeepSeek virou peça estratégica de Pequim: construir um ecossistema de IA sem a Nvidia, com chip doméstico.
 
-Alice: Ou seja, o modelo barato é a porta de entrada e o Pro é onde o dinheiro aparece. Tem desenvolvedor chamando isso de 'o Walmart da inferência': ganhar no preço por tarefa, depois ganhar no volume. O que ninguém discute é a competência dos engenheiros deles — o relatório técnico do Flash foi elogiado até por quem acha o valuation absurdo.
+Alice: Isso enquanto Washington aperta o cerco. Restrições novas de exportação de chip e repressão à destilação, aquela técnica de treinar um modelo com as respostas de um modelo mais capaz. Fontes dizem que isso já atrasou o desenvolvimento de um modelo novo em pelo menos uma empresa.
 
-Carlos: O problema é que metade da história está em Washington, não em Xangai. Chips restritos, aperto na distillation, e o STAR Market ser um mercado fechado para o investidor estrangeiro. Então a pergunta real é: 250 bilhões sustentados por qual fluxo de capital, exatamente?
+Carlos: E o fundo nacional de IA, estatal, entrou na rodada de junho. Isso te diz o quanto o governo chinês trata a empresa como ativo de soberania, não só como startup.
 
-Alice: E falando em poder que troca de mão... ontem o parlamento de Israel derrubou Benjamin Netanyahu depois de mais de uma década no cargo.
+Alice: Mas o mercado precifica moat de um jeito estranho. Compara a DeepSeek com a Anthropic: onde está, tecnicamente, a diferença de cinco vezes no valuation? Está no acesso ao mercado.
 
-Carlos: Com 58 votos. Cinquenta contra, onze abstenções, de cento e vinte cadeiras. Isso não é maioria, é arranjo. O novo primeiro-ministro é Gadi Eisenkot, ex-chefe das Forças Armadas, liderando uma coligação que vai da direita ao centro e à esquerda.
+Carlos: DeepSeek é banida pelo governo americano; a Anthropic tem conexões políticas sólidas. O prêmio que o mercado paga é por acesso regulatório, não por engenharia. Tecnologia virou commodity caro.
 
-Alice: E o risco é estrutural. Os dois partidos árabes fizeram dezenove cadeiras, um recorde, e ficaram de fora do acordo — há pressão para não deixá-los entrar. Netanyahu já anunciou que vai liderar uma luta diária para derrubar o governo, e os parceiros de extrema-direita prometeram protestos.
+Alice: E tem outro detalhe: ninguém paga assinatura pra usar a Flash. O dinheiro vem de adoção institucional e de aumento de preço. A V4 Pro já custa várias vezes a Flash.
 
-Carlos: E vale temperar o entusiasmo. O próprio Eisenkot é o autor da doutrina Dahiya, aquela de atacar infraestrutura civil como pressão estratégica. Trocar o rosto não muda automaticamente a política. Mudar o rosto é fácil; mudar o incentivo, não.
+Carlos: Filing até seis de fevereiro, de olho no Ano Novo Lunar, com revisão acelerada rumo à STAR Market, o mercado estilo Nasdaq em Xangai, lá por meados de 2027. Nada disso está fechado.
 
-Alice: Mudando completamente de assunto, e para algo que me deixou genuinamente animada: ontem o Google DeepMind anunciou o AlphaFold Kinome.
+Alice: Mudando de assunto — e que assunto. O Google DeepMind lançou hoje o AlphaFold Kinome.
 
-Carlos: Explica para quem não é da biologia, porque o nome não ajuda nada.
+Carlos: Pra mais de noventa e cinco por cento dos sítios de fosfato conhecidos, ninguém sabe qual quinase liga ou desliga a proteína. É o diagrama de fiação da célula que estava faltando.
 
-Alice: Kinases são as enzimas que ligam e desligam proteínas, colando uma etiqueta de fosfato em pontos específicos. Só que, para mais de 95% desses pontos conhecidos, ninguém sabia qual kinase fazia o serviço. O AlphaFold Kinome aposta: são mais de 150 milhões de predições em seis espécies, construídas sobre o AlphaFold 3, modelando a proteína inteira em 3D, não só um fragmento.
+Alice: O modelo prevê como as quinases adicionam grupos fosfato nas proteínas olhando pra estrutura em 3D, montado sobre o AlphaFold 3. Testado contra trezentas e setenta e duas quinases humanas, ele põe a quinase certa no top 12 — contra top 33 dos screens de peptídeo em laboratório.
 
-Carlos: E o ganho prático é esse: onde o teste de laboratório colocava a kinase certa na posição 33, em média, o modelo coloca na posição 12. Isso corta a lista de candidatos que um biólogo precisa testar em quase dois terços. E tem pontuação de confiança, o que é raro — o modelo avisa quando não sabe.
+Carlos: Corta quase dois terços da lista que um biólogo precisa testar. E vem com score de confiança: nas camadas confiáveis, ele avisa quando a predição é fraca e recomenda abstenção.
 
-Alice: E o teste que me convenceu foi o do fermento de fissão, um organismo que se separou dos mamíferos há mais de um bilhão de anos. Zero exemplos de treino de levedura, e o modelo ainda acertou. Depois, no laboratório do Paul Nurse, no Francis Crick Institute, em Londres, eles desligaram uma kinase ao vivo e as novas predições se confirmaram em minutos.
+Alice: Um modelo que sabe dizer 'não sei' vale mais do que um que chuta com confiança.
 
-Carlos: É impressionante, mas guarda a proporção: é um mapa estático de um sistema em movimento. A célula muda de estado o tempo todo, e o que está acontecendo em um momento específico ainda vai exigir experimento, e depois ensaio clínico. Isso não substitui o laboratório. Reduz o espaço de busca, o que já é enorme.
+Carlos: E generaliza. Treinado só com humano e camundongo, acertou vias de sinalização numa levedura que se separou dos mamíferos há mais de um bilhão de anos. Validaram na célula viva com o laboratório do Paul Nurse, no Francis Crick, em Londres.
 
-Alice: Justo. E da célula para o seu telefone: ontem o Google também lançou o Gemini Transcribe 1.
+Alice: Cento e cinquenta milhões de predições liberadas de graça pra pesquisa não comercial, mais um science skill no Antigravity. A célula virtual ficou mais perto.
 
-Carlos: Dois modelos. O Live 1 faz streaming em tempo real, oito mil canais de telefonia, 88 idiomas, feito para agente de voz e call center barulhento. O Transcribe 1 faz lote: até oito horas de áudio de uma vez, timestamps por palavra, até oito falantes, 93 idiomas e mil termos customizados. Nos benchmarks eles dizem 2,6% de WER no streaming e 2,2% no lote.
+Carlos: Agora, algo que me preocupa mais. Dois projetos de lei na Câmara dos Estados Unidos miram modelos open-weight com verificação de identidade, o K-Y-C, e até restrição na liberação dos pesos.
 
-Alice: Só que o preço é o ponto. Algo perto de 19 centavos de dólar por hora no Transcribe 1 e 38 centavos por hora no Live. Whisper ou Parakeet rodando na sua própria máquina sai uma ordem de grandeza mais barato. A conta só fecha se você realmente precisa daquela taxa de erro, ou se tem um problema concreto de vocabulário.
+Alice: Traduzindo: você precisaria se identificar pra baixar um modelo, e as empresas poderiam ser limitadas na hora de publicar os pesos.
 
-Carlos: E aí tem a parte que ninguém pede: transcrição em tempo real de conversa em tempo real é, na prática, vigilância com nome bonito. Cada sala, cada ligação, tudo guardado indefinidamente. E o nome 'Transcribe 1' como sucessor de '3.5 Transcribe Live' é uma decisão de marketing que a empresa não explicou para ninguém.
+Carlos: O contra-argumento mais forte é que isso trava o usuário americano enquanto o atacante fora dos Estados Unidos segue com acesso. E ainda empurra gente pra modelos chineses, que já são abertos.
 
-Alice: E fechando o dia, as duas coisas que estão andando no Congresso americano. Os deputados Josh Gottheimer e John Moolenaar apresentaram o TRACE Act, que obrigaria plataformas como o Hugging Face e o GitHub a verificar a identidade de quem sobe ou baixa modelos poderosos ligados a países de preocupação: China, Irã e Coreia do Norte.
+Alice: Lembra da briga sobre criptografia nos anos noventa? Mesmo pânico, mesmo argumento... e a criptografia forte acabou se espalhando.
 
-Carlos: É um esquema de know your customer aplicado a pesos de modelo. Multa de até 50 mil dólares para a plataforma que não cumprir, até 10 mil para o usuário. E, sinceramente, é a guerra da criptografia dos anos 90 voltando com outra roupa: na época, ativista imprimia algoritmo em livro. Agora pesos são só listas de números.
+Carlos: E já tem gente falando em hospedar os pesos fora do alcance americano. A lei, no fim, vira teatro.
 
-Alice: E o efeito colateral é quase cômico: trancar o acesso dentro dos Estados Unidos empurra gente para modelos chineses, que é o oposto do objetivo declarado. Quem quer usar modelo aberto não vai parar de querer — só vai mudar de fornecedor.
+Alice: Pra fechar, algo bem mais pé no chão: o Google soltou o Gemini Transcribe 1 e o Transcribe Live 1. O primeiro aguenta até oito horas de áudio, com timestamp por palavra e até oito falantes.
 
-Carlos: O que fecha o círculo direitinho. No mesmo dia em que Washington aperta o cerco, Xangai avalia o quanto vale a empresa que fica do outro lado da porta. Vinte e cinco vezes a receita anunciada, ou nenhuma receita anunciada. Escolha o seu múltiplo.
+Carlos: O Live 1 cobre oitenta e oito idiomas, feito pra chamada de telefone com ruído e voz de agente em tempo real. Os dois aceitam até mil termos customizados — nome de remédio, termo jurídico, código de conta.
 
-Alice: Fica essa imagem do dia: enquanto um lado tenta trancar, o outro pendura a placa de aberto para investimento. Eu me chamo Alice.
+Alice: E o preço? Cerca de dezenove centavos de dólar por hora no batch. Dá pra justificar se você precisa de W-E-R baixo; senão, um Parakeet hospedado em casa ainda sai bem mais barato.
 
-Carlos: E eu sou o Carlos. A gente volta amanhã, provavelmente com outro número de nove dígitos para digerir.
+Carlos: E a pergunta, no fim, é a mesma nos três assuntos de hoje: quem controla a infraestrutura, o preço e o acesso. Da I-P-O em Xangai aos pesos abertos e às transcrições.
+
+Alice: E a gente segue aqui, transcrevendo este mesmo diálogo, pra quem quiser ler depois.
