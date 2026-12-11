@@ -399,9 +399,8 @@ def build_script_metrics(jev_judge: OpenRouterJevModel) -> list[BaseMetric]:
             Noul(
                 "actual_output reads as crisp, natural spoken dialogue free of "
                 "repetitive AI writing crutches—such as repeated negation-then-"
-                "reveal binary contrasts ('not X, it's Y' or its equivalent in "
-                "the Episode's language), colon-reveal setups, human-body "
-                "clichés (drinking coffee, commuting), or forced comedy detours.",
+                "reveal binary contrasts, colon-reveal setups, human-body "
+                "pretense, or forced comedy detours.",
             ),
             Noul(
                 "The turn-level vocal delivery `instructions` in actual_output "
