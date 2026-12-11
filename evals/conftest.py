@@ -661,40 +661,38 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
         evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
         evaluation_steps=[
             (
-                "Judge actual_output as a published editorial cover (comparable to "
-                "The Economist, Wired, or The New Yorker minimalist illustration), "
-                "rather than a stock icon or slide-deck graphic."
+                "Inspect actual_output as a published minimalist editorial cover "
+                "in the spirit of The Economist, Wired, or The New Yorker."
             ),
             (
-                "Penalize heavily for amateurish clipart, PowerPoint-grade shapes, "
-                "awkwardly pasted or disconnected elements, clumsy geometry, or "
-                "lazy literal visual puns."
+                "Verify cohesive graphic design: balanced proportions, crisp "
+                "edge craft, subtle print depth or grain, and purposeful "
+                "negative space."
             ),
             (
-                "Reward cohesive, intentional graphic design: crisp proportions, "
-                "clean edge craft, purposeful negative space, subtle depth or "
-                "texture, and a smart conceptual metaphor tied to input."
+                "Confirm the visual concept expresses a clear, tasteful "
+                "editorial metaphor grounded in the lead Story from input."
             ),
         ],
         rubric=[
             Rubric(
                 score_range=(0, 3),
                 expected_outcome=(
-                    "Looks cheap or AI-sloppy: crude clipart, PowerPoint-grade "
-                    "arrows or bars, awkwardly pasted shapes, warped geometry, "
-                    "or a lazy literal icon."
+                    "Amateurish clipart, PowerPoint-grade arrows or bars, "
+                    "awkwardly pasted shapes, malformed geometry, or a cheap "
+                    "literal icon."
                 ),
             ),
             Rubric(
-                score_range=(4, 6),
+                score_range=(4, 5),
                 expected_outcome=(
-                    "Technically clean shapes, but generic stock-icon execution, "
-                    "stiff composition, or uninspired visual metaphor lacking "
+                    "Clean shapes with generic stock-icon execution, stiff "
+                    "composition, or a flat slide-diagram feel lacking "
                     "editorial polish."
                 ),
             ),
             Rubric(
-                score_range=(7, 8),
+                score_range=(6, 8),
                 expected_outcome=(
                     "Polished, cohesive minimalist editorial illustration with "
                     "clean geometry, balanced proportions, and a clear, tasteful "
@@ -705,8 +703,7 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
                 score_range=(9, 10),
                 expected_outcome=(
                     "Publication-grade minimalist editorial cover with striking "
-                    "conceptual wit, refined visual balance, crisp craft, and "
-                    "zero clipart feel."
+                    "conceptual wit, refined visual balance, and crisp craft."
                 ),
             ),
         ],

@@ -202,7 +202,7 @@ class OpenRouterCoverGenerator:
     async def _normalize_jpeg(*, ffmpeg_bin: str, image_bytes: bytes) -> bytes:
         """Resize/crop any raster image to an exact 1400x1400 baseline JPEG."""
         vf = (
-            f"scale={COVER_SIZE}:{COVER_SIZE}:force_original_aspect_ratio=increase,"
+            f"scale={COVER_SIZE}:{COVER_SIZE}:force_original_aspect_ratio=increase:flags=lanczos,"
             f"crop={COVER_SIZE}:{COVER_SIZE}"
         )
         ffmpeg = (

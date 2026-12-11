@@ -24,6 +24,7 @@ from podcast.cover import (
     format_cover_prompt,
 )
 from podcast.models import Script, Segment, SpeechTurn
+from podcast.settings import Settings
 
 _NEGATION_RE = re.compile(
     r"\b(?:don't|do not|never|avoid|no microphones|no headphones)\b",
@@ -312,6 +313,7 @@ def test_load_cover_dataset_validates_golden_scripts() -> None:
 
 def test_build_cover_metrics_uses_positive_framing_and_mece_rubrics() -> None:
     """Cover GEval metrics define positive-framed steps and MECE 0-10 rubrics."""
+    assert Settings.model_fields["cover_model"].default == DEFAULT_COVER_MODEL
     judge = OpenRouterModel(model="google/gemini-3.8-flash", api_key="test-key")
     metrics = build_cover_metrics(judge)
 
@@ -325,6 +327,7 @@ def test_build_cover_metrics_uses_positive_framing_and_mece_rubrics() -> None:
         assert isinstance(metric, GEval)
         assert metric.evaluation_steps
         assert metric.rubric
+        assert metric.threshold == metric.rubric[2].score_range[0] / 10
         covered: list[int] = []
         for band in metric.rubric:
             start, end = band.score_range
