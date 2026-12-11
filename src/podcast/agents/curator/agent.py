@@ -23,13 +23,16 @@ _TASTE_PROFILE = (
     resources.files(__package__).joinpath("instructions.md").read_text("utf-8").strip()
 )
 _SCORE_LEVELS = [
-    "Skip: Show HN, hobby/retro, niche kernel/compiler internals, or minor crypto",
-    "Low: Minor hardware/systems or niche security story",
-    "Medium: Solid software engineering, AI dev workflow, or security/privacy story",
-    "High: Major tech/business/society/policy impact or notable AI news",
     (
-        "Headliner (#1): Biggest front-page news of the day — flagship AI launch, "
-        "major tech/business milestone, or huge public shift"
+        "Skip: Non-tech/geopolitical news, timeless essays/rants, routine CVEs, "
+        "Show HN, hobby/retro, niche internals, or crypto"
+    ),
+    "Low: Minor systems/security advisory or tangential tech news",
+    "Medium: Broad software/hardware shift or internet-wide landmark security news",
+    "High: Notable AI/ML, coding-agent, AI-industry, or AI society/policy news",
+    (
+        "Headliner (#1): Biggest AI/ML, CS/math/science breakthrough, "
+        "or major tech-industry news of the day"
     ),
 ]
 

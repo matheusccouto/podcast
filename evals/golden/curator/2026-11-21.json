@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-21",
+  "ranking": [
+    "50589618", // Lean verification of the Riemann Hypothesis
+    "50591853", // Inkling-2-Mini in 5.4 GB Memory
+    "50595554", // Data Processing Incidents on Inference Providers
+    "50588916", // Astra 6.2 and Sol 6.2 flop at Simple Bench
+    "50591835", // Jensen Huang's fall is bad news for Silicon Valley's accelerationists
+    "50596511", // AI Supply Chain Security: What Canary Tokens Found
+    "50593481", // Pandex – Official European Law for AI Agents, over MCP
+    "50590441", // Verification files for the Lean proof of the Riemann Hypothesis
+    "50596155", // Fast-Anything: Don't rewrite it in Rust. Rewrite the 5% that's slow
+    "50591260" // PostgreSQL Extensions in Go
+  ]
+}

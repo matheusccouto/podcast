@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-20",
+  "ranking": [
+    "50574383", // Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day
+    "50581260", // Inkling 2 Mini
+    "50572503", // Frostbite: A new CPU architecture discovered, designed and verified by AI
+    "50572348", // Restricting AI agents in mobile operating systems platforms from capturing data
+    "50581084", // The stochastic parrots have apparently proved the Riemann Hypothesis
+    "50577265", // Language Models Can Rewrite Their Own Weights
+    "50581438", // US SEC's Nvidia probe is examining potential accounting issues – sources
+    "50577901", // Google workers tell their employer not to punish schools that don't want AI
+    "50581110", // DreamCoder: Coding harness and IDE from the author of Mastering Emacs
+    "50575644" // Why there are still no non-WebKit browsers on iOS
+  ]
+}
