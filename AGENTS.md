@@ -55,6 +55,7 @@ Namespaces are one honking great idea -- let's do more of those!
 │   ├── __main__.py         # CLI entrypoint and daily pipeline orchestration
 │   ├── settings.py         # Configuration and Persona definitions
 │   ├── models.py           # Immutable domain models and validation
+│   ├── personas/           # Persona soul markdown files
 │   ├── sources/            # Upstream Sources implementing Source (add new sources here)
 │   ├── fetcher.py          # Content extraction protocol and implementation
 │   ├── agents/             # Editorial workflow and nested subagent packages (add/remove here)

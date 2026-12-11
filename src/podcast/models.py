@@ -33,6 +33,7 @@ class Persona(_DomainModel):
     role: str
     tone: str
     voice_id: str
+    soul: str = ""
 
 
 def validate_persona_voices(personas: tuple[Persona, Persona]) -> set[str]:

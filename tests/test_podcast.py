@@ -46,6 +46,7 @@ from podcast.models import (
     Story,
     SynthesizedAudio,
 )
+from podcast.personas import load_persona_soul
 from podcast.settings import Settings
 from podcast.sources import Source
 
@@ -374,7 +375,7 @@ async def test_podcast_graph_reject_then_approve_edits_surgically(
     """Single rejection runs one surgical edit with only Dialogue and feedback."""
     draft = _make_dialogue("Draft Com Bio")
     edited = _make_dialogue("Draft Polido")
-    feedback = "Turn 0: remove job title from greeting and use first names only."
+    feedback = "Turn 0: remove recited bio from opening and hook straight into lead."
 
     writer_mock = AsyncMock(return_value={"structured_response": draft})
     reviewer_mock = AsyncMock(
@@ -629,3 +630,35 @@ def test_load_curator_dataset_validates_goldens() -> None:
         ranking: list[str] = json.loads(golden.expected_output or "[]")
         assert len(ranking) >= 5
         assert len(ranking) == len(set(ranking))
+
+
+def test_persona_souls_load_and_render_in_editorial_prompts() -> None:
+    """Default Personas load distinct soul files and render cleanly into prompts."""
+    settings = Settings(
+        openrouter_api_key=SecretStr("test-key"),
+        exa_api_key=SecretStr("test-key"),
+        podcast_owner_email="owner@example.com",
+    )
+    carlos, alice = settings.personas
+    assert carlos.soul
+    assert alice.soul
+    assert carlos.soul != alice.soul
+
+    with pytest.raises(FileNotFoundError):
+        load_persona_soul("unknown")
+
+    fallback_personas = _test_personas()
+    for template in (
+        _WRITER_SYSTEM_TEMPLATE,
+        _REVIEWER_SYSTEM_TEMPLATE,
+        _EDITOR_SYSTEM_TEMPLATE,
+    ):
+        rendered = template.format(personas=(carlos, alice), language="en-US")
+        assert carlos.soul in rendered
+        assert alice.soul in rendered
+        assert "\n# " not in rendered
+        assert carlos.role not in rendered
+
+        fallback = template.format(personas=fallback_personas, language="en-US")
+        assert "Builder (tone: Curious)" in fallback
+        assert "Skeptic (tone: Dry wit)" in fallback

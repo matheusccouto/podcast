@@ -7,6 +7,7 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, CliSuppress, SettingsConfigDict
 
 from podcast.models import Persona
+from podcast.personas import load_persona_soul
 
 OWNER_EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
@@ -136,6 +137,7 @@ class Settings(BaseSettings):
                 ),
                 tone="Measured, sharp, dry deadpan humor, curious rather than cynical",
                 voice_id=self.persona_a_voice_id,
+                soul=load_persona_soul("carlos"),
             ),
             Persona(
                 name="Alice",
@@ -149,5 +151,6 @@ class Settings(BaseSettings):
                     "energy and plain-spoken clarity"
                 ),
                 voice_id=self.persona_b_voice_id,
+                soul=load_persona_soul("alice"),
             ),
         )

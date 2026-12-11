@@ -8,7 +8,7 @@ C4Component
     }
 
     Container_Boundary(cli, "Podcast CLI (src/podcast/)") {
-        Component(entry, "CLI & Core", "__main__.py, settings.py, models.py", "CLI entrypoint, settings, shared HTTP client & domain models")
+        Component(entry, "CLI & Core", "__main__.py, settings.py, models.py, personas/", "CLI entrypoint, settings, Persona souls, shared HTTP client & domain models")
         Component(ingestion, "Ingestion Adapters", "sources/, fetcher.py", "Source & ContentFetcher protocols and adapters")
         Component(agents, "Editorial Workflow", "agents/", "Workflow orchestrating Curator, Writer, Script Reviewer & Script Editor subagents")
         Component(tts, "Audio Synthesizer", "tts.py", "Multi-speaker TTS synthesis, intro/outro stingers with pause transitions, and -16 LUFS MP3 encoding")

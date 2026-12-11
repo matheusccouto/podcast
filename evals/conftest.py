@@ -389,13 +389,19 @@ def build_script_metrics(jev_judge: OpenRouterJevModel) -> list[BaseMetric]:
                 "paragraphs, essay prose, or AI-generated filler.",
             ),
             Noul(
-                "actual_output opens like a produced podcast Episode—greeting "
-                "or hooking the listener, introducing the Personas by first "
-                "name only (without reciting job titles or prompt role bios), "
-                "and framing what the Episode is about before diving into the "
-                "reporting—then connects stories via organic thematic bridges "
-                "(rather than mechanical signposting like 'moving on to topic "
-                "two' or 'in conclusion') and lands on a natural close.",
+                "actual_output opens like a produced podcast Episode—hooking "
+                "the listener directly into the lead Story without recited "
+                "job titles, bios, or forced name-roll intros—then connects "
+                "stories via clean thematic pivots (rather than mechanical "
+                "signposting like 'moving on to topic two' or 'in conclusion') "
+                "and lands on a natural close.",
+            ),
+            Noul(
+                "actual_output reads as crisp, natural spoken dialogue free of "
+                "repetitive AI writing crutches—such as repeated negation-then-"
+                "reveal binary contrasts ('not X, it's Y' or its equivalent in "
+                "the Episode's language), colon-reveal setups, human-body "
+                "clichés (drinking coffee, commuting), or forced comedy detours.",
             ),
             Noul(
                 "The turn-level vocal delivery `instructions` in actual_output "
