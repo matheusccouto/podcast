@@ -18,6 +18,7 @@ from podcast.settings import OWNER_EMAIL_PATTERN, Settings
 logger = logging.getLogger(__name__)
 
 _PUBLISH_TIME_UTC = time(hour=9, tzinfo=UTC)
+_SPECIAL_PUBLISH_TIME_UTC = time(hour=12, tzinfo=UTC)
 _RSS_TEMPLATE = Environment(autoescape=True, keep_trailing_newline=True).from_string(
     resources.files(__package__).joinpath("feed.xml").read_text("utf-8"),
 )
@@ -109,7 +110,10 @@ class Feed(BaseModel):
         recent = [
             episode for episode in loaded if cutoff <= episode.published_at < as_of
         ]
-        recent.sort(key=lambda entry: entry.published_at, reverse=True)
+        recent.sort(
+            key=lambda entry: (entry.published_at, entry.resolved_slug),
+            reverse=True,
+        )
         return recent
 
     def publish(
@@ -120,7 +124,7 @@ class Feed(BaseModel):
         personas: tuple[Persona, Persona] | None = None,
     ) -> Episode:
         """Write Episode audio/transcript/cover/metadata and regenerate feed.xml."""
-        slug = script.published_at.isoformat()
+        slug = script.resolved_slug
         episodes_dir = self.dist_dir / "episodes"
         episodes_dir.mkdir(parents=True, exist_ok=True)
         base_prefix = f"{self.base_url.rstrip('/')}/"
@@ -145,6 +149,8 @@ class Feed(BaseModel):
             audio_url=f"{releases_base}/{slug}.mp3",
             byte_length=len(audio.mp3_bytes),
             duration_seconds=audio.duration_seconds,
+            kind=script.kind,
+            slug=script.slug,
             cover_url=cover_url,
             transcript_url=transcript_url,
         )
@@ -157,7 +163,10 @@ class Feed(BaseModel):
             Episode.model_validate_json(path.read_text(encoding="utf-8"))
             for path in episodes_dir.glob("*.json")
         ]
-        episodes.sort(key=lambda entry: entry.published_at, reverse=True)
+        episodes.sort(
+            key=lambda entry: (entry.published_at, entry.resolved_slug),
+            reverse=True,
+        )
 
         feed_path = self.dist_dir / "feed.xml"
         feed_path.write_text(self._render_rss(episodes), encoding="utf-8")
@@ -170,9 +179,14 @@ class Feed(BaseModel):
         items = [
             _FeedItem(
                 episode=episode,
-                guid=f"{base_url}/episodes/{episode.published_at.isoformat()}",
+                guid=f"{base_url}/episodes/{episode.resolved_slug}",
                 pub_date=format_datetime(
-                    datetime.combine(episode.published_at, _PUBLISH_TIME_UTC),
+                    datetime.combine(
+                        episode.published_at,
+                        _SPECIAL_PUBLISH_TIME_UTC
+                        if episode.kind == "special"
+                        else _PUBLISH_TIME_UTC,
+                    ),
                     usegmt=True,
                 ),
             )

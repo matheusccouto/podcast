@@ -2,14 +2,19 @@
 
 import re
 from datetime import date
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+type EpisodeKind = Literal["daily", "special"]
 
 MAX_CONTENT_CHARS = 40_000
 _MIN_TURN_WORDS = 3
 _MIN_DIALOGUE_WORDS = 400
 _MAX_DIALOGUE_WORDS = 1500
 _MIN_DISTINCT_VOICES = 2
+_SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
+_MAX_SLUG_LENGTH = 120
 
 _XML_TAG_RE = re.compile(r"<[^>]+>")
 _PAREN_DIRECTION_RE = re.compile(
@@ -178,8 +183,27 @@ class Script(_DomainModel):
     title: str
     summary: str
     language: str = "pt-BR"
+    kind: EpisodeKind = "daily"
+    slug: str | None = Field(
+        default=None,
+        max_length=_MAX_SLUG_LENGTH,
+        pattern=_SLUG_PATTERN,
+    )
     segments: list[Segment] = Field(min_length=1)
     turns: list[SpeechTurn] = Field(min_length=2)
+
+    @model_validator(mode="after")
+    def validate_special_slug(self) -> Script:
+        """Require an explicit slug on Special Editions to prevent same-day clashes."""
+        if self.kind == "special" and self.slug is None:
+            msg = "Special Edition Script requires an explicit `slug`."
+            raise ValueError(msg)
+        return self
+
+    @property
+    def resolved_slug(self) -> str:
+        """Return explicit slug when set, else the ISO publish date."""
+        return self.slug or self.published_at.isoformat()
 
 
 class SynthesizedAudio(_DomainModel):
@@ -198,5 +222,24 @@ class Episode(_DomainModel):
     audio_url: str
     byte_length: int
     duration_seconds: int
+    kind: EpisodeKind = "daily"
+    slug: str | None = Field(
+        default=None,
+        max_length=_MAX_SLUG_LENGTH,
+        pattern=_SLUG_PATTERN,
+    )
     cover_url: str | None = None
     transcript_url: str | None = None
+
+    @model_validator(mode="after")
+    def validate_special_slug(self) -> Episode:
+        """Require an explicit slug on Special Editions to prevent same-day clashes."""
+        if self.kind == "special" and self.slug is None:
+            msg = "Special Edition Episode requires an explicit `slug`."
+            raise ValueError(msg)
+        return self
+
+    @property
+    def resolved_slug(self) -> str:
+        """Return explicit slug when set, else the ISO publish date."""
+        return self.slug or self.published_at.isoformat()

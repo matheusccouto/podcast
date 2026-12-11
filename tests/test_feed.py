@@ -451,3 +451,46 @@ def test_feed_recent_episodes_fails_loudly_on_malformed_json(
 
     with pytest.raises(ValidationError):
         feed.recent_episodes(date(2026, 11, 15))
+
+
+def test_feed_publish_special_and_daily_same_day_without_collision(
+    feed: Feed,
+    make_script: Callable[[date, str], Script],
+    tmp_path: Path,
+) -> None:
+    """A Special Edition with explicit slug coexists with a same-day Daily Episode."""
+    day = date(2026, 12, 11)
+    audio = SynthesizedAudio(mp3_bytes=b"ID3audio", duration_seconds=1200)
+    daily_script = make_script(day, "Daily News")
+    special_script = daily_script.model_copy(
+        update={
+            "title": "Special: Do Repeat Yourself",
+            "kind": "special",
+            "slug": "2026-12-11-do-repeat-yourself",
+        },
+    )
+
+    daily_ep = feed.publish(daily_script, audio)
+    special_ep = feed.publish(special_script, audio)
+
+    assert daily_ep.kind == "daily"
+    assert daily_ep.resolved_slug == "2026-12-11"
+    assert special_ep.kind == "special"
+    assert special_ep.resolved_slug == "2026-12-11-do-repeat-yourself"
+
+    episodes_dir = tmp_path / "dist" / "episodes"
+    assert (episodes_dir / "2026-12-11.mp3").is_file()
+    assert (episodes_dir / "2026-12-11-do-repeat-yourself.mp3").is_file()
+    assert (episodes_dir / "2026-12-11-do-repeat-yourself.json").is_file()
+
+    root = ET.fromstring((tmp_path / "dist" / "feed.xml").read_text(encoding="utf-8"))  # noqa: S314
+    guids = [el.text for el in root.findall("channel/item/guid")]
+    pub_dates = [el.text for el in root.findall("channel/item/pubDate")]
+    assert guids == [
+        "https://example.github.io/podcast/episodes/2026-12-11-do-repeat-yourself",
+        "https://example.github.io/podcast/episodes/2026-12-11",
+    ]
+    assert pub_dates == [
+        "Fri, 11 Dec 2026 12:00:00 GMT",
+        "Fri, 11 Dec 2026 09:00:00 GMT",
+    ]

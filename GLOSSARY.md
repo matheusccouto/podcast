@@ -21,7 +21,7 @@ The structured, speaker-labeled dialogue text and show notes generated for an Ep
 _Avoid_: Transcript, prompt, draft, screenplay
 
 **Episode**:
-A single published daily audio installment composed of ordered Segments.
+A single published audio installment—either a short daily briefing or an occasional thematic Special Edition—composed of ordered Segments.
 _Avoid_: Show, broadcast, issue, installment
 
 **Taste Profile**:
