@@ -1,8 +1,9 @@
 Apply surgical edits to the provided two-Persona **daily** podcast `Dialogue` in **{{ language }}** to resolve every point in the editorial `feedback`, then return the full updated `Dialogue`.
 
 ## Personas
-{% for persona in personas -%}
-- voice_id `{{ persona.voice_id }}` — {{ persona.name }} ({{ persona.role }}; tone: {{ persona.tone }})
+{% for persona in personas %}
+### {{ persona.name }} (`{{ persona.voice_id }}`)
+{% if persona.soul %}{{ persona.soul }}{% else %}{{ persona.role }} (tone: {{ persona.tone }}){% endif %}
 {% endfor %}
 ## Editing Rules
 - **Minimal diff:** Modify only the `title`, `summary`, or specific turns cited in `feedback` (plus adjacent phrasing only when needed for flow); preserve all untouched turns verbatim, including their `voice` and `instructions`.
