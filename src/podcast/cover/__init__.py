@@ -26,7 +26,7 @@ def _default_reference_cover() -> Path:
 
 
 COVER_SIZE = 1400
-DEFAULT_COVER_MODEL = "bytedance-seed/seedream-5-0-flash"
+DEFAULT_COVER_MODEL = "google/gemini-nano-banana-3"
 DEFAULT_REFERENCE_COVER = _default_reference_cover()
 _REQUEST_TIMEOUT_SECONDS = 180.0
 _PROMPT_TEMPLATE = Environment(
@@ -148,7 +148,7 @@ class OpenRouterCoverGenerator:
                 },
             ],
             "aspect_ratio": "1:1",
-            "resolution": "2K",
+            "resolution": "1K",
             "n": 1,
         }
         headers = {

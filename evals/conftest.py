@@ -656,7 +656,69 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
         model=cover_judge,
         threshold=0.7,
     )
-    return [textless_focus, thumbnail_legibility, visual_consistency]
+    editorial_craft = GEval(
+        name="Editorial Craft & Visual Polish",
+        evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
+        evaluation_steps=[
+            (
+                "Judge actual_output as a published editorial cover (comparable to "
+                "The Economist, Wired, or The New Yorker minimalist illustration), "
+                "rather than a stock icon or slide-deck graphic."
+            ),
+            (
+                "Penalize heavily for amateurish clipart, PowerPoint-grade shapes, "
+                "awkwardly pasted or disconnected elements, clumsy geometry, or "
+                "lazy literal visual puns."
+            ),
+            (
+                "Reward cohesive, intentional graphic design: crisp proportions, "
+                "clean edge craft, purposeful negative space, subtle depth or "
+                "texture, and a smart conceptual metaphor tied to input."
+            ),
+        ],
+        rubric=[
+            Rubric(
+                score_range=(0, 3),
+                expected_outcome=(
+                    "Looks cheap or AI-sloppy: crude clipart, PowerPoint-grade "
+                    "arrows or bars, awkwardly pasted shapes, warped geometry, "
+                    "or a lazy literal icon."
+                ),
+            ),
+            Rubric(
+                score_range=(4, 6),
+                expected_outcome=(
+                    "Technically clean shapes, but generic stock-icon execution, "
+                    "stiff composition, or uninspired visual metaphor lacking "
+                    "editorial polish."
+                ),
+            ),
+            Rubric(
+                score_range=(7, 8),
+                expected_outcome=(
+                    "Polished, cohesive minimalist editorial illustration with "
+                    "clean geometry, balanced proportions, and a clear, tasteful "
+                    "conceptual metaphor."
+                ),
+            ),
+            Rubric(
+                score_range=(9, 10),
+                expected_outcome=(
+                    "Publication-grade minimalist editorial cover with striking "
+                    "conceptual wit, refined visual balance, crisp craft, and "
+                    "zero clipart feel."
+                ),
+            ),
+        ],
+        model=cover_judge,
+        threshold=0.6,
+    )
+    return [
+        textless_focus,
+        thumbnail_legibility,
+        visual_consistency,
+        editorial_craft,
+    ]
 
 
 @pytest.fixture(scope="session")

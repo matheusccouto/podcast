@@ -163,7 +163,7 @@ async def test_generate_sends_openrouter_request_and_normalizes_1400x1400_jpeg(
             },
         ],
         "aspect_ratio": "1:1",
-        "resolution": "2K",
+        "resolution": "1K",
         "n": 1,
     }
 
@@ -319,6 +319,7 @@ def test_build_cover_metrics_uses_positive_framing_and_mece_rubrics() -> None:
         "Textless Single-Subject Focus [GEval]",
         "50x50px Thumbnail Legibility [GEval]",
         "Master Cover Visual Consistency [GEval]",
+        "Editorial Craft & Visual Polish [GEval]",
     ]
     for metric in metrics:
         assert isinstance(metric, GEval)
