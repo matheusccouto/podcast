@@ -24,12 +24,15 @@ _TASTE_PROFILE = (
 )
 _SCORE_LEVELS = [
     (
-        "Skip: Non-tech/geopolitical news, timeless essays/rants, routine CVEs, "
+        "Skip: Unrelated non-tech/geopolitical news, timeless essays/rants, "
         "Show HN, hobby/retro, niche internals, or crypto"
     ),
-    "Low: Minor systems/security advisory or tangential tech news",
-    "Medium: Broad software/hardware shift or internet-wide landmark security news",
-    "High: Notable AI/ML, coding-agent, AI-industry, or AI society/policy news",
+    "Low: Tangential tech news, minor systems updates, or routine CVEs/advisories",
+    "Medium: Broad software/hardware shifts or internet-wide landmark security events",
+    (
+        "High: Notable AI/ML, coding-agent, tech/AI industry & policy, "
+        "or concrete AI society news"
+    ),
     (
         "Headliner (#1): Biggest AI/ML, CS/math/science breakthrough, "
         "or major tech-industry news of the day"
