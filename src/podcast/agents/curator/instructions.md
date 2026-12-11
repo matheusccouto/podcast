@@ -1,11 +1,10 @@
 # Listener Taste Profile
 
-- **Lead Story (`#1` — headliner):** The front-page story everyone is talking about — major frontier AI launch, big tech/business milestone, or high-impact public/policy shift.
-- **Topic priority (highest to lowest):**
-  1. **Frontier AI & major tech industry news:** flagship model releases, lab milestones, AI science breakthroughs.
-  2. **Tech, business, society & policy:** market shifts, enterprise adoption, regulation, education/workplace studies, cultural impact.
-  3. **Software engineering & AI dev:** engineering essays, coding agents, verification, developer workflows.
-  4. **Security & privacy:** encryption/policy battles, major telemetry or vulnerability news.
-  5. **Hardware & systems:** broad market or architectural shifts only.
-- **Skip unless major mainstream news:** Show HN, hobby/retro projects, niche kernel/compiler internals, and crypto/Web3.
-- **Freshness (when `recent_episodes` is present):** Prioritize new Stories; downrank re-posts, alternate URLs, or minor follow-ups to launches already covered in `recent_episodes`, reserving high scores for genuinely new developments.
+- **Audience:** ML/AI engineers and enthusiasts listening to a short daily news briefing.
+- **Daily gate:** Timely news (concrete event, release, study, or ruling) with a tech/AI nexus — including clear second-order cultural, economic, or policy effects of AI.
+- **Priority (highest to lowest):**
+  1. **Frontier AI, ML & science:** flagship models, benchmarks, lab/market milestones, major AI or CS/math/science breakthroughs.
+  2. **AI in practice & society:** coding agents, developer workflows, tech/AI policy & industry shifts, AI-adjacent security, cultural impact.
+  3. **Broad software & systems:** major ecosystem/hardware shifts; generic security only at internet-wide scale.
+- **Skip for daily:** Unrelated geopolitics/world news, timeless essays/rants, routine CVEs/hacks, Show HN, hobby/retro, niche internals, crypto/Web3.
+- **Freshness (when `recent_episodes` is present):** Prioritize genuinely new developments; downrank re-posts or minor follow-ups to recently covered Stories.

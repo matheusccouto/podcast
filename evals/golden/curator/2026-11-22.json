@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-22",
+  "ranking": [
+    "50597612", // 87% of the Anthropic power will come from gas and 11% from coal in 2028
+    "50601525", // Perplexity and Intelligence
+    "50601280", // GPT-6.2 Astra is the first model to beat Googlers' code golf records
+    "50604314", // Agent swarm trying to solve P vs. NP
+    "50607668", // Yes, 17M lines of Lean is a lot
+    "50603845", // A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth
+    "50600511", // Open Social Web Alliance
+    "50607261", // XNU Linux: Full OS X GUI Userspace on Linux
+    "50598441", // Masullo on the Riemann Hypothesis
+    "50605045" // Progress map for the Lean formalization of Alessandro Masullo's manuscript
+  ]
+}

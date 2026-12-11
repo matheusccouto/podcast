@@ -9,12 +9,13 @@ from unittest.mock import AsyncMock
 
 import httpx
 import pytest
+from deepeval.dataset import Golden
 from deepeval.test_case import LLMTestCase
 from langgraph.runtime import Runtime
 from pydantic import SecretStr
 
 import podcast.agents.workflow as workflow_module
-from evals.conftest import NDCGAtKMetric
+from evals.conftest import NDCGAtKMetric, load_curator_dataset
 from podcast.agents import (
     MAX_SCRIPT_REVISIONS,
     Curator,
@@ -615,3 +616,16 @@ async def test_podcast_graph_curates_writes_and_publishes(
     )
     assert episode.published_at == date(2026, 11, 15)
     assert (graph_settings.podcast_dist_dir / "feed.xml").exists()
+
+
+def test_load_curator_dataset_validates_goldens() -> None:
+    """Curator golden JSONC fixtures parse cleanly with unique ranked story IDs."""
+    dataset = load_curator_dataset()
+
+    assert len(dataset.goldens) >= 7
+    for golden in dataset.goldens:
+        assert isinstance(golden, Golden)
+        assert golden.name == golden.input
+        ranking: list[str] = json.loads(golden.expected_output or "[]")
+        assert len(ranking) >= 5
+        assert len(ranking) == len(set(ranking))
