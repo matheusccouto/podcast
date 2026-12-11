@@ -42,6 +42,7 @@ from podcast.models import (
     Persona,
     Script,
     ScriptReview,
+    Segment,
     SpeechTurn,
     Story,
     SynthesizedAudio,
@@ -662,3 +663,66 @@ def test_persona_souls_load_and_render_in_editorial_prompts() -> None:
         fallback = template.format(personas=fallback_personas, language="en-US")
         assert "Builder (tone: Curious)" in fallback
         assert "Skeptic (tone: Dry wit)" in fallback
+
+
+def test_episode_and_script_slug_and_kind_seams() -> None:
+    """Script and Episode validate slugs, require special slug, stay legacy-safe."""
+    legacy_episode = Episode.model_validate_json(
+        json.dumps(
+            {
+                "published_at": "2026-11-15",
+                "title": "Legacy",
+                "summary": "Legacy summary",
+                "audio_url": "https://example.com/2026-11-15.mp3",
+                "byte_length": 100,
+                "duration_seconds": 300,
+            },
+        ),
+    )
+    assert legacy_episode.kind == "daily"
+    assert legacy_episode.slug is None
+    assert legacy_episode.resolved_slug == "2026-11-15"
+
+    with pytest.raises(ValueError, match="explicit `slug`"):
+        Episode(
+            published_at=date(2026, 11, 15),
+            title="Special Without Slug",
+            summary="Missing slug",
+            audio_url="https://example.com/special.mp3",
+            byte_length=100,
+            duration_seconds=1200,
+            kind="special",
+        )
+
+    with pytest.raises(ValueError, match="pattern"):
+        Episode(
+            published_at=date(2026, 11, 15),
+            title="Bad Slug",
+            summary="Bad",
+            audio_url="https://example.com/bad.mp3",
+            byte_length=100,
+            duration_seconds=300,
+            slug="../escape",
+        )
+
+    turns = _make_dialogue("Special").turns
+    with pytest.raises(ValueError, match="explicit `slug`"):
+        Script(
+            published_at=date(2026, 11, 15),
+            title="Special Script",
+            summary="Missing slug",
+            kind="special",
+            segments=[Segment(story_id="1", title="Story")],
+            turns=turns,
+        )
+
+    with pytest.raises(ValueError, match="pattern"):
+        Script(
+            published_at=date(2026, 11, 15),
+            title="Bad Script Slug",
+            summary="Bad",
+            kind="special",
+            slug="bad--slug-",
+            segments=[Segment(story_id="1", title="Story")],
+            turns=turns,
+        )
