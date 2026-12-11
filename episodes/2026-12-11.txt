@@ -1,0 +1,59 @@
+Alice: Bom dia! Eu sou a Alice, e hoje o dia começa com um número que me fez pausar o café no meio do caminho: a DeepSeek quer valer 250 bilhões de dólares.
+
+Carlos: E eu sou o Carlos. Duas fontes anônimas conversaram com a Reuters ontem, 10 de dezembro, e a DeepSeek não respondeu nada até agora. Começamos bem.
+
+Alice: O plano é esse: pedido de listagem em Xangai até 6 de fevereiro de 2027, estreia em torno de meados do ano, no STAR Market, que é a versão chinesa da Nasdaq. E o detalhe importante — isso acontece três semanas depois de a Anthropic abrir capital na Nasdaq americana.
+
+Carlos: Três semanas depois. Isso não é coincidência, é cronograma de corrida. E ainda é só um alvo: nenhum preço de ação foi definido, nenhum documento foi protocolado. Avaliação, no papel, é a coisa mais fácil de anunciar.
+
+Alice: Mas compara com o histórico recente deles. Em outubro, uma rodada privada levantou mais de 100 bilhões de yuans e avaliou a empresa em mais de 600 bilhões de yuans, algo perto de 90 bilhões de dólares. Em junho, eles valiam cerca de 52 bilhões. Ou seja: cinco vezes em seis meses.
+
+Carlos: E o pessoal que usa a API todo dia faz a conta na hora. A Alibaba, com toda a infraestrutura, negocia perto de 220 bilhões de dólares. A DeepSeek quer mais do que isso, e a Reuters admite que não sabe como ela pretende chegar lá, porque receita e lucro simplesmente não são públicos.
+
+Alice: A única pista sobre o dinheiro vem de uma das fontes: a empresa espera um grande impulso na receita com aumento de preços e adoção institucional dos modelos. Só que, até ontem, nenhum aumento tinha sido anunciado. Nenhum.
+
+Carlos: E dá para ver onde a margem mora. No pico, o V4 Pro custa 3 dólares e 96 centavos por milhão de tokens de saída. O Flash custa 1 dólar e 20. Na entrada, 1 e 32 contra 30 centavos. O Pro é três vírgula três vezes mais caro na saída, quatro vírgula quatro na entrada.
+
+Alice: Ou seja, o modelo barato é a porta de entrada e o Pro é onde o dinheiro aparece. Tem desenvolvedor chamando isso de 'o Walmart da inferência': ganhar no preço por tarefa, depois ganhar no volume. O que ninguém discute é a competência dos engenheiros deles — o relatório técnico do Flash foi elogiado até por quem acha o valuation absurdo.
+
+Carlos: O problema é que metade da história está em Washington, não em Xangai. Chips restritos, aperto na distillation, e o STAR Market ser um mercado fechado para o investidor estrangeiro. Então a pergunta real é: 250 bilhões sustentados por qual fluxo de capital, exatamente?
+
+Alice: E falando em poder que troca de mão... ontem o parlamento de Israel derrubou Benjamin Netanyahu depois de mais de uma década no cargo.
+
+Carlos: Com 58 votos. Cinquenta contra, onze abstenções, de cento e vinte cadeiras. Isso não é maioria, é arranjo. O novo primeiro-ministro é Gadi Eisenkot, ex-chefe das Forças Armadas, liderando uma coligação que vai da direita ao centro e à esquerda.
+
+Alice: E o risco é estrutural. Os dois partidos árabes fizeram dezenove cadeiras, um recorde, e ficaram de fora do acordo — há pressão para não deixá-los entrar. Netanyahu já anunciou que vai liderar uma luta diária para derrubar o governo, e os parceiros de extrema-direita prometeram protestos.
+
+Carlos: E vale temperar o entusiasmo. O próprio Eisenkot é o autor da doutrina Dahiya, aquela de atacar infraestrutura civil como pressão estratégica. Trocar o rosto não muda automaticamente a política. Mudar o rosto é fácil; mudar o incentivo, não.
+
+Alice: Mudando completamente de assunto, e para algo que me deixou genuinamente animada: ontem o Google DeepMind anunciou o AlphaFold Kinome.
+
+Carlos: Explica para quem não é da biologia, porque o nome não ajuda nada.
+
+Alice: Kinases são as enzimas que ligam e desligam proteínas, colando uma etiqueta de fosfato em pontos específicos. Só que, para mais de 95% desses pontos conhecidos, ninguém sabia qual kinase fazia o serviço. O AlphaFold Kinome aposta: são mais de 150 milhões de predições em seis espécies, construídas sobre o AlphaFold 3, modelando a proteína inteira em 3D, não só um fragmento.
+
+Carlos: E o ganho prático é esse: onde o teste de laboratório colocava a kinase certa na posição 33, em média, o modelo coloca na posição 12. Isso corta a lista de candidatos que um biólogo precisa testar em quase dois terços. E tem pontuação de confiança, o que é raro — o modelo avisa quando não sabe.
+
+Alice: E o teste que me convenceu foi o do fermento de fissão, um organismo que se separou dos mamíferos há mais de um bilhão de anos. Zero exemplos de treino de levedura, e o modelo ainda acertou. Depois, no laboratório do Paul Nurse, no Francis Crick Institute, em Londres, eles desligaram uma kinase ao vivo e as novas predições se confirmaram em minutos.
+
+Carlos: É impressionante, mas guarda a proporção: é um mapa estático de um sistema em movimento. A célula muda de estado o tempo todo, e o que está acontecendo em um momento específico ainda vai exigir experimento, e depois ensaio clínico. Isso não substitui o laboratório. Reduz o espaço de busca, o que já é enorme.
+
+Alice: Justo. E da célula para o seu telefone: ontem o Google também lançou o Gemini Transcribe 1.
+
+Carlos: Dois modelos. O Live 1 faz streaming em tempo real, oito mil canais de telefonia, 88 idiomas, feito para agente de voz e call center barulhento. O Transcribe 1 faz lote: até oito horas de áudio de uma vez, timestamps por palavra, até oito falantes, 93 idiomas e mil termos customizados. Nos benchmarks eles dizem 2,6% de WER no streaming e 2,2% no lote.
+
+Alice: Só que o preço é o ponto. Algo perto de 19 centavos de dólar por hora no Transcribe 1 e 38 centavos por hora no Live. Whisper ou Parakeet rodando na sua própria máquina sai uma ordem de grandeza mais barato. A conta só fecha se você realmente precisa daquela taxa de erro, ou se tem um problema concreto de vocabulário.
+
+Carlos: E aí tem a parte que ninguém pede: transcrição em tempo real de conversa em tempo real é, na prática, vigilância com nome bonito. Cada sala, cada ligação, tudo guardado indefinidamente. E o nome 'Transcribe 1' como sucessor de '3.5 Transcribe Live' é uma decisão de marketing que a empresa não explicou para ninguém.
+
+Alice: E fechando o dia, as duas coisas que estão andando no Congresso americano. Os deputados Josh Gottheimer e John Moolenaar apresentaram o TRACE Act, que obrigaria plataformas como o Hugging Face e o GitHub a verificar a identidade de quem sobe ou baixa modelos poderosos ligados a países de preocupação: China, Irã e Coreia do Norte.
+
+Carlos: É um esquema de know your customer aplicado a pesos de modelo. Multa de até 50 mil dólares para a plataforma que não cumprir, até 10 mil para o usuário. E, sinceramente, é a guerra da criptografia dos anos 90 voltando com outra roupa: na época, ativista imprimia algoritmo em livro. Agora pesos são só listas de números.
+
+Alice: E o efeito colateral é quase cômico: trancar o acesso dentro dos Estados Unidos empurra gente para modelos chineses, que é o oposto do objetivo declarado. Quem quer usar modelo aberto não vai parar de querer — só vai mudar de fornecedor.
+
+Carlos: O que fecha o círculo direitinho. No mesmo dia em que Washington aperta o cerco, Xangai avalia o quanto vale a empresa que fica do outro lado da porta. Vinte e cinco vezes a receita anunciada, ou nenhuma receita anunciada. Escolha o seu múltiplo.
+
+Alice: Fica essa imagem do dia: enquanto um lado tenta trancar, o outro pendura a placa de aberto para investimento. Eu me chamo Alice.
+
+Carlos: E eu sou o Carlos. A gente volta amanhã, provavelmente com outro número de nove dígitos para digerir.

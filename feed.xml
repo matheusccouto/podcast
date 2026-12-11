@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>DeepSeek mira US$ 250 bilhões em IPO na Bolsa de Xangai</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A DeepSeek pretende buscar uma avaliação de cerca de US$ 250 bilhões em sua estreia na Bolsa de Xangai, com pedido de listagem até 6 de fevereiro de 2027 — quase o triplo da rodada privada de outubro. O plano, revelado por duas fontes à Reuters e não confirmado pela empresa, aposta em aumento de preços da API e adoção institucional para justificar o salto. Na sequência: a queda de Netanyahu em Israel, o novo AlphaFold Kinome do Google DeepMind, os modelos de transcrição do Gemini e dois projetos de lei que ameaçam os pesos abertos nos EUA.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-11.mp3" length="7807657" type="audio/mpeg" />
+      <itunes:duration>488</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-11.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-11.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Nano Banana 3 quer trocar o &#34;gerador de imagem&#34; pelo &#34;editor de imagem&#34;</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-09</guid>
       <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
