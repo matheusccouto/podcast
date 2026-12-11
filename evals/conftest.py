@@ -656,7 +656,66 @@ def build_cover_metrics(cover_judge: OpenRouterModel) -> list[BaseMetric]:
         model=cover_judge,
         threshold=0.7,
     )
-    return [textless_focus, thumbnail_legibility, visual_consistency]
+    editorial_craft = GEval(
+        name="Editorial Craft & Visual Polish",
+        evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
+        evaluation_steps=[
+            (
+                "Inspect actual_output as a published minimalist editorial cover "
+                "in the spirit of The Economist, Wired, or The New Yorker."
+            ),
+            (
+                "Verify cohesive graphic design: balanced proportions, crisp "
+                "edge craft, subtle print depth or grain, and purposeful "
+                "negative space."
+            ),
+            (
+                "Confirm the visual concept expresses a clear, tasteful "
+                "editorial metaphor grounded in the lead Story from input."
+            ),
+        ],
+        rubric=[
+            Rubric(
+                score_range=(0, 3),
+                expected_outcome=(
+                    "Amateurish clipart, PowerPoint-grade arrows or bars, "
+                    "awkwardly pasted shapes, malformed geometry, or a cheap "
+                    "literal icon."
+                ),
+            ),
+            Rubric(
+                score_range=(4, 5),
+                expected_outcome=(
+                    "Clean shapes with generic stock-icon execution, stiff "
+                    "composition, or a flat slide-diagram feel lacking "
+                    "editorial polish."
+                ),
+            ),
+            Rubric(
+                score_range=(6, 8),
+                expected_outcome=(
+                    "Polished, cohesive minimalist editorial illustration with "
+                    "clean geometry, balanced proportions, and a clear, tasteful "
+                    "conceptual metaphor."
+                ),
+            ),
+            Rubric(
+                score_range=(9, 10),
+                expected_outcome=(
+                    "Publication-grade minimalist editorial cover with striking "
+                    "conceptual wit, refined visual balance, and crisp craft."
+                ),
+            ),
+        ],
+        model=cover_judge,
+        threshold=0.6,
+    )
+    return [
+        textless_focus,
+        thumbnail_legibility,
+        visual_consistency,
+        editorial_craft,
+    ]
 
 
 @pytest.fixture(scope="session")
