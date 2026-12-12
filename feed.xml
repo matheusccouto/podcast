@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>GPT-6.3 Astra: mais barato, mais forte e 24 horas no modo persistente</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A OpenAI lançou ontem o GPT-6.3 Astra, com percepção nativa de áudio e vídeo, modo persistente de até 24 horas e custo por tarefa cerca de quatro vezes menor que o do Claude Fable 5.2 — um ponto atrás no índice geral. Você também ouve hoje sobre o TRACE Act e as ligações documentadas da Anthropic com os congressistas que o propuseram, o arquivo permanente OpenFace para modelos abertos e os números da Swiss Re sobre a segurança da Waymo em 220 milhões de milhas autônomas.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-12.mp3" length="6762365" type="audio/mpeg" />
+      <itunes:duration>423</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-12.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-12.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>DeepSeek mira IPO de US$ 250 bilhões em Xangai</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-11</guid>
       <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>

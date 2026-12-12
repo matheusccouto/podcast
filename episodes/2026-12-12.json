@@ -1,0 +1,12 @@
+{
+  "published_at": "2026-12-12",
+  "title": "GPT-6.3 Astra: mais barato, mais forte e 24 horas no modo persistente",
+  "summary": "A OpenAI lançou ontem o GPT-6.3 Astra, com percepção nativa de áudio e vídeo, modo persistente de até 24 horas e custo por tarefa cerca de quatro vezes menor que o do Claude Fable 5.2 — um ponto atrás no índice geral. Você também ouve hoje sobre o TRACE Act e as ligações documentadas da Anthropic com os congressistas que o propuseram, o arquivo permanente OpenFace para modelos abertos e os números da Swiss Re sobre a segurança da Waymo em 220 milhões de milhas autônomas.",
+  "audio_url": "https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-12.mp3",
+  "byte_length": 6762365,
+  "duration_seconds": 423,
+  "kind": "daily",
+  "slug": null,
+  "cover_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-12.jpg",
+  "transcript_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-12.txt"
+}
