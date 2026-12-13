@@ -1,0 +1,67 @@
+Carlos: Hoje a OpenAI publicou uma prova da conjectura abc. Preprint direto num repositório público, sem revisão de pares, sem aviso. E o mundo da teoria dos números amanheceu diferente.
+
+Alice: Vamos explicar antes de julgar. A conjectura abc diz o seguinte. Se você tem três inteiros positivos coprimos com a mais b igual a c, o radical do produto abc não pode ser muito menor que c. Na prática, é uma afirmação sobre o quão raramente fatores primos se cancelam.
+
+Carlos: E é uma conjectura central. Ela implica a versão assintótica do último teorema de Fermat, dá forma efetiva a resultados de Faltings, resolve um monte de equações diofantinas de uma vez. Se cai, cai muita coisa junto.
+
+Alice: Só que tem um detalhe. Ninguém verificou isso ainda. O que existe é uma prova formalizada em Lean, cerca de vinte e sete mil linhas só para a parte abc, mais umas setenta mil num módulo de transcendência. Isso é código, não é um paper auditado.
+
+Carlos: Aí está o ponto que me incomoda. O Lean checa que a prova é válida dentro do sistema formal. Ele não checa se a sentença formalizada é a conjectura abc que os matemáticos discutem há quarenta anos. Essa tradução é humana, e ninguém a auditou ainda.
+
+Alice: Verdade. Quem fez a verificação foi explícito sobre isso. Os checks rodam em kernel, em vários provers independentes, e todos passam. Se o enunciado em Lean diz o que o paper em inglês afirma, isso é outra pergunta. E eles mesmos escrevem que não resolveram essa parte.
+
+Carlos: Tem também o lado político. Levent Alpöge tinha anunciado que havia resolvido a abc e depois sumiu com a prova. A aposta era guardar uma definição sobre shtukas absolutos e provar a conjectura BSD antes de publicar. A aposta não deu certo.
+
+Alice: E enquanto ele guardava, a OpenAI publicou. Isso vira um jogo de teoria dos jogos onde o incentivo é sempre publicar primeiro, porque o crédito vai para quem aparece. O engraçado é que isso já aconteceu outras vezes este ano.
+
+Carlos: Agora, uma pergunta que ninguém respondeu de forma satisfatória. Para que serve isso?
+
+Alice: E a resposta honesta é: quase nada, diretamente. A abc tem consequências criptográficas teóricas, ajuda a entender limites de algoritmos de fatoração, mas nada disso vira produto amanhã. O valor é epistemológico. É a gente enxergando melhor onde estão as fronteiras do possível.
+
+Carlos: E aí vem a outra pergunta, que é mais dura. Treinar esses modelos queima energia numa escala que não dá mais para esconder. Gastar gigatoneladas de CO2 para resolver uma conjectura de teoria pura é um trade-off que a comunidade ainda não sabe como pesar.
+
+Alice: E tem gente perguntando por que a mesma capacidade não vai para coisa mais concreta. Captura de carbono, acidificação dos oceanos, modelos climáticos regionais. É uma pergunta justa, e ninguém nas big techs respondeu ainda.
+
+Carlos: Tem mais uma camada hoje. Apareceu uma acusação de que a geometria euclidiana de tensores usada pela OpenAI sobrepõe trabalho anterior de David Bryant e Paul Tupper sobre teoria da diversidade, sem atribuição. Isso é sério, porque não é prioridade de descoberta, é crédito acadêmico.
+
+Alice: E tem o elefante na sala, que é a relação entre os laboratórios e a comunidade matemática. Um ex-matemático descreveu a situação como uma mistura estranha de entusiasmo pela matemática e desprezo pelas pessoas que dedicaram a vida a ela. Isso dói de ler.
+
+Carlos: Só que há um contraponto que também precisa ser dito. Esses problemas estavam parados há décadas. Agora existe uma ferramenta que ajuda. Pode ser uma era de ouro, se quem entende matemática conseguir usar isso em vez de competir com isso.
+
+Alice: E prova formalizada tem um valor que matemático reconhece bem. Ela não deixa ambiguidade passar. Uma prova em Lean é verificável por qualquer máquina. O problema é que cento e cinquenta mil linhas de código são um objeto que ninguém consegue ler como se lê um argumento humano.
+
+Carlos: Vamos para as outras notícias, porque hoje foi um dia cheio. A OpenAI está com problema de receita.
+
+Alice: Segundo o Wall Street Journal, a empresa ficou quarenta e dois por cento abaixo da meta interna de receita no segmento de negócios no último trimestre. E ficou abaixo em quase todos os segmentos, assinatura de consumidor inclusive.
+
+Carlos: O lançamento do GPT-6.2 Astra foi mal recebido, e os executivos admitem isso. O modelo novo é a aposta para reacelerar o crescimento. É o caso clássico de uma empresa cuja avaliação só fecha se o produto futuro for enorme.
+
+Alice: E o detalhe de finanças que eu acho mais interessante é esse. Quanto mais alta a avaliação que você negocia hoje, mais difícil fica a próxima rodada. A avaliação vira passivo. Em algum momento o negócio tem que alcançar o número, não o contrário.
+
+Carlos: Tem gente apontando que o custo de troca entre os modelos é praticamente zero. Você cancela a assinatura de um e assina o outro no mesmo dia. Isso transforma inteligência em commodity, e commodity tem margem apertada.
+
+Alice: E aí tem o outro lado do mesmo dia. A OpenAI também publicou uma prova da conjectura de Schanuel. Mesmo padrão, mesmo formato, mesmo repositório.
+
+Carlos: A conjectura de Schanuel é sobre independência algébrica de números complexos. Se você tem números linearmente independentes sobre os racionais, o corpo gerado por eles e pelas exponenciais deles tem grau de transcendência pelo menos igual ao número de elementos. Ela implica que e e π são algebricamente independentes.
+
+Alice: E a verificação de hoje é mais forte. Passa no kernel padrão, no kernel paranoico, em nanoda, em con-leche, em con-ron, e num comparador que roda todos juntos. São quase seis mil módulos, cerca de um milhão e quatrocentas mil linhas de Lean. É uma quantidade de verificação que eu não esperava ver num sábado.
+
+Carlos: Tem uma questão em aberto em tudo isso. Os verificadores checam que a prova é válida. Eles não checam que a prova prova o que o paper diz. Esse elo continua humano, e é o elo que ninguém escalou ainda.
+
+Alice: E depois veio a hipótese de Riemann estendida, para funções zeta de Dedekind de corpos de números. Verificação completa, todos os kernels passando, cinco teoremas, e a prova formalizada em cerca de duzentas mil linhas.
+
+Carlos: Isso implica a hipótese de Riemann clássica e a generalizada. E a prova é diferente da que o Alpöge publicou em novembro. Existem agora pelo menos duas rotas independentes para resultados que estavam parados há mais de um século.
+
+Alice: E a pergunta que sobra é outra. Antes, provar um teorema significava que alguém, em algum lugar, passava a entender o problema de um jeito novo. Com duzentas mil linhas de Lean, esse entendimento pode simplesmente não vir junto.
+
+Carlos: Última notícia, e essa é a que mais me diverte. Um pesquisador da Vector 35 usou um agente de IA para quebrar o HDCP 2.x, a proteção de conteúdo do HDMI.
+
+Alice: E o método é delicioso. Ele usou o agente para varrer oitocentos e catorze arquivos de firmware público, cobrindo trezentos e três modelos de monitor da Samsung, LG, Asus e Gigabyte, e achou doze chaves privadas. Depois enraizou um OnePlus 7 Pro usado em cinco horas e meia para recuperar o segredo global de dezesseis bytes.
+
+Carlos: E aí passou mais de vinte e quatro horas escrevendo um receptor HDCP 2.x do zero numa placa FPGA. Todas as doze chaves autenticaram. Ele decriptou Netflix em 4K no Safari.
+
+Alice: E o impasse é bonito. A entidade que licencia o HDCP pode revogar chaves, mas revogar essas chaves derrubaria o 4K legítimo em trezentos e três modelos de monitor à venda. A lista de revogação publicada tem zero entradas. E o pesquisador não publicou as chaves brutas.
+
+Carlos: Ou seja, a proteção não impediu a pirataria, incomodou quem compra legalmente, e agora um agente de IA mostrou que a chave privada estava no firmware do aparelho em cima da sua mesa. É um bom resumo do que DRM sempre foi.
+
+Alice: E fechando. Hoje três conjecturas foram atacadas no mesmo fim de semana, uma empresa de IA mostrou que crescimento não é automático, e uma placa na sua mesa virou uma fechadura aberta. Amanhã tem mais.
