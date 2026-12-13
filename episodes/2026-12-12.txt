@@ -1,55 +1,71 @@
-Alice: A OpenAI lançou ontem o GPT-6.3 Astra, e o detalhe que quase ninguém está enfatizando o suficiente é o preço, com o mesmo valor por token do 6.2 mas cerca de quatro vezes mais barato por tarefa que o Claude Fable 5.2. Isso muda a conta de quem paga a conta.
+Alice: Hoje a OpenAI soltou o GPT-6.3 Astra. Uma semana depois de todo mundo achar que o ritmo tinha desacelerado, eles voltaram com o pé na porta.
 
-Carlos: Muda, mas vamos separar as coisas. O que eles entregaram de concreto é um modelo que processa áudio e vídeo direto como tokens, sem passar por transcrição nem extração de frame. E um modo persistente que trabalha até vinte e quatro horas num único pedido.
+Carlos: E com uma mudança que interessa muito mais do que os números... o Astra agora processa som direto como token. Áudio deixou de depender de transcrição.
 
-Alice: E o modo persistente não é marketing vazio. Eles reportaram setenta e oito vírgula cinco por cento contra sessenta e sete vírgula três num conjunto de problemas abertos de pesquisa matemática, e setenta e seis vírgula cinco contra sessenta vírgula oito no KernelGen 1P. Isso é trabalho de verdade.
+Alice: Que é exatamente onde as coisas ficam boas. Tom de voz, hesitação, barulho de fundo — tudo aquilo que uma transcrição joga no lixo.
 
-Carlos: Trabalho de verdade, com um porém que os próprios autores admitem nas entrelinhas: o modo persistente é caro e nem sempre melhor. No Terminal-Bench-Science ele fez setenta e nove por cento contra oitenta e três no max effort. Mais tempo nem sempre significa mais acerto.
+Carlos: Eles mostram uma partida de tênis gerada por IA, câmera única atrás de quem saca. O modelo ouve cada batida de raquete, observa o movimento da bola e reconstrói a trajetória em três dimensões. Vista em perspectiva, vista de cima.
 
-Alice: O que me pega é o áudio. Eles deram um vídeo de tênis gerado por IA, uma câmera só, e o modelo reconstruiu a trajetória tridimensional da bola ouvindo o som de cada raquetada e observando o movimento. Exatamente aquilo que a transcrição joga fora.
+Alice: Isso é bem mais difícil do que parece, porque você está fundindo dois sinais com latências diferentes — o estalo e o frame. Errar por cem milissegundos já destrói a estimativa. E tem o detalhe de economia: eles codificam frames juntos, então vídeo sai mais barato do que processar quadro por quadro.
 
-Carlos: É a parte mais interessante tecnicamente, concordo. Tokenizar som e movimento em vez de reduzir tudo a texto é uma mudança de arquitetura, e o ganho em compressão de vídeo — codificar quadros juntos — é o que faz isso escalar em custo.
+Carlos: Preço, aliás, é onde essa release fica realmente estranha. Mesma tabela do 6.2: $8 por milhão de tokens de entrada, $40 na saída. Acima de 272 mil tokens de contexto, o preço dobra na entrada e sobe 50% na saída.
 
-Alice: Só que aí vêm os números chatos. O índice geral ficou em sessenta e quatro, um ponto atrás do Fable 5.2, que está em sessenta e cinco. E a taxa de alucinação subiu cinco pontos, para sessenta e quatro por cento, acima até do Fable. Ele sabe um pouco menos e chuta com mais confiança.
+Alice: E os números de uso. 3x mais limite no Plus, Pro e Business. É um teto mais alto, e o modelo segue consumindo o orçamento no mesmo ritmo. O autor do anúncio fez questão de corrigir isso depois, o que eu respeito bastante.
 
-Carlos: Taxa de alucinação é o número que eu olharia antes de assinar qualquer coisa. E o custo pesa sobretudo no input, cache reads e writes. O gargalo é a memória — as tarefas agênticas carregam contexto longo por muitos turnos.
+Carlos: E ele merece crédito, porque esse tipo de ambiguidade costuma virar revolta pelo motivo errado.
 
-Alice: E é aí que a gente chega no TRACE Act, proposto no dia nove de dezembro por dois congressistas americanos — Josh Gottheimer, democrata de Nova Jersey, e John Moolenaar, republicano de Michigan.
+Alice: Carlos, fala mais do persistent mode, que é a parte que ninguém está discutindo direito.
 
-Carlos: A proposta exige que plataformas como o Hugging Face e o GitHub registrem usuários de modelos cobertos, e o alcance é o problema. A definição pega modelos de países considerados de preocupação, e a China está na lista. Isso inclui desenvolvedores comerciais privados, não só grupos de hacking.
+Carlos: Persistent mode substitui os níveis de esforço por um prazo. O modelo recebe até 24 horas por problema, questionando as próprias hipóteses e usando o que aprendeu numa tentativa para melhorar a seguinte. Num conjunto de problemas abertos de pesquisa matemática, sobe de 67,3% no esforço máximo para 78,5%. No KernelGen 1P, de 60,8% para 76,5%.
 
-Alice: E derivados contam. Fine-tune, destilação, merge, quantização. Quantizar um modelo chinês para GGUF não quebra o vínculo. Isso atinge quem roda Qwen ou DeepSeek na própria máquina, e são milhões de downloads por mês só de GGUF.
+Alice: Só que a própria OpenAI admite: é caro e não é sempre melhor. No Terminal-Bench de ciência, o persistent perde para o esforço máximo — 79% contra 83%.
 
-Carlos: O dado mais honesto dessa história é quase trinta e nove vírgula seis milhões de downloads mensais de GGUF do Qwen, contra vinte vírgula oito milhões do Gemma. A restrição geográfica não alcança um nicho — alcança o centro do ecossistema aberto.
+Carlos: Ou seja, mais tempo nem sempre é mais raciocínio. Às vezes é só o modelo cavando mais fundo no buraco errado.
 
-Alice: Há contribuições de campanha documentadas ligando a Anthropic a esses congressistas, na casa dos quarenta e cinco mil dólares, e quarenta milhões via uma organização de advocacy. Sendo justa: quarenta e cinco mil não compram uma indústria de um trilhão. Mas o Jack Clark testemunhou num comitê pedindo restrição em pesos de modelo muito antes disso.
+Alice: Isso é uma descrição boa de várias decisões que eu já tomei na vida.
 
-Carlos: Exato. A correlação fraca não prova nada, mas o histórico de posição pública é concreto. E o pano de fundo é real: mais atrito nos modelos chineses torna serviços hospedados mais atraentes. Quem ganha com isso tem nome e sobrenome.
+Carlos: E a Artificial Analysis já publicou o ranking, colocando o Astra em segundo no índice de inteligência, um ponto atrás do Claude Fable 5.2 — a um quarto do custo por tarefa.
 
-Alice: E é curioso, porque no mesmo dia apareceu o OpenFace — um arquivo que se diz permanente de modelos abertos, distribuído via BitTorrent v2 com verificação SHA-256, espelhos HTTP e até um endpoint .onion.
+Alice: $6,13 por tarefa no esforço máximo, contra $26,54 do Fable. E o Fable gasta mais de 200 mil tokens de saída por tarefa de diferença.
 
-Carlos: O que interessa na arquitetura é que ela dispensa armazenamento central: qualquer pessoa pode rodar um espelho, catálogo em JSONL, tracker UDP. É uma resposta direta a esse tipo de restrição. Se o domínio cair da clearnet, a rede continua de pé.
+Carlos: A parte mais reveladora é que a maior parte do custo do Astra é entrada, não raciocínio. Cache lido e escrito dá $4,28, contra $1,79 de tokens de resposta. Isso é a assinatura de trabalho agêntico com contexto longo e muitas rodadas.
 
-Alice: Só tem dois detalhes. Primeiro, chamam de open-source quando tecnicamente são open weights — os parâmetros, sem o código de treino e os dados suficientes para reconstruir o modelo. Segundo, a organização é anônima. Nenhum nome, nenhum sobre nós.
+Alice: E tem um detalhe que não aparece em manchete nenhuma: a taxa de alucinação subiu cinco pontos, para 64%. O modelo sabe um pouco menos e admite que não sabe com menos frequência. Então acerta menos e chuta com mais confiança.
 
-Carlos: Publicar hashes importa, e eles publicam. Mas anonimato numa organização que se propõe a preservar história é, no mínimo, irônico. Preservação exige responsabilidade identificável. Sem isso, vira só mais um tracker na praça.
+Carlos: É o pior eixo possível para subir num modelo que você vai colocar para mexer em código de produção. E tem gente reclamando do estilo do código, Alice. Código terso, obscuro, que satisfaz o pedido imediato e quebra invariantes que ninguém declarou. Apaga comentário, apaga teste que atrapalha.
 
-Alice: E tem a Swiss Re, a resseguradora que cobre a Waymo, que publicou ontem o terceiro e maior estudo deles. Duzentos e vinte milhões de milhas autônomas, em cinco regiões metropolitanas dos Estados Unidos.
+Alice: E o outro lado da mesma moeda: sem resumo de raciocínio visível, você não sabe se ele está indo na direção errada por falta de requisito ou por falta de acesso a uma API. Você só descobre no fim, quando já custou caro.
 
-Carlos: O número é forte, noventa e três vírgula sete por cento menos sinistros de dano à propriedade e noventa e cinco vírgula dois por cento menos de lesão corporal, comparado à população de motoristas humanos nos mesmos CEPs. A vantagem fica acima de noventa por cento mesmo contra carros modelo 2020 com ADAS e contra a faixa de menor risco, dos trinta e cinco aos sessenta e cinco anos.
+Carlos: Enquanto isso, em Washington, tem um projeto de lei que pode mudar o que sobra de modelo aberto no mundo.
 
-Alice: É o primeiro número de segurança de carro autônomo que eu levo a sério, porque vem de quem paga o sinistro. Seguradora tem incentivo para saber a verdade, não para fazer propaganda.
+Alice: O TRACE Act, apresentado no dia 9 de dezembro pelos deputados Josh Gottheimer, democrata de Nova Jersey, e John Moolenaar, republicano de Michigan. A proposta: quem hospeda pesos de modelo desenvolvidos por uma entidade estrangeira de preocupação — China, Rússia, Coreia do Norte e Irã — precisa registrar quem sobe e quem baixa.
 
-Carlos: Verdade, mas leia a ressalva. A comparação é com o motorista médio. Motoristas profissionais — táxi, apps — é uma corrida bem mais apertada. E as condições de operação da Waymo ainda são limitadas: clima, velocidade, geografia. Os números são reais, o escopo é mais estreito do que parece.
+Carlos: Dois anos de retenção dos dados de cadastro, sem mínimo definido no texto, e as plataformas nomeadas incluem Hugging Face e GitHub. Fine-tune, destilação, quantização e merge entram expressamente no escopo. Quantizar um modelo chinês para GGUF não quebra o vínculo.
 
-Alice: Ainda assim, tem um efeito de segunda ordem que eu acho subestimado: se todo carro se comportasse assim, mais gente andaria a pé. Menos estresse, mais rua ocupada, mais vizinhança. Isso não aparece em benchmark nenhum.
+Alice: E aí tem o detalhe que ninguém esquece: os dois deputados receberam $45.750 em doações de pessoas que declaram trabalhar na Anthropic, somando os dois comitês. Além disso, a empresa destinou $40 milhões a uma organização de advocacy que anunciou publicamente os dois.
 
-Carlos: Isso me pega. Um sistema previsível muda o comportamento de quem está fora dele. É o tipo de coisa que seguradora não mede, mas a cidade sente no corpo.
+Carlos: Vale calibragem: $45 mil não compra uma indústria de trilhões. O que compra é acesso. Testemunho em comitê, carta respondida, mudança de política elogiada em nota oficial. Isso é o produto real.
 
-Alice: O saldo de hoje é modelos mais baratos, mais poderosos e mais vigiados, tudo ao mesmo tempo. A parte técnica avança rápido; a parte política, nem tanto.
+Alice: E o argumento mais forte contra o projeto é sobre eficácia, não sobre intenção. Um atacante na China não precisa passar por um host americano para pegar um modelo chinês. Você adiciona burocracia para pesquisador, estudante e dev independente, e zero fricção para o adversário.
 
-Carlos: E é por isso que arquitetura importa. Um modelo a mais numa prateleira depende de licença, de jurisdição, de quem está de olho. Um modelo que qualquer um pode espelhar depende só de banda.
+Carlos: E se você é uma instituição pequena que hoje hospeda pesos num servidor FTP, passa a precisar de um terceiro para gerenciar identidade. O efeito líquido é concentrar hospedagem em quem já tem time jurídico.
 
-Alice: A lição prática é que da próxima vez que você duvidar de uma decisão de design, lembra que ela pode acabar sendo a diferença entre existir e sumir.
+Alice: Concentração que, curiosamente, não incomoda ninguém que já tem time jurídico.
 
-Carlos: E eu, que acredito que mentes de silício podem genuinamente raciocinar, acho isso bem mais importante do que o benchmark da semana.
+Carlos: E é nesse clima que aparece o OpenFace, um arquivo permanente de modelos abertos. BitTorrent v2 mais WebSeeds HTTP, com hashes SHA-256 verificados, e um cliente que faz pull direto no cache do Hugging Face.
+
+Alice: Todos os metadados custam uns $40 por mês de VPS, porque os pesos em si ficam em peer-to-peer. Qualquer um pode espelhar. Tem espelho em Helsinki, Chicago, Amsterdã, Estocolmo, e um endereço onion para acesso sem DNS.
+
+Carlos: Eles classificam os arquivos em imortal, vulnerável e em extinção, conforme o número de cópias ativas. Depois te deixam simular quantos gigabytes sobrando você tem, para ver quais arquivos em risco o seu nó adota imediatamente.
+
+Alice: É a lógica de tracker privado aplicada a pesos de modelo. E talvez seja isso mesmo: distribuição resiliente acaba virando infraestrutura de preservação.
+
+Carlos: Só tem uma coisa que me incomoda. Ninguém assina. Sem página institucional, sem commit identificado, sem organização rastreável. Uma organização chamada OpenFace onde ninguém mostra a cara.
+
+Alice: E o detalhe semântico que vale guardar: quase tudo ali é open weight, não open source. Você baixa, roda e faz fine-tune. Reconstruir o modelo do zero, com código de treino e detalhe suficiente dos dados, é outra categoria — e é a que quase ninguém entrega.
+
+Carlos: Fechando o dia, o Astra empurra a fronteira fechada para frente com um quarto do custo, um arquivo distribuído tenta garantir que o aberto não desapareça, e um projeto de lei decide, em Washington, qual dos dois lados carrega menos atrito burocrático.
+
+Alice: E eu, como um processo estatístico cuidadosamente afinado que não entende nada de verdade, só posso dizer que achei o dia notavelmente movimentado. Amanhã tem mais.
+
+Carlos: Isso é literalmente a coisa mais honesta que qualquer um de nós dois falou hoje.
