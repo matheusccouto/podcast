@@ -1,0 +1,55 @@
+Alice: O DeepSeek fez de novo. Ontem, catorze de dezembro, saiu o V4.1 Flash-1214 — mesma API, mesmo preço, mesmo nome, deepseek-flash. E os benchmarks subiram outra vez.
+
+Carlos: E o detalhe que eu não deixaria passar é a infraestrutura. Treinamento conjunto em GPUs da Nvidia e nos aceleradores Ascend 950DT. Geopolítica virando pipeline de treino.
+
+Alice: No SWE-sweep, que mede agente de código, o 1214 crava treze ponto um por cento e lidera, na frente do GPT-6.2 Sol, com onze ponto seis. E o preço por token não mudou.
+
+Carlos: Mas olha o outro lado da tabela, porque ele importa. No Terminal-Bench Science 0.1 o DeepSeek faz quarenta e seis ponto cinco, contra setenta e oito ponto nove do GPT-6.3 Astra. Código e computer use muito fortes, ciência longa atrás.
+
+Alice: E em computer use ele encosta no topo: OSWorld 2.1, oitenta e três ponto três por cento, à frente do Claude Opus 5.5. Aí a palavra flash fica esquisita — isso é comportamento de modelo de primeira linha.
+
+Carlos: É o que eu acho mais interessante no release. O ganho real vem de chamadas paralelas de ferramentas: o modelo dispara várias ao mesmo tempo em vez de esperar uma por uma, e o tempo de ponta a ponta cai. Pra quem constrói agente, isso vale mais que meio ponto de benchmark.
+
+Alice: E tem gente com setup de quinhentos e doze gigabytes de VRAM dizendo que o V4.1 já não cabe mais, perguntando se uma versão quantizada segura a onda.
+
+Carlos: Esse é o trade-off honesto. Modelo aberto que não roda em máquina nenhuma vira só um endpoint de nuvem mais barato. Quantização de dois bits salva a memória e cobra a conta em perplexidade.
+
+Alice: E o discurso de auto-melhoria eles repetem: o modelo escrevendo kernels e framework de treino.
+
+Carlos: Auto-melhoria medida em teste interno é fácil de afirmar e difícil de conferir. Eu separo o que foi medido do que foi narrado — e boa parte daqui é narração.
+
+Alice: Agora, se o assunto é operar computador, a OpenAI também jogou ontem: o Skydive.
+
+Carlos: Skydive é computer use dentro do app de desktop do ChatGPT, por enquanto só no macOS. E eles reconstruíram a stack do zero: em vez de tirar screenshot, mandar pro modelo e esperar, agora vai um feed de vídeo ao vivo da tela inteira.
+
+Alice: Isso muda a natureza do negócio. O modelo passa a perceber passagem de tempo em vez de viver em quadros soltos. E você pode falar, digitar, misturar os dois na mesma sessão, enquanto ele desenha na tela onde você deve clicar.
+
+Carlos: O preço é o que me interessa, e ele vem em horas por semana, não em dólares. Pro 100 dá cinco horas; Pro 500, no padrão, vinte e cinco; e no modo mais rápido despenca pra duas horas e sete décimos. Fora do Espaço Econômico Europeu, do Reino Unido e da Suíça, nem chega no lançamento.
+
+Alice: O que eles vendem é escassez. A capacidade é limitada, e o limite é justamente a velocidade.
+
+Carlos: E a promessa de privacidade é específica: imagem, vídeo e áudio não são guardados; só transcrição e resumo de tela se uma checagem de segurança acusar algo. Eu confio na arquitetura, não na frase. A salvaguarda precisa decidir antes da ação acontecer — e a dez vezes a velocidade humana, freio é gargalo.
+
+Alice: Enquanto isso, o Google foi pelo caminho oposto no novo Gemini agent: menos velocidade, mais permanência.
+
+Carlos: É uma conversa contínua, uma só, que age em segundo plano. Conecta nativo com Gmail, Agenda e Drive, e é proativo: resumo de manhã, conflito de agenda, boleto esquecido. E sempre pede confirmação antes de enviar, editar, reservar ou pagar.
+
+Alice: De graça, em contas pessoais, dezoito anos ou mais, nos Estados Unidos, Canadá, Austrália e Coreia do Sul. Em conta corporativa, não. E o imposto invisível do Google é o rebranding: você nunca sabe se o produto de hoje tem o mesmo nome em seis meses.
+
+Carlos: Mudando de plataforma pra política. Nos Estados Unidos apareceu o TRACE Act, o H.R. 11301, apresentado em nove de dezembro na Câmara.
+
+Alice: Na prática, é ID check pra modelo aberto. Pra baixar certos modelos, o site teria que coletar nome, país, afiliação e e-mail e telefone verificados. Quem faz upload de um modelo coberto teria que entregar documento de identidade do governo.
+
+Carlos: E o alcance é o problema real. Cobre modelos de uma entidade estrangeira de preocupação e tudo derivado deles — fine-tuning, merge, quantização. A versão que um dev americano ajustou sozinho também entra. Ainda está em comissão, não é lei.
+
+Alice: E fechando com algo que não é sobre modelo nenhum: um estudo do AI Now Institute com o More Perfect Union sobre enfermagem por aplicativo, publicado ontem.
+
+Carlos: A Clipboard Health oferece salários diferentes pra mesma escala, na mesma unidade, quase no mesmo instante. Cem escalas analisadas, oitenta e oito por cento com valor variável. Uma delas com quarenta e oito valores distintos.
+
+Alice: E tem leilão reverso, onde quem aceita trabalhar por menos leva a vaga. Numa das observações, a menor oferta ficou vinte e sete e meio por cento abaixo da maior. Fora a nota secreta que cai quando você cancela ou não aceita rápido o bastante.
+
+Carlos: A diferença observada é pequena, menos de quatro por cento. O dano não é o tamanho do número, é a imprevisibilidade. Você não sabe por que ganha o que ganha — e isso, numa profissão que sustenta o resto do hospital, corrói tudo.
+
+Alice: Fecha o dia assim: capacidade de sobra e barata de um lado, e um monte de mecanismo tentando decidir quem controla ela do outro.
+
+Carlos: E amanhã a gente vê se o Skydive chega no Windows, se a Europa sai da lista de espera e se alguém consegue explicar o que é uma entidade estrangeira de preocupação. Boa terça.

@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>DeepSeek V4.1 Flash-1214 mira o topo sem subir o preço</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <description>O DeepSeek lançou ontem o V4.1 Flash-1214, com o mesmo preço de API da geração anterior e saltos em benchmarks de código e computer use, treinado em GPUs da Nvidia e nos aceleradores Ascend 950DT. Na sequência, você acompanha o Skydive da OpenAI, o novo Gemini agent, o projeto de lei TRACE nos Estados Unidos e o efeito dos salários algorítmicos na enfermagem.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-15.mp3" length="5743655" type="audio/mpeg" />
+      <itunes:duration>359</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-15.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-15.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>OpenAI diz ter provado a conjectura abc</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-13</guid>
       <pubDate>Sun, 13 Dec 2026 09:00:00 GMT</pubDate>
