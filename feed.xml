@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Beal resolvido: OpenAI derruba uma conjectura de 1993</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A OpenAI publicou hoje o preprint que prova a conjectura de Beal — e, de quebra, entrega uma nova prova do Último Teorema de Fermat, além de resolver Nagell–Ljunggren e a equação de Catalan com sinal sobre os racionais. Na sequência você acompanha o Gemini Decision 2 e sua cobrança sem token de saída, a carta aberta ao Congresso americano em defesa dos modelos de pesos abertos e o navegador Chromium que a Perplexity colocou dentro da Agent API.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-16.mp3" length="6570349" type="audio/mpeg" />
+      <itunes:duration>411</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-16.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-16.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>DeepSeek V4.1 Flash-1214 mira o topo sem subir o preço</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-15</guid>
       <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>

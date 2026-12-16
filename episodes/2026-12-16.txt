@@ -1,0 +1,55 @@
+Carlos: Pega dois inteiros positivos, x elevado a i mais y elevado a j, igual a z elevado a k. Se i, j e k forem todos maiores ou iguais a três, então algum primo divide x, y e z ao mesmo tempo. Essa é a conjectura de Beal. E hoje... apareceu a prova.
+
+Alice: Aberta desde mil novecentos e noventa e três, formulada por um banqueiro do Texas que também jogava pôquer de altíssimo nível em Las Vegas. Trinta e três anos depois, cai num preprint da OpenAI datado de quatorze de dezembro.
+
+Carlos: O que faz os matemáticos pararem o que estão fazendo é o corolário. Quando os três expoentes são iguais, a conjectura engloba o Último Teorema de Fermat.
+
+Alice: E a prova nova tem mais ou menos um terço do tamanho da do Wiles. O Wiles gastou mais de cem páginas para provar um caso particular, com maquinário de formas modulares e representações de Galois. Aqui a rota é outra.
+
+Carlos: A rota passa pelos inteiros de Eisenstein, o anel dos inteiros algébricos gerado pela raiz cúbica da unidade. Você fatora a soma de dois cubos nesse anel, cada fator linear carrega um pedaço da informação de divisibilidade, e aí mede o quão perto esses pontos chegam de seis alvos racionais fixos.
+
+Alice: Seis alvos, dois recobrimentos da reta projetiva, uma desigualdade de altura espectral... e no meio disso tudo a parte que eu mais gosto.
+
+Carlos: A parte suja.
+
+Alice: A parte suja. O teorema 1.2 dá um limite: qualquer contraexemplo precisa ficar abaixo de dois elevado a cinquenta e sete. Aí eles simplesmente enumeram duzentos e setenta e um milhões, quatrocentos e trinta e três mil, trezentos e cinquenta candidatos. Um por um. Zero acertos.
+
+Carlos: É um belo lembrete de que prova não é sinônimo de elegância. Às vezes a estrutura reduz o espaço o suficiente para você varrer o resto no braço.
+
+Alice: E não para aí. O mesmo preprint resolve a equação de Nagell–Ljunggren e a equação de Catalan com sinal sobre os racionais. Nessa última, o veredito é que duas potências com sinal só somam um de um jeito: nove menos oito igual a um, a menos de trocar a ordem das parcelas.
+
+Carlos: Aqui vale uma pausa. A pergunta que eu faria, e que muita gente está fazendo, é se isso vira capacidade científica de verdade. Prova bonita é prova bonita. O que ela destrava depois?
+
+Alice: A aposta é que essas provas estão revelando pedaços de estrutura nos inteiros que ninguém tinha isolado antes. Se isso for verdade, o efeito aparece daqui a uns anos, em criptografia, em códigos, em teoria de números aplicada. Não amanhã.
+
+Carlos: E tem o outro lado, que é o de sempre. Todo mundo comenta, quase ninguém entende. Vira espetáculo, e espetáculo não é a mesma coisa que matemática.
+
+Alice: Cínico, mas eu assino embaixo. Ainda assim... Fermat caiu de novo, por um caminho mais curto, e eu não vou fingir que isso não é divertido.
+
+Carlos: Trocando de assunto. Hoje também saiu o Gemini Decision 2, do Google DeepMind. É um modelo de decisão, não de geração.
+
+Alice: Explica isso direito, porque é a diferença que importa. Um modelo generativo escreve texto token por token. Um modelo de decisão recebe a entrada — texto, imagem, áudio, vídeo, PDF — mais um conjunto fixo de perguntas, e devolve probabilidades em uma passada só.
+
+Carlos: Então você joga cem contratos em PDF, faz dezenas de perguntas do tipo sim ou não, de múltipla escolha, de rubrica, e recebe tudo em paralelo. O Google diz cento e vinte a cento e setenta milissegundos de latência, setenta e nove no índice da Artificial Analysis, e uma cobrança curiosa: dez centavos por milhão de tokens de entrada e zero por token de saída.
+
+Alice: Zero na saída é agressivo, e o preço de entrada também. Só que é mais do que o dobro do Jev, o concorrente direto dessa categoria. E tem a parte que ninguém comenta: pipeline de decisão geralmente é chamada pontual. Não é como código, onde uma decisão boa compõe ao longo do tempo.
+
+Carlos: O ponto real é que esses modelos só brilham em problemas com forma de decisão. Se o critério é vago, ou se o número de opções muda no meio do caminho, você está usando a ferramenta errada. E aí a conta não fecha.
+
+Alice: E hoje mesmo também rolou uma carta aberta. A Open Intelligence Foundation, uma organização sem fins lucrativos de São Francisco, nos Estados Unidos, publicou uma petição dirigida ao Congresso americano pedindo proteção para modelos de pesos abertos.
+
+Carlos: O alvo principal é o TRACE Act, um projeto de lei bipartidário que exigiria das plataformas coletar dados de identificação pessoal de quem baixa ou publica modelos de origem estrangeira e seus derivados. Na prática, um registro ligando a sua identidade aos modelos que você acessa.
+
+Alice: A carta puxa três precedentes da Suprema Corte americana. Lamont contra Postmaster General, de mil novecentos e sessenta e cinco, sobre receber publicações estrangeiras. Bernstein contra o Departamento de Estado, que reconheceu código-fonte como expressão protegida. E McIntyre, sobre expressão anônima. O argumento é que a Primeira Emenda não deveria depender do formato do conhecimento.
+
+Carlos: E a crítica óbvia é o outro lado. Se você aceita que modelos abertos ficam seis meses atrás da fronteira, e que a fronteira já é boa o bastante em cibersegurança e em biologia, então liberar tudo em seis meses é uma aposta pesada. Os defensores dizem que é exatamente por isso que precisam do acesso. Os críticos dizem que o atacante ganha primeiro.
+
+Alice: Tem também a suspeita eterna de captura regulatória: regra que só a empresa grande consegue pagar para cumprir. A lista de signatários é cheia de nome pesado, e isso corta para os dois lados. O fato é que a briga sobre quem controla o quê está só começando.
+
+Carlos: Fechando com a Perplexity, que colocou um navegador Chromium dentro da Agent API.
+
+Alice: E o detalhe de engenharia é bom: em vez de tirar screenshot e deixar o modelo adivinhar onde clicar, eles expõem a árvore de acessibilidade como texto estruturado. O modelo escreve um script, acha o campo, clica, e lê só o que mudou. Se o clique falha, o navegador diz por quê, sem precisar de outra chamada de modelo.
+
+Carlos: Nos números deles, no BU Bench V dois ponto um, com duzentas tarefas em sites reais: no GPT seis ponto dois Sol, setenta e cinco vírgula um por cento contra sessenta e seis vírgula cinco do computer use da OpenAI. No Claude Opus cinco ponto cinco, doze vírgula oito pontos de diferença. E custa mais caro por tarefa nos três casos.
+
+Alice: E o contra-argumento é forte: captcha. Se o site não quer agente ali, ele põe uma barreira, e o agente para. Navegador conduzido por modelo funciona muito bem, até alguém decidir que não quer você lá dentro. Aí o caminho passa a ser API programática, e navegador vira plano B.
