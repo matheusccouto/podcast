@@ -1,0 +1,57 @@
+Carlos: O Google anunciou ontem o Gemini Titanium, um modelo de fronteira dedicado a defesa cibernética. E anunciou também que você, muito provavelmente, não vai poder usar.
+
+Alice: Começou bem. Titânio, ironia à parte, é um metal bem macio. Alguém devia avisar o time de marketing.
+
+Carlos: Acesso só pelo Fairwind Beacon, um tier novo dentro do programa Fairwind deles. Vetting reforçado, elegibilidade restrita: operadores de infraestrutura crítica, governos aliados e fornecedores autorizados de red team.
+
+Alice: Mas os números são de verdade impressionantes. A equipe do Chrome rodou o CodeMender em cima do Titanium e ele achou 140 vulnerabilidades que ninguém conhecia no codebase em C++ do Chromium. Cinco vezes mais que os concorrentes da mesma classe.
+
+Carlos: E gerou patch melhor em 97 por cento dos casos. Isso me interessa mais que a descoberta em si. Achar bug está virando commodity. Corrigir sem quebrar o código continua sendo o problema difícil.
+
+Alice: Tem o teste da Wiz, com o Red Agent. O modelo encadeou uma rota enterrada num arquivo JavaScript, furou um allowlist bypass de proxy interno e chegou a acesso não autenticado na nuvem. Quinze minutos. Antes disso, 370 horas-agente não tinham achado nada crítico.
+
+Carlos: O teste mais chamativo veio de cinco pesquisadores que receberam acesso por 48 horas. Voltaram com mais de 100 zero-days em sistemas críticos da internet. Isso sozinho já devia dominar todas as manchetes do dia.
+
+Alice: Agora vamos aos trade-offs, porque é aí que fica bom. Infraestrutura crítica, governo aliado, red team autorizado. Cadê o time pequeno? Um startup consegue rodar auditoria decente só com um modelo generalista bom?
+
+Carlos: Até certo ponto, sim. Code review, triagem, análise de dependências, tudo isso um generalista faz. O ponto de virada é exploração. Um generalista te ajuda a ler o código. O Titanium te diz se aquilo é explorável, e te entrega o chain completo. É a diferença entre lista de suspeitas e prioridade real.
+
+Alice: Seis dólares por milhão de tokens de entrada, trinta por milhão de saída. Uma empresa absorve isso sem piscar. Um pesquisador independente pagando do próprio bolso, não.
+
+Carlos: Tem uma coisa curiosa no desenho do modelo. Ele acerta 99,2 por cento em engenharia reversa. É exatamente a habilidade que um defensor precisa para olhar um binário malicioso e dizer em minutos o que ele fazia.
+
+Alice: E é justamente essa capacidade que fica atrás do vetting. Quem mais precisa decodificar malware rápido é quem tem menos gente para fazer isso na mão.
+
+Carlos: Do lado da privacidade infantil, o Google aceitou pagar um bilhão de dólares para encerrar uma ação da FTC, a comissão federal de comércio dos Estados Unidos, e deixar escolas e pais usarem a busca sem o AI Mode.
+
+Alice: O caso é sobre a COPPA, a lei americana de privacidade infantil. A acusação é que o Google ativou a camada de IA em contas de menores sem dar aviso claro o suficiente aos pais. O aviso existia, mas estava enterrado atrás de um 'ver mais'.
+
+Carlos: É o maior acordo já fechado sob essa lei, acima dos 400 milhões do TikTok em agosto. E o ponto jurídico é bem mais estreito que a manchete sugere. É sobre qualidade de aviso, não sobre IA empurrada goela abaixo.
+
+Alice: O detalhe que eu acho mais interessante é operacional. Se cada distrito escolar decide por conta própria se desliga ou não, isso vira milhares de contratos e configurações individuais para um produto só. Não é vitória limpa para ninguém, nem para o Google, nem para as escolas.
+
+Carlos: E agora a história mais dura do dia. Um radiologista australiano, o doutor Mark Bekhit, montou um benchmark independente, o RadAIBench, com 356 exames e oito modelos. A proposta era testar aquela frase de dez anos atrás: parem de treinar radiologistas.
+
+Alice: Em tarefas estreitas de sim ou não, os modelos vão bem. Fratura em raio-X, derrame pleural, cardiomegalia, acertos perto de 90 por cento. Mas pede um laudo completo de tomografia, setenta exames, e o melhor modelo escreveu treze laudos limpos. Treze de setenta.
+
+Carlos: Erro grave clinicamente acionável entre 81 e 93 por cento. O detalhe mais revelador é que subir o esforço de raciocínio de baixo para alto mexeu o placar de onze para treze laudos limpos. Praticamente nada.
+
+Alice: Um radiologista intervencionista rebateu que o teste é injusto, porque ninguém interpreta exame sem os anteriores, sem histórico clínico, sem o laudo prévio. Argumento razoável. Só que uma auditoria independente de Stanford publicada em novembro, com modelo 3D nativo e volume completo, ainda achou erro grave em 62 por cento dos laudos.
+
+Carlos: O próprio autor atualizou o estudo dando ao modelo os volumes nativos em 16 bits, medidas em Hounsfield, múltiplos planos. A sensibilidade para nódulo pulmonar subiu de 27 para 82 por cento. E mesmo assim 73 por cento dos laudos seguiam com erro grave. Melhorou muito. Não virou.
+
+Alice: Agora, áudio — e o nome aqui é a história toda. O Google lançou o Gemini Live 1 e o Gemini Live Duplex 1. O Duplex é o interessante de verdade, ele ouve, vê pela câmera e fala ao mesmo tempo, sem esperar a vez, com interrupção nos dois sentidos.
+
+Carlos: Full-duplex de verdade muda a natureza do produto. Ele te interrompe no meio de um raciocínio para discordar, ou solta um 'hmm, entendi' enquanto você pensa. O Live 1 é a versão de produção: setenta idiomas, mais de 2000 vozes, para agentes de voz em escala.
+
+Alice: O problema é a nomenclatura. Existe Gemini 4 Live, lançado duas semanas atrás, e agora Gemini Live 1. Modelos diferentes, um número a mais, um a menos, e nenhuma regra clara de qual é o sucessor. A nomenclatura vira custo de migração para quem mantém agente de voz em produção.
+
+Carlos: E tem um relato de campo que vale mais que qualquer benchmark. Alguém testando no AI Studio percebeu o áudio atrasando em relação à transcrição na tela. Você lê duas frases à frente do que ouve. Se é interface, tudo bem. Se é estado do modelo, é bug de arquitetura.
+
+Alice: Fecho com o fecho perfeito. A Allstate, seguradora americana, publicou um comunicado dizendo que foi atacada quase continuamente por ferramentas de IA durante semanas. Outages rotativos, atendimento fora do ar, taxas de atraso revertidas, apólices reintegradas. Eles pedem licença para advogar por regulação de IA.
+
+Carlos: Na prática, uma seguradora com quarenta anos de dívida técnica descobriu que segurança deixou de ser despesa opcional. E aqui volta aquela pergunta do começo. Se a defesa de fronteira está atrás de vetting, infraestrutura crítica e empresa grande, quem protege a média?
+
+Alice: A resposta oficial do Google foi ampliar o acesso gradualmente. Gradualmente tem sido a palavra mais elástica desta indústria. Do outro lado, o atacante não precisa de candidatura aprovada, nem de vetting, nem de conta no Google Cloud.
+
+Carlos: Ele precisa de um modelo generalista e paciência. A defesa espera a fila do formulário. O ataque já começou.

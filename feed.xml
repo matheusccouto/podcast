@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Gemini Titanium: defesa forte, acesso fechado</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-17</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+      <description>O Google apresentou o Gemini Titanium, modelo de fronteira para defesa cibernética que encontrou 140 vulnerabilidades inéditas no Chromium, mas só chega a parceiros vetados no novo tier Fairwind Beacon. Na sequência, você acompanha o acordo de US$ 1 bilhão com a FTC sobre IA nas escolas, o benchmark que expõe laudos de tomografia gerados por IA, os modelos Gemini Live 1 e Duplex 1 e os ataques contínuos por IA relatados pela Allstate.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-17.mp3" length="7195877" type="audio/mpeg" />
+      <itunes:duration>450</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-17.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-17.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Beal resolvido: OpenAI derruba uma conjectura de 1993</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-16</guid>
       <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
