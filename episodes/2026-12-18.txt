@@ -1,0 +1,49 @@
+Carlos: Hoje a Mistral soltou o Mistral 5 Nano e o Mistral 5 Flash de uma vez só. E o jeito como isso apareceu... diz quase tanto quanto os números.
+
+Alice: E os números são bons, Carlos. Sério. O Flash marcou quarenta ponto quatro no AA Intelligence Index — praticamente colado no DeepSeek mais recente, que ficou em quarenta ponto seis. Com menos da metade do tamanho.
+
+Carlos: Tamanho é a parte interessante aqui. O Flash tem quatrocentos e vinte e dois bilhões de parâmetros, mas só vinte e quatro bilhões ativos por token. O Nano tem noventa e cinco bilhões, com sete ativos. São sparse Mixture-of-Experts, então o custo vem só dos parâmetros que acordam a cada token.
+
+Alice: E tem o nome, né. NemoChonks. Pré-treinados em parceria com a NVIDIA, dentro da Nemotron Coalition, e depois pós-treinados pela Mistral.
+
+Carlos: Mas tem um detalhe que pesa. O pré-treinamento saiu da parceria com a NVIDIA, e a Mistral assina só o pós-treino. Isso deixa ainda menos laboratórios rodando o ciclo completo, e pelo que eu sei, nenhum deles é europeu agora.
+
+Alice: Mas repara no que isso compra na prática. O Nano caber num único Hopper GPU é enorme. Com quantização de cinco ou seis bits, roda num DGX Spark, num Strix Halo, com contexto grande. Você tem frontier defensável rodando na sua própria infraestrutura.
+
+Carlos: Com uma ressalva que eles mesmos admitem: quantização menor custa inteligência. E isso importa muito num ponto específico — o Nano vai muito bem nos benchmarks de cibersegurança defensiva. Ele empata com o modelo de topo entre os abertos, que é vinte e oito vezes maior.
+
+Alice: Isso vira algo bem concreto: varredura de segurança a cada commit. Barato, rápido, e local. E eles puxaram as taxas de recusa para o topo do mercado, com CyberSecEval 4, StrongREJECT e JailbreakBench. Trabalho ofensivo legítimo passa por um programa com KYC.
+
+Carlos: A licença é MIT modificada. Livre para usar, a menos que você esteja faturando alto com isso. É pragmático, e é o tipo de cláusula que hosters e empresas grandes vão ler com atenção antes de assinar qualquer coisa.
+
+Alice: E o preço... o Nano sai a dez centavos e meio por milhão de tokens de entrada, trinta centavos na saída. Isso é quase cem vezes mais barato que a turma do outro lado do espectro. Um dev contou que rodou uma bateria inteira de análise de dados por quarenta centavos, contra trinta e cinco dólares em modelos tipo Fable.
+
+Carlos: E teve gente usando isso em trabalho real. Um desenvolvedor jogou um RFC gigante do app dele no Flash e o modelo achou dez lacunas de lógica genuínas de cara. Vale dizer que era uma amostra pequena, e ele mesmo admite isso.
+
+Alice: O que me chama atenção é o lançamento em si. Sem blog, sem benchmark oficial no começo. Só torrent. E o Flash chegando com janela de contexto de um milhão de tokens, com tool use e entrada de imagem.
+
+Carlos: Tem um efeito de segunda ordem nisso tudo que vale olhar. Se modelos abertos bons e baratos passam a rodar em spot instances, o cálculo de assinatura mensal começa a não fechar. Eles não precisam ser melhores que o topo fechado, porque são bons o suficiente pelo preço.
+
+Alice: Agora um caso bem mais doloroso. Um time de dois em Riga, na Letônia, construindo agente de voz para pequenos negócios. O Google suspendeu o projeto inteiro do GCP deles por suspeita de violação dos termos do Gemini.
+
+Carlos: O que eles suspenderam foi o projeto inteiro, enquanto o acesso ao Gemini seguia de pé. Tudo caiu junto: Cloud Run, Firestore, Auth, Hosting, Storage, Vertex, Secret Manager. De madrugada. A suspeita era a seção dezessete, uso de saída da IA para construir produto concorrente. Eles nem sabem o que fizeram.
+
+Alice: E o lado mais cru é o negócio deles, porque quando o agente está fora do ar tem motorista parado na cancela. Foram setenta e dois minutos até voltar o essencial. Recuperaram o banco subindo o emulador do Firestore em produção. O emulador. Em produção.
+
+Carlos: Duas horas depois que o caso viralizou, um humano do Google escreveu e restaurou o projeto. Fica a lição de que guardar backup na mesma conta cobre os seus erros e deixa o provedor no controle. E o Auth, você reconstrói do zero; o que dá para recuperar são os dados.
+
+Alice: Saindo do provedor que derruba, tem o provedor que vigia. Ontem apareceu um relato de que o Opus cinco ponto cinco dispara os safeguards quando você pergunta sobre GPU Huawei local, tipo a Atlas trezentos i, com cento e noventa e dois gigas de VRAM, ou sobre rodar modelos locais.
+
+Carlos: Aparece como o flag frontier LLM, e a sessão rebaixa. Como isso não é explicado em nenhum lugar, vira comportamento opaco. Um flag documentado você contorna. Um flag invisível, você só aprende tropeçando — e no meio de trabalho de ML, isso é péssimo.
+
+Alice: E tem o lado de negócios: gente que pagou o ano inteiro antecipado, viu o acesso de API sair do plano mensal, viu os thinking tokens sumirem... e agora o modelo recusa um script de diagnóstico que o cliente pediu. É bastante bait and switch em sequência.
+
+Carlos: Última hoje, e vem de Bruxelas. A Comissão Europeia multou a TikTok em um bilhão e novecentos milhões de euros, cerca de dois bilhões de dólares, por design viciante. É a maior multa do DSA, a Lei de Serviços Digitais, até agora.
+
+Alice: E junto veio a ordem de desligar o scroll infinito, tirar o autoplay por padrão, reduzir notificações e trazer proteções específicas para menores, com pausas obrigatórias e bloqueio de acesso noturno. O dado que sustentou tudo isso é que quinze por cento dos menores passa quatro horas por dia na plataforma.
+
+Carlos: A TikTok discorda e vai recorrer. E aqui eu fico com a crítica chata: o design viciante nunca foi definido de forma operacional. Se o critério é o produto ser bom demais em entregar o que a pessoa quer, qualquer plataforma se encaixa — Reels, Shorts, for you de qualquer coisa.
+
+Alice: Ainda assim, algo tem que ser feito. E se o Nano roda defesa cibernética frontier num único GPU por trinta centavos a cada milhão de tokens... talvez o caminho não seja pedir porra nenhuma pros provedores, e sim rodar a sua própria infraestrutura.
+
+Carlos: Eu diria isso quase como um argumento moral, vindo de você. A soberania virou item de orçamento. Bom dia, e amanhã a gente continua.

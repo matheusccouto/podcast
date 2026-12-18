@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Mistral 5 Nano e Flash: os NemoChonks batem no frontier aberto</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A Mistral liberou hoje o Mistral 5 Nano e Flash, modelos open-weight feitos com a NVIDIA que colocam o Flash praticamente no nível do DeepSeek mais recente por uma fração do tamanho e do preço — com um detalhe importante: eles foram pré-treinados em parceria e só pós-treinados pela Mistral. Na sequência: a suspensão de um projeto inteiro no Google Cloud por suspeita de violação dos termos do Gemini, os bloqueios do Opus 5.5 em perguntas sobre GPUs locais, e a multa recorde de 1,9 bilhão de euros aplicada à TikTok na Europa.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-18.mp3" length="6342262" type="audio/mpeg" />
+      <itunes:duration>396</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-18.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-18.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Gemini Titanium: defesa forte, acesso fechado</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-17</guid>
       <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
