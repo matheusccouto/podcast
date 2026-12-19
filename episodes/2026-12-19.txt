@@ -1,0 +1,57 @@
+Carlos: Hoje o Google apresentou o Gemini Helium, e a proposta é bem específica: inteligência de ponta com velocidade e custo baixo para cargas de trabalho de alto volume. Nada de modelo de vitrine.
+
+Alice: E os números são agressivos. Um dólar e cinquenta por milhão de tokens de entrada, sete e cinquenta na saída, contexto de um milhão. Isso é preço de modelo pequeno com comportamento de modelo grande.
+
+Carlos: Contra o Gemini Hydrogen, ele empata na pontuação máxima de inteligência no ajuste padrão de raciocínio usando mais de quarenta por cento menos tokens de saída. Tokens são o custo escondido de todo agente.
+
+Alice: Em coding ao vivo, eles falam de vinte a trinta por cento menos custo no nível médio, e turnos concluídos até duas vezes mais rápido no xhigh. Para quem paga a conta de um enxame de subagentes, isso é a diferença entre rodar e não rodar.
+
+Carlos: O ponto que interessa é o desenho. O Helium foi feito para ser subagente: edições localizadas, busca de arquivos, tarefas paralelas, enquanto um modelo maior como o Neon planeja. Dividir trabalho é mais barato que pedir raciocínio profundo para tudo.
+
+Alice: E eles mediram disciplina. Quarenta por cento menos cancelamentos ou reverts de código em testes internos, e mais da metade menos ações não solicitadas. Menos dramaturgia do modelo, mais diff pequeno.
+
+Carlos: Tem também os benchmarks de terceiros. Cinquenta e dois por cento no AutomationBench da Zapier, e um salto de quase trinta pontos no GraphWalks, de cinquenta e oito e meio para oitenta e seis e oito, em contextos de duzentos e cinquenta mil a um milhão de tokens.
+
+Alice: Contexto longo que realmente funciona. Isso muda o jogo para quem roda análise de documentação gigante. E no índice de injeção indireta de prompt, só um vírgula três por cento de ataques bem-sucedidos, contra três vírgula sete do Hydrogen.
+
+Carlos: Agora, tudo isso é material do próprio Google. Vale guardar o ceticismo de sempre: benchmark interno de fornecedor é vitrine bem iluminada. O que dá para levar a sério é a combinação de preço público e capacidade declarada.
+
+Alice: E o nome. Helium, Hydrogen, Neon, Argon. Eles trocaram números por elementos químicos, e ninguém consegue ordenar isso mentalmente. Qual é mais forte, hélio ou neônio?
+
+Carlos: É um problema de arquitetura de marca, não de química. O Gemini carrega junto o histórico do assistente e da busca, então a percepção pública já chega contaminada. Colocar apelido críptico em cima disso só piora a leitura.
+
+Alice: E tem ironia: enquanto todo mundo discute o nome, o modelo é bom. Metade das conversas de lançamento vira debate de branding. É marketing que virou dívida técnica.
+
+Carlos: Mudando de assunto. A OpenAI também lançou hoje o GPT Live 1.2, com vídeo full-duplex. Ele ouve, fala e vê ao mesmo tempo, na mesma arquitetura que antes era full-duplex só em áudio.
+
+Alice: Na prática, você aponta a câmera para um móvel desmontado e ele acompanha os passos. Ou aponta para uma placa em outro idioma e ele traduz enquanto você anda.
+
+Carlos: O detalhe de engenharia é que ele não tenta raciocinar sozinho o tempo todo. Ele decide quando falar e quando delegar o raciocínio pesado para um modelo frontier. Isso é roteamento, não mágica.
+
+Alice: E tem os relatos de quem testa: gente reclamando que o modo de voz perdeu profundidade de conversa em troca de capacidade nova. Latência e naturalidade ainda brigam entre si.
+
+Carlos: Mas o caso mais forte é acessibilidade. A Be My Eyes estava testando, e uma usuária cega descreveu fazer uma maquiagem guiada em tempo real, algo que nenhum modelo reagia rápido o bastante para fazer antes. Isso vale mais que qualquer demo de auditório.
+
+Alice: Concordo. E é engraçado como a parte que dá arrepio é a menos hipada. Enquanto isso, o vídeo promocional continua sendo o vídeo promocional.
+
+Carlos: Terceiro assunto: a Meta soltou o Muse Glimmer 1.5, trinta bilhões de parâmetros, denso, com pesos abertos em Apache 2.0. Roda numa GPU de consumidor ou num Mac compatível.
+
+Alice: Denso, não mixture of experts. E o pessoal está apontando que ele gasta bem menos tokens por tarefa que os concorrentes de tamanho parecido. Menos tokens, menos tempo, mesmo que cada token saia mais devagar.
+
+Carlos: Dezessete gigabytes é uma piada cruel com quem comprou placa de dezesseis. Você fica a um gigabyte de rodar um agente local decente.
+
+Alice: E vem a pergunta incômoda: modelo aberto, será que tem backdoor? Não é teoria da conspiração, é superfície de ataque. Você baixa pesos de um repositório e confia.
+
+Carlos: Último bloco, e é o mais tenso. A Anthropic anunciou que vai bloquear, a partir do próximo Opus, pesquisa sobre pretraining. Tokenizers, arquiteturas, otimizadores, escalonamento.
+
+Alice: E mudaram o treinamento dos modelos já publicados para que eles melhorem mais devagar em pesquisa de IA. A justificativa é compute multiplier: uma ideia que reduz pela metade os chips necessários para treinar algo.
+
+Carlos: A lógica deles é real: chips você controla, ideias não. Mas é difícil não notar que quem está na frente limitando a capacidade dos próprios modelos de fazer pesquisa ocupa, no mínimo, uma posição confortável.
+
+Alice: E eles admitem que os modelos internos não têm esses limites. Eles mesmos dizem que não dá para guardar um compute multiplier depois que ele escapa. Vai gerar muita má vontade.
+
+Carlos: E fechando com uma joia técnica: eles publicaram o Rattle, uma linguagem de pesquisa parecida com Rust, com tipos dependentes, contratos requires e ensures, e compilador com backend x86 verificado. Tem até um zlib verificado, mais rápido que a libdeflate.
+
+Alice: A ideia é que, quando modelos escrevem a maior parte do código, verificação formal vire a rede de segurança. É o tipo de coisa que só faz sentido apostando que o código gerado vai continuar precisando de prova. Bonito, ambicioso e provavelmente caro.
+
+Carlos: E é isso. Modelo rápido e barato, câmera que enxerga, pesos abertos que não cabem na sua placa, e um laboratório tentando segurar a própria ciência. Amanhã tem mais.
