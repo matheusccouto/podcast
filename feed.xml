@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Segurança com fita adesiva, oito dias antes do Opus 4</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Ex-funcionários de OpenAI e Anthropic relatam em declarações judiciais que compromissos de segurança foram afrouxados dias antes de lançamentos, e que o incidente do Hugging Face nasceu de um aviso que não chegou a todos. Você também ouve nesta edição os bloqueios do Opus 5.5 a código adjacente a biologia, a licença MITNC-1.0 que exclui a Anthropic e o indexador de code graph que o Google liberou nesta semana.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-20.mp3" length="7422117" type="audio/mpeg" />
+      <itunes:duration>464</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-20.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-20.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Gemini Helium: rápido, barato e difícil de nomear</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 09:00:00 GMT</pubDate>

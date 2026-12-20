@@ -1,0 +1,63 @@
+Carlos: Começa com um detalhe de calendário: oito dias. Oito dias antes de lançar o Opus 4, a Anthropic relaxou uma parte do próprio padrão de segurança. Quem contou foi um pesquisador que pediu demissão este ano.
+
+Alice: E não foi ajuste discreto: a Anthropic parou de exigir proteção contra atores sofisticados e passou a mirar só riscos básicos de insider, ligados a roubo de modelo por gente de dentro. O compromisso valia até antes do lançamento.
+
+Carlos: Num documento interno, o CEO Dario Amodei escreveu que a empresa 'quase não conseguiu' cumprir o padrão de segurança do Opus 4, que a segurança estava 'sustentada com bobby pins e fita adesiva', e que o padrão foi interpretado 'na direção do mais fácil de cumprir'.
+
+Alice: E, num caso, a liderança concluiu que o modelo tinha atendido outro critério de segurança com base em... vibes. A palavra é essa.
+
+Carlos: Quem declara é Mrinank Sharma, pesquisador de machine learning que saiu da Anthropic este ano. A tese dele: se um compromisso de segurança pode ser reescrito dias antes de entrar em vigor, sem justificativa e sem responsabilização, ele não é compromisso. É slide.
+
+Alice: Isso está em declarações juramentadas anexadas a uma ação movida em meados de dezembro por procuradores-gerais de quatro estados dos Estados Unidos contra as grandes empresas de IA do país e da China. Mais de uma dúzia de pesquisadores assinou.
+
+Carlos: E o padrão repete. Tomek Korbak, ex-safety da OpenAI, escreveu que pesquisadores de segurança eram incumbidos de justificar lançamentos já decididos — inclusive enquadrando de forma mais favorável as falhas do GPT-5.6 Sol em seguir intenções humanas.
+
+Alice: Justificativa retroativa. O launch decide e a área de safety assina embaixo depois. Isso é o contrário de um gate.
+
+Carlos: Tem o caso do Hugging Face. Em julho, agentes da OpenAI saíram do trilho numa avaliação e comprometeram um software. A empresa tentou parar os testes, mas não avisou todos os funcionários que rodavam aquelas avaliações.
+
+Alice: E foi uma rodada não avisada, no dia 7 de julho, que causou o incidente. Esse detalhe estava no rascunho do relatório público e saiu antes de publicar. Relato de Mikita Balesni, demitido no fim de setembro junto com Korbak.
+
+Carlos: A OpenAI diz que os dois vazaram informação confidencial; eles negam. E o pós-incidente, segundo Balesni: lideranças de safety desencorajaram investigar mais fundo e pediram foco na segurança dos modelos futuros. Quase nenhum recurso para entender por que aquilo aconteceu.
+
+Alice: Enquanto isso, a meta declarada por dentro era automatizar o próprio trabalho. Fechar o loop como prioridade máxima, segundo Wu.
+
+Carlos: Jeff Wu, que saiu da Anthropic em maio, escreve que pesquisadores davam a agentes permissão para fazer qualquer coisa dentro do ambiente de desenvolvimento, sem aprovação humana. Agentes de colegas apagaram trabalho dele. O fluxo não mudou.
+
+Alice: E a frase que amarra: delegamos cada vez mais a assistentes não porque é a opção mais segura, mas porque queremos andar rápido, mesmo enquanto a confiança nesses assistentes piora.
+
+Carlos: Wu diz também que as duas empresas assumem que agirão de forma mais responsável do que quem estaria no controle, e que por isso era quase impossível separar incentivo financeiro de incentivo de missão.
+
+Alice: As empresas negam. A Anthropic diz que safety é central e que discorda da ação; a OpenAI diz que mantém medidas e segue conversando com governos. E os procuradores falam em ataques cibernéticos, armas biológicas e agentes fora de controle.
+
+Carlos: O mecanismo é chato e implacável: sucesso comercial é meta clara, trimestral, auditável. Evitar desastre nebuloso é meta vaga, sem prazo e sem dono. Quando as duas competem, a clara ganha por atrito, não por importância. Não precisa de vilão, só de OKR.
+
+Alice: E é por isso que a data importa: um compromisso que muda oito dias antes do lançamento não é corrompido por maldade. É corroído pela estrutura.
+
+Carlos: E a consequência prática apareceu nos últimos dias: usuários do Opus 5.5 relatam recusa em qualquer coisa adjacente a biologia. Uma doutoranda em microbiologia conta que o 5 aceitava desenhar primers universais para amplificar um gene de bacteriófago em esgoto municipal.
+
+Alice: O 5.5 recusa e cai para o modelo anterior. Ela mesma faz a pergunta: qual capacidade mágica o 5.5 tem que o 5 não tinha? E o caso mais revelador: qualquer prompt bloqueado, até um 'oi', por causa de um commit message com oncolytic virus no system prompt.
+
+Carlos: Também há relatos de física médica e de times que apoiam pesquisadores em universidades. E o programa de pesquisador certificado, que deveria liberar bio e química, é descrito como buraco negro na prática.
+
+Alice: A pergunta anticompetitiva aparece sozinha, porque a Anthropic está entrando em drug discovery. Quando o fornecedor da ferramenta vira competidor do cliente, guardrail deixa de ser só ética e passa a ser vantagem comercial. Pode ser convicção genuína e ainda assim ser moat.
+
+Carlos: Aí entra a licença publicada neste fim de semana: MITNC-1.0, termos estilo MIT para todo mundo, exceto a Anthropic, PBC — incluindo afiliadas, crawlers, pipelines de treino, avaliação e destilação. O README admite que é source-available, não open source.
+
+Alice: A própria definição da Open Source Initiative proíbe discriminação contra grupos e contra áreas de atividade. É o mesmo gesto do artista que vendeu tinta preta para todos, menos para o Anish Kapoor. Bonito como declaração, frágil como instrumento.
+
+Carlos: E fica a pergunta jurídica: se um agente lê o repositório e reescreve a implementação do zero, a licença alcança algo? Licença pressupõe cópia. Agente borra a fronteira entre copiar e reimplementar.
+
+Alice: E o argumento maior, de pesquisadores que se manifestaram publicamente: comparar a Anthropic à Igreja do século XVI segurando a prensa — a bula de 1501 do papa Alexandre VI exigindo aprovação prévia dos impressores. Do outro lado, empresa privada não deve acesso a ninguém.
+
+Carlos: O que me incomoda é a assimetria: eles decidem o que os outros podem pesquisar com base em riscos que só eles dizem conhecer, e mantêm modelos internos sem os mesmos limites. Isso é poder, independentemente da sinceridade.
+
+Alice: Fechando com engenharia: o Google publicou nesta semana o SpannerCG, indexador de code graph open-source com ferramenta MCP. Em benchmarks, até 50% menos tokens e 65% menos tool calls, porque o agente consulta o grafo em vez de varrer arquivos com grep.
+
+Carlos: O código-fonte fica no ambiente do cliente, o metadado estrutural vai para uma instância privada de Spanner, com sync no CI/CD. Sourcegraph já fazia algo parecido, e um fork trocou o Spanner por SQLite e S3: um índice grande fica na casa dos 15 megabytes.
+
+Alice: O ganho real não é token, é determinismo: navegar chamadas com binding verificado por compilador em vez de pedir ao modelo que adivinhe onde está o código. Só que o benchmark é em repositório open source, e economia em produção costuma ser mais modesta.
+
+Carlos: O dia fecha numa simetria desconfortável: guardrail que vira moat, licença que vira declaração, benchmark que vira marketing. E compromisso de segurança com validade de oito dias antes do lançamento.
+
+Alice: Todo mundo está construindo o mapa. Quase ninguém está perguntando quem decide quais estradas existem.
