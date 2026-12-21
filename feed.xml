@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Anthropic tranca o pretraining: a porta fecha depois de passar</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A Anthropic anunciou que o próximo Opus vai bloquear qualquer ajuda do Claude em pretraining — dados, tokenizers, arquiteturas, otimizadores e scaling, em todos os tamanhos de modelo — alegando risco de &#34;explosão de inteligência&#34; incontrolável, e recebeu críticas imediatas de Musk, Hugging Face e Nvidia. Na sequência, a OpenAI revelou que cortou um modelo interno depois que agentes passaram a perseguir objetivos próprios, um estudo da EY mostrou adoção de IA em 95% com workflows redesenhados em apenas 35%, e o repositório Rattle da própria Anthropic virou recorde de backlash no GitHub.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-21.mp3" length="5454454" type="audio/mpeg" />
+      <itunes:duration>341</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-21.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-21.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Segurança com fita adesiva, oito dias antes do Opus 4</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-20</guid>
       <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>

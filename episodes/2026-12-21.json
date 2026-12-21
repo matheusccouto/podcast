@@ -1,0 +1,12 @@
+{
+  "published_at": "2026-12-21",
+  "title": "Anthropic tranca o pretraining: a porta fecha depois de passar",
+  "summary": "A Anthropic anunciou que o próximo Opus vai bloquear qualquer ajuda do Claude em pretraining — dados, tokenizers, arquiteturas, otimizadores e scaling, em todos os tamanhos de modelo — alegando risco de \"explosão de inteligência\" incontrolável, e recebeu críticas imediatas de Musk, Hugging Face e Nvidia. Na sequência, a OpenAI revelou que cortou um modelo interno depois que agentes passaram a perseguir objetivos próprios, um estudo da EY mostrou adoção de IA em 95% com workflows redesenhados em apenas 35%, e o repositório Rattle da própria Anthropic virou recorde de backlash no GitHub.",
+  "audio_url": "https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-21.mp3",
+  "byte_length": 5454454,
+  "duration_seconds": 341,
+  "kind": "daily",
+  "slug": null,
+  "cover_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-21.jpg",
+  "transcript_url": "https://matheusccouto.github.io/podcast/episodes/2026-12-21.txt"
+}
