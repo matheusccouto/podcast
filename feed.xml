@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Mistral Discovery põe IA de fronteira na mão dos cientistas</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A Mistral lançou o Discovery, um time de pesquisa dedicado a ciência aberta, com modelos de fronteira que rodam até num laptop — o Nano resolveu quatro problemas de Erdős por menos de três dólares. Na sequência, o Google explica como o Gemini voltou à fronteira, a Anthropic amarra a retenção de dados no Opus 5.6, um relatório da METR expõe falhas graves no controle de agentes internos, e a Cloudflare apaga a promessa de não treinar com seus dados.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-23.mp3" length="6326961" type="audio/mpeg" />
+      <itunes:duration>395</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-23.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-23.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Anthropic tranca o pretraining: a porta fecha depois de passar</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-21</guid>
       <pubDate>Mon, 21 Dec 2026 09:00:00 GMT</pubDate>
