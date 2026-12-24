@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Neutrino-2: raciocínio de 26B em 4,8 GB</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A Fermion Research liberou o Neutrino-2, um modelo de raciocínio de 26,4 bilhões de parâmetros comprimido para 4,8 GB: ele retém 98,8% da acurácia da release oficial de 19,5 GB e chega a mais de 100 tokens por segundo num MacBook Air fanless, mas o kernel fica fechado e a licença exclui boa parte das startups em estágio inicial. Também hoje: a Anthropic retirou a garantia de JSON estruturado no Claude 5.6 e passou a cobrar pelas respostas que quebram, a Z.ai liberou os pesos do GLM-5.4, um teste A/B mediu estilo de trabalho entre o Gemini 4 Neon e o Opus 5.5, e a OpenAI reconhece falsos positivos nos guardrails de segurança mesmo com o Daybreak ligado.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-24.mp3" length="8229257" type="audio/mpeg" />
+      <itunes:duration>514</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-24.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-24.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Mistral Discovery põe IA de fronteira na mão dos cientistas</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-23</guid>
       <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>

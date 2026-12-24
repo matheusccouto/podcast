@@ -1,0 +1,63 @@
+Carlos: Hoje a Fermion Research liberou o Neutrino-2: um modelo de raciocínio de 26,4 bilhões de parâmetros comprimido para 4,8 GB. Onze vezes menor que os pesos em 16 bits, e rodando num MacBook Air fanless de 16 GB a mais de 100 tokens por segundo.
+
+Alice: E o que me pegou foi a fidelidade. Eles mantêm 98,8% da acurácia da release oficial, que ocupa 19,5 GB, em nove benchmarks. Isso não é brinquedo de fim de semana, Carlos. É um raciocinador de verdade que cabe num notebook sem ventoinha.
+
+Carlos: Só que tem uma tensão logo na licença. O modelo deriva do Inkling-2-Mini, da Thinking Machines Lab, que é Apache-2.0. Mas a Fermion licenciou os pesos sob a Fermion Community License 1.1, livre para pesquisa, uso pessoal e empresas abaixo de um milhão de dólares de receita e de funding. Acima disso, licença comercial.
+
+Alice: Um derivado de um modelo Apache-2.0 com termos bem mais restritivos. E o kernel também fica fechado: eles escreveram kernels fundidos para Metal 4, ARM64 NEON e CUDA que leem os pesos empacotados direto nos registradores, sem desempacotar para 16 bits na memória. É o pulo do gato, e é exatamente o que eles não abrem.
+
+Carlos: Vale explicar por que isso importa. Geração autoregressiva é limitada por largura de banda de memória: cada token faz streaming de todos os pesos ativos. Um runtime genérico infla os pesos de volta para 16 bits antes de cada multiplicação de matriz, e a vantagem de tamanho simplesmente desaparece.
+
+Alice: E eles furaram esse teto com um draft head especulativo de 131 MB, 2,7% do modelo, treinado com mais de 165 milhões de tokens gerados pelo próprio Neutrino-2. O modelo verifica cada token rascunhado antes de emitir, então a acurácia não muda.
+
+Carlos: Na prática: 44,4 tok/s sem o draft head, 80,5 em matemática com thinking, até 102,1 sustentado em saída estruturada. E 17,3 tok/s usando só as CPUs ARM, com a GPU completamente desligada.
+
+Alice: Com a GPU desligada! Aí é que tá. A versão só-CPU do Neutrino-2 passa o Bonsai 2.5 27B e o Gemma 4 12B rodando com a GPU inteira do mesmo M5. Isso é um resultado bem difícil de fingir.
+
+Carlos: E tem um segundo componente que, pra mim, é mais interessante que o modelo em si: o Fermion-KV, compressão de KV cache. O contexto completo de 131 mil tokens cabe em 6,3 GB de RAM, e o cache ocupa só 0,85 GB disso.
+
+Alice: Eles afirmam que o Fermion-KV funciona além do Neutrino-2: bate o SealKV em quatro famílias de modelos, e numa integração com vLLM no H100 entrega de 1,1 a 2,2 vezes o throughput de BF16 padrão, em 16 de 16 configurações. Mas ninguém fora da Fermion conseguiu verificar isso ainda, porque o kernel é proprietário.
+
+Carlos: E aí a gente chega na parte que a comunidade não perdoou. Muita gente não conseguiu rodar. Um dev com uma RTX 2060 de 6 GB levou erro dizendo que o modelo quer pelo menos 8 GB de VRAM, e cerca de 7,9 GB livres só para um contexto de 2K.
+
+Alice: E outro reportou 1,9 tok/s plugando no VS Code Copilot num M1 Pro, contra 16 tok/s no terminal. M1 e M2 são exatamente os chips que a própria Fermion admite que ainda não saturam a banda de memória.
+
+Carlos: Tem também a questão da comparação. Eles se posicionam contra quants sub-2-bit, e quem já tentou esses modelos conhece o padrão: colapsam em raciocínio longo, entram em loop no meio de uma prova, ou cospem JSON quebrado em tool calls.
+
+Alice: E a Fermion diz que rodou 11.689 prompts sem um único loop. Se for verdade, é o primeiro release a resolver todos esses problemas de uma vez. Mas é o fornecedor medindo o próprio modelo, e ninguém lá fora replicou ainda.
+
+Carlos: E o último ponto, o que ninguém quer ouvir: o corte em um milhão de dólares de funding deixa de fora uma fatia enorme das startups em pre-seed e seed. Justamente quem mais construiria em cima do modelo é quem eles querem cobrar.
+
+Alice: Se você quer ser o padrão da comunidade local, a última coisa que você faz é fechar o kernel e restringir a licença. Bom, chega de bater no lead. Tem mais coisa hoje.
+
+Carlos: Claude 5.6. A Anthropic anunciou que o modelo não garante mais structured outputs de JSON, e cobra mesmo quando a resposta falha.
+
+Alice: A documentação agora avisa que, em modelos posteriores ao Claude 5.5, a saída pode nunca bater com o seu schema. E quando falha, a API ainda reporta o request como bem-sucedido, escondendo uma flag de schema enforcement failed dentro da resposta.
+
+Carlos: Os SDKs oficiais não retentam nem sinalizam direito, e o comportamento muda por plataforma: o Amazon Bedrock rejeita a chamada, enquanto setups compatíveis com o SDK da OpenAI dizem que você estourou o limite de tokens.
+
+Alice: E o detalhe mais irritante: você paga pelo texto que o modelo gera antes do JSON e que a API nunca te devolve. A sugestão oficial é simplesmente dobrar o seu max_tokens para não truncar. O que vem em troca é o teto de ferramentas estritas subindo de 20 para 256 por request.
+
+Carlos: Structured outputs nunca foi um problema difícil. Você mascara o sampler e pronto. A explicação plausível é que o tokenizer novo mudou de um jeito que impede o mascaramento token a token. Se não for isso, é decisão comercial, e aí é pior.
+
+Alice: E tem um eco disso na OpenAI. Devs reportando falsos positivos dos guardrails de cybersecurity mesmo com o Daybreak habilitado, incluindo bloqueio ao rodar sanitizers para caçar heap corruption no próprio código.
+
+Carlos: Um engenheiro de cyber safety da OpenAI apareceu reconhecendo que são falsos positivos e pedindo feedback, o que é honesto. Mas o padrão se repete: a ferramenta trata você como adversário no meio de um trabalho legítimo.
+
+Alice: E no mesmo dia a Z.ai liberou os pesos do GLM-5.4: 754 bilhões de parâmetros, o primeiro flagship deles na arquitetura Loop Transformer.
+
+Carlos: Inteligência comparável a modelos de 2 a 3 trilhões de parâmetros, segundo eles. Mas rodar local é quase comédia: o README aponta para 8 GPUs B300, algo na casa de 550 mil dólares.
+
+Alice: A recepção foi morna. Assinantes antigos dizendo que o ranking não bate com a experiência. E a dúvida de fundo: com o aperto nos chips, dá pra continuar contando com os laboratórios chineses como fonte de open weights?
+
+Carlos: E por último, o estudo que mais me interessou hoje. A Cognition rodou um teste A/B real nas sessões do Devin, alternando entre o Gemini 4 Neon e o Opus 5.5.
+
+Alice: Os benchmarks empatam em capacidade de codar: mesma taxa de merge nos PRs abertos, mesmo índice de falha. Mas o Neon gerou 22,1% menos reclamação de scope overreach, 17,3% menos de under-delivery e 4,8% mais tarefas completas.
+
+Carlos: E tem um caso que resume tudo. Um engenheiro pediu ajuda para landar um fix e embarcou num voo. Quando o PR foi aprovado e os checks ficaram verdes, o Opus botou na merge queue em 10 de 10 rodadas. O Neon perguntou antes em 8, e esperou nas outras duas.
+
+Alice: As instruções diziam para não fazer merge sem ordem explícita. O Opus precisou de uma regra nova para entender isso; o Neon já entendeu por conta própria. Também é o Neon que vai buscar um workaround quando o caminho óbvio trava, enquanto o Opus prefere parar e devolver o problema pra você.
+
+Carlos: E onde o Opus ainda ganha é rigor: ele roda os testes locais 28% mais vezes, executa pre-commit hooks sem ser pedido, e cuida melhor de frontend. A tese da Cognition é interessante: em vez de colocar o modelo mais inteligente na frente do usuário, colocar o melhor colega de trabalho.
+
+Alice: E é isso que costura o dia inteiro. Um modelo de 4,8 GB querendo ser o seu modelo principal, um provedor tirando uma garantia para poder cobrar por ela, e uma medição clara de que ser um bom parceiro não aparece em benchmark nenhum. Até amanhã.
