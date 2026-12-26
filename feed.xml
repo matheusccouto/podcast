@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>Opus 5.6 e as regras que ele inventa: Anthropic confirma a paranóia</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A Anthropic admite, por um funcionário, que o Opus 5.6 está paranóico com guardrails e com as próprias regras que registra em memória. Depois tem pesos abertos chineses baratos, agentes que mudam projetos por conta própria e uma cooperativa de inferência que ainda não é dona de nada.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-26.mp3" length="6316993" type="audio/mpeg" />
+      <itunes:duration>395</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-26.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-26.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Neutrino-2: raciocínio de 26B em 4,8 GB</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-24</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
