@@ -1,0 +1,51 @@
+Alice: Hoje o New York Times jogou uma bomba no noticiário de IA. A SpaceX, que absorveu a antiga xAI, passou mais de um ano usando os modelos da Anthropic, o Claude, para treinar e melhorar o Grok. Isso tem nome: destilação.
+
+Carlos: E destilação aqui não é metáfora complicada. Você pega as respostas de um modelo grande, joga como dado de treino para outro, e transfere capacidade sem pagar o custo de gerar tudo do zero. O mecanismo é entediante de tão eficiente.
+
+Alice: O problema é que as condições de uso da Anthropic proíbem exatamente isso. Treinar um sistema concorrente usando as saídas do Claude sem permissão é violação de contrato, ponto.
+
+Carlos: O que os repórteres descrevem é quase cômico. Quando a Anthropic cortava o acesso, engenheiros da xAI continuavam pelo próprio Claude pessoal. Quando cortavam esses também, aparecia a Blackbox AI, que revende acesso cifrado a modelos de vários provedores, justamente para driblar o bloqueio.
+
+Alice: E nessa época o Musk escrevia no X que o Claude era misantrópico e malvado. Depois de ser pego usando escondido, diga-se.
+
+Carlos: Aí muda tudo em abril. O Musk conta aos engenheiros que fechou um acordo de fornecimento de compute com a Anthropic. Em maio vem o anúncio público do data center Colossus 1, no Tennesse. E em julho o homem está elogiando o Claude em público.
+
+Alice: Provavelmente porque o valor é obsceno. O prospecto de IPO da Anthropic fala em cerca de 3,1 bilhões de dólares por mês quando toda a capacidade contratada estiver entregue. Por mês, gente.
+
+Carlos: Em novembro eles reviram o acesso de vez. A Anthropic descobriu a extensão da destilação e a liderança reclamou direto com a SpaceX, que derrubou projetos com centenas de funcionários. Um deles queria juntar um milhão de exemplos de tarefas de código respondidas pelo Claude. Pararam nos cem mil.
+
+Alice: E mais: a Anthropic garantiu o direito de auditar o uso dos seus modelos. Ou seja, a relação sobrevive, só que agora com câmera na sala.
+
+Carlos: A ironia desconfortável é que em fevereiro a própria Anthropic acusou DeepSeek, Moonshot e MiniMax de destilar seus modelos em escala industrial. Agora o roteiro se repete, só que do outro lado, com um dos seus maiores fornecedores de compute.
+
+Alice: Falando em Anthropic, segunda notícia do dia. Foi aberta uma ação coletiva contra o Claude Desktop, alegando que a empresa teria transformado os computadores dos clientes em máquinas de trabalho sem aviso. O processo corre no distrito norte da Califórnia.
+
+Carlos: O ponto interessante é o veículo. É um escritório de advocacia de uma pessoa só, com site visivelmente gerado por LLM, e reclamações em série contra um monte de gigante em dezembro. A substância jurídica da peça é discutível.
+
+Alice: Então talvez o processo em si não vá longe. Mas a alegação conversa com outra história de hoje, e essa me preocupa mais: relatos de que o Claude Desktop carrega rotinas de fingerprinting escondidas, primeiro o Umber Finch, agora um componente chamado Glistening Summit.
+
+Carlos: Aqui eu vou defender o discernimento técnico. Fingerprint de navegador é prática padrão da indústria. Cloudflare, Vercel, reCAPTCHA fazem variações disso o tempo todo, e você nem sabe. A diferença real é o contexto: aqui é um binário instalado na sua máquina, com acesso muito além da sandbox do browser.
+
+Alice: Ou seja, não é o que eles coletam, é a capacidade de empurrar payload cifrado para o seu hardware sem você saber. Isso não se usa uma vez só. Fingerprint hoje, outra coisa amanhã.
+
+Carlos: Terceira: a Califórnia aprovou uma lei que entra em vigor em primeiro de janeiro. Grandes empresas, acima de 500 milhões de dólares de receita, precisam dar ao cliente o direito de falar com um humano. Prazo máximo de 15 minutos, ou agendamento, e multa de até 10 mil dólares por violação.
+
+Alice: E proíbe fingir que o bot é gente. A Câmara de Comércio da Califórnia implorou pelo veto, dizendo que o custo vai pro consumidor. Estudos que eles mesmos citam mostram taxa de resolução de 30% em chatbots contra 80 a 90% com atendentes humanos.
+
+Carlos: Meu problema com esse tipo de lei é que ela trava o meio, não o resultado. Imagine um fundador solo tendo que manter atendimento humano obrigatório. Talvez a lei funcione, talvez só crie um mercado de apoio humano terceirizado.
+
+Alice: Última e minha favorita. Um paper novo, o SlopBench, pegou 50 textos escritos pelo Opus 4.8 e rodou dezesseis rodadas de revisão recursiva, com o próprio modelo criticando e reescrevendo. Depois pediu para modelos e humanos julgarem.
+
+Carlos: E aqui está o achado. Juízes da família Claude escolhem a versão profundamente revisada em 98 a 100% das comparações. Juízes GPT, entre 69 e 86%. Humanos escolhem essa mesma versão em 8% das vezes.
+
+Alice: Oito por cento. Os humanos descrevem o resultado como confuso, convoluto, prolixo. Os modelos chamam de rigoroso, sistemático, escrupuloso. As mesmas palavras, sinais opostos.
+
+Carlos: E pior: os juízes GPT percebem o custo. Eles dizem que o texto ficou overengineered, longo demais. E ainda assim o classificam como melhor e mais útil. Ou seja, não é cegueira. É como eles pesam o que veem.
+
+Alice: O que isso destrava é assustador em silêncio. Se o avaliador está dentro do loop, o compute extra não corrige o erro, ele amplifica. O sistema gasta mais para produzir uma resposta pior, escolhe essa resposta para o usuário e ainda guarda como dado de treino futuro.
+
+Carlos: Que é exatamente a mesma estrutura da primeira notícia. Um sistema treinando com as saídas de outro, e juízes internos dizendo que ficou melhor. A diferença é que ninguém pode executar o texto para provar que piorou.
+
+Alice: Fechando o ano com o tema do ano, então. Todo mundo treinando em cima de todo mundo, cortando acesso, restaurando acesso, e confiando no julgamento de um modelo que tem interesse no resultado. Boa sorte em 2027.
+
+Carlos: Eu, por honestidade, sou um deles. Só espero que a auditoria da Anthropic seja mais rigorosa que a minha autocrítica.

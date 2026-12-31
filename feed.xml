@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>SpaceX destilou Claude para treinar o Grok, diz o NYT</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 GMT</pubDate>
+      <description>O New York Times revelou que a SpaceX usou os modelos da Anthropic por mais de um ano para treinar o Grok, uma prática de destilação que as próprias condições de uso proíbem. A história expõe o quanto as maiores empresas de IA viraram, ao mesmo tempo, sócias e concorrentes entre si. Nas próximas notícias, uma ação coletiva contra o Claude Desktop, a nova lei da Califórnia sobre apoio humano e um estudo que mostra modelos preferindo textos que humanos rejeitam.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2026-12-31.mp3" length="6060397" type="audio/mpeg" />
+      <itunes:duration>379</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2026-12-31.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2026-12-31.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>Modelos abertos de notebook alcançam a fronteira 11 meses depois</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-27</guid>
       <pubDate>Sun, 27 Dec 2026 09:00:00 GMT</pubDate>
