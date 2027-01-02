@@ -21,6 +21,21 @@
     <atom:link href="https://matheusccouto.github.io/podcast/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>TRELLIS.3: 3D por agentes, mas sem pesos</title>
+      <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 GMT</pubDate>
+      <description>A Microsoft Research apresenta o TRELLIS.3, um modelo único de geração 3D que opera direto sobre geometria explícita e foi desenhado para agentes comporem workflows de edição em tempo de inferência — com pesos pré-treinados ainda sujeitos a aprovação. Na sequência, os novos termos de consumo do Grok passam a conceder licença irrevogável sobre tudo o que você envia. Fechando, um experimento mostra o Claude Opus 5.6 implementando telemetria sem opt-out, e o balanço de 2026 trata o ano como o das ferramentas em loop.</description>
+      <enclosure url="https://github.com/matheusccouto/podcast/releases/download/episodes/2027-01-02.mp3" length="7138656" type="audio/mpeg" />
+      <itunes:duration>446</itunes:duration>
+
+      <itunes:image href="https://matheusccouto.github.io/podcast/episodes/2027-01-02.jpg" />
+
+
+      <podcast:transcript url="https://matheusccouto.github.io/podcast/episodes/2027-01-02.txt" type="text/plain" language="pt-BR" />
+
+    </item>
+
+    <item>
       <title>SpaceX destilou Claude para treinar o Grok, diz o NYT</title>
       <guid isPermaLink="false">https://matheusccouto.github.io/podcast/episodes/2026-12-31</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 GMT</pubDate>

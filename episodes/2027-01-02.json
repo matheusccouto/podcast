@@ -1,0 +1,12 @@
+{
+  "published_at": "2027-01-02",
+  "title": "TRELLIS.3: 3D por agentes, mas sem pesos",
+  "summary": "A Microsoft Research apresenta o TRELLIS.3, um modelo único de geração 3D que opera direto sobre geometria explícita e foi desenhado para agentes comporem workflows de edição em tempo de inferência — com pesos pré-treinados ainda sujeitos a aprovação. Na sequência, os novos termos de consumo do Grok passam a conceder licença irrevogável sobre tudo o que você envia. Fechando, um experimento mostra o Claude Opus 5.6 implementando telemetria sem opt-out, e o balanço de 2026 trata o ano como o das ferramentas em loop.",
+  "audio_url": "https://github.com/matheusccouto/podcast/releases/download/episodes/2027-01-02.mp3",
+  "byte_length": 7138656,
+  "duration_seconds": 446,
+  "kind": "daily",
+  "slug": null,
+  "cover_url": "https://matheusccouto.github.io/podcast/episodes/2027-01-02.jpg",
+  "transcript_url": "https://matheusccouto.github.io/podcast/episodes/2027-01-02.txt"
+}
